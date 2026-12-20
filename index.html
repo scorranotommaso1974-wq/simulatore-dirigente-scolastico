@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (90 Quesiti)</title>
+  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (120 Quesiti)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -63,7 +63,7 @@
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="header-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
-            90 Quesiti · 9 Aree
+            120 Quesiti · 9 Aree
           </span>
           <span class="text-xs text-[var(--muted-foreground)]">Allenamento & Esame Ufficiale 75 min</span>
         </div>
@@ -128,7 +128,7 @@
             <div>
               <h2 class="text-base font-semibold">Seleziona le aree tematiche</h2>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-                Banca dati potenziata a 90 quesiti su tutti i 9 nuclei tematici ufficiali (inclusi Cicli di studio, Leadership, PTOF/RAV, Inclusione/BES, Personale, SNV, Diritto Penale/Sicurezza/GDPR, Contabilità e Sistemi UE/Inglese B2).
+                Banca dati potenziata a 120 quesiti (inclusi 30 quesiti Avanzati su Metodologie, Norme puntuali e Sistemi UE) su tutti i 9 nuclei tematici ufficiali (inclusi Cicli di studio, Leadership, PTOF/RAV, Inclusione/BES, Personale, SNV, Diritto Penale/Sicurezza/GDPR, Contabilità e Sistemi UE/Inglese B2).
               </p>
             </div>
             <div class="flex gap-2">
@@ -164,7 +164,7 @@
                 <option value="20" selected>20 quesiti (allenamento)</option>
                 <option value="35">35 quesiti (intenso)</option>
                 <option value="50">50 quesiti (prova intera)</option>
-                <option value="90">Tutti i 90 quesiti</option>
+                <option value="120">Tutti i 120 quesiti</option>
               </select>
             </label>
             <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
@@ -384,14 +384,14 @@
           <div>
             <h2 class="text-base font-semibold">Esporta fonti per Google NotebookLM</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Scarica la dispensa completa (90 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
+              Scarica la dispensa completa (120 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
             </p>
           </div>
           <button
             onclick="exportForNotebookLM('all')"
             class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
           >
-            ⬇ Scarica dispensa 90 quesiti (.md)
+            ⬇ Scarica dispensa 120 quesiti (.md)
           </button>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)] space-y-1">
@@ -667,6 +667,34 @@
     "explanation": "L'Esame di Stato del primo ciclo è costituito da tre prove scritte (italiano, competenze logico-matematiche, lingue straniere) e da un colloquio."
   },
   {
+    "id": 101,
+    "area": 1,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del D.P.R. 275/1999 disciplina specificamente l'autonomia didattica delle istituzioni scolastiche?",
+    "options": [
+      "Art. 4 del D.P.R. 275/1999",
+      "Art. 3 del D.P.R. 275/1999",
+      "Art. 5 del D.P.R. 275/1999",
+      "Art. 6 del D.P.R. 275/1999"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 275/1999, art. 4 (Autonomia didattica)",
+    "explanation": "Nel D.P.R. 275/1999: art. 3 = PTOF; art. 4 = Autonomia didattica; art. 5 = Autonomia organizzativa; art. 6 = Autonomia di ricerca, sperimentazione e sviluppo; art. 7 = Reti di scuole."
+  },
+  {
+    "id": 102,
+    "area": 1,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del D.P.R. 275/1999 disciplina le 'Reti di scuole' e gli accordi di rete tra istituzioni scolastiche?",
+    "options": [
+      "Art. 7 del D.P.R. 275/1999",
+      "Art. 5 del D.P.R. 275/1999",
+      "Art. 8 del D.P.R. 275/1999",
+      "Art. 11 del D.P.R. 275/1999"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 275/1999, art. 7 (Reti di scuole)",
+    "explanation": "L'art. 7 del D.P.R. 275/1999 disciplina gli accordi di rete tra scuole (mentre l'art. 8 riguarda la definizione dei curricoli e l'art. 5 l'autonomia organizzativa)."
+  },
+  {
     "id": 4,
     "area": 2,
     "question": "Ai sensi dell'art. 25 del D.Lgs. 165/2001, nello svolgimento delle proprie funzioni organizzative e amministrative, il Dirigente Scolastico può avvalersi di docenti da lui individuati ai quali possono essere delegati specifici compiti?",
@@ -891,6 +919,20 @@
     "explanation": "Il PTOF esplicita il fabbisogno di posti comuni e di sostegno dell'organico dell'autonomia, il fabbisogno dei posti per il potenziamento dell'offerta formativa, nonché il fabbisogno di personale ATA, infrastrutture e attrezzature."
   },
   {
+    "id": 110,
+    "area": 3,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del D.Lgs. 297/1994 (Testo Unico dell'Istruzione) disciplina la composizione e le competenze del Collegio dei Docenti?",
+    "options": [
+      "Art. 7 del D.Lgs. 297/1994",
+      "Art. 5 del D.Lgs. 297/1994",
+      "Art. 8 del D.Lgs. 297/1994",
+      "Art. 10 del D.Lgs. 297/1994"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 297/1994, art. 7 (Collegio dei docenti)",
+    "explanation": "Nel D.Lgs. 297/1994: art. 5 = Consigli di intersezione, interclasse e classe; art. 7 = Collegio dei docenti; art. 8 = Consiglio di circolo o di istituto e Giunta esecutiva; art. 10 = Attribuzioni del Consiglio di istituto."
+  },
+  {
     "id": 7,
     "area": 4,
     "question": "Secondo il D.Lgs. 66/2017 (come modif. dal D.Lgs. 96/2019), quale soggetto elabora e approva il Piano Educativo Individualizzato (PEI) per l'alunno con disabilità certificata?",
@@ -1031,6 +1073,146 @@
     "explanation": "Nel Cooperative Learning il successo del singolo è legato a quello del gruppo (interdipendenza positiva), ma ciascuno resta personalmente responsabile del proprio contributo."
   },
   {
+    "id": 91,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Nella metodologia cooperativa del 'Jigsaw' (puzzle) ideata da Elliot Aronson, qual è il meccanismo caratteristico che garantisce l'interdipendenza positiva?",
+    "options": [
+      "Ogni studente del gruppo base diventa 'esperto' di una parte specifica dell'argomento confrontandosi con i pari degli altri gruppi (gruppi di esperti), per poi tornare a insegnarla al proprio gruppo base",
+      "Gli studenti lavorano individualmente su una scheda identica e poi il docente fa la media dei voti",
+      "Un solo studente per classe spiega l'intero programma ai compagni mentre il docente osserva",
+      "Gli alunni costruiscono fisicamente un puzzle cartaceo prima di svolgere una verifica scritta"
+    ],
+    "correct": 0,
+    "reference": "Elliot Aronson (1971) — Jigsaw Classroom",
+    "explanation": "Nel Jigsaw (o classe a puzzle) l'argomento è suddiviso in sezioni: ogni membro studia una parte nei 'gruppi di esperti' e poi la trasmette al proprio gruppo base, rendendo ciascuno indispensabile."
+  },
+  {
+    "id": 92,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Cosa caratterizza il 'Mastery Learning' (apprendimento per la padronanza) elaborato da Benjamin Bloom?",
+    "options": [
+      "La convinzione che quasi tutti gli studenti possano raggiungere la padronanza degli obiettivi se il percorso è suddiviso in unità brevi, accompagnate da verifiche formative e interventi immediati di recupero/arricchimento con tempi flessibili",
+      "La selezione rigorosa degli studenti più dotati tramite test d'ingresso standardizzati",
+      "L'eliminazione totale delle verifiche formative durante l'anno scolastico",
+      "L'insegnamento basato esclusivamente sulla memorizzazione meccanica di nozioni"
+    ],
+    "correct": 0,
+    "reference": "Benjamin Bloom (1968) — Mastery Learning",
+    "explanation": "Il Mastery Learning adatta i tempi e le strategie alle esigenze del singolo studente: si procede all'unità successiva solo dopo aver verificato la padronanza tramite feedback formativo e correttivi mirati."
+  },
+  {
+    "id": 93,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Nell'approccio dell'Inquiry-Based Learning (IBL — apprendimento basato sull'indagine), qual è il ruolo principale dello studente?",
+    "options": [
+      "Formulare domande di ricerca, avanzare ipotesi, raccogliere e analizzare evidenze per costruire attivamente la conoscenza con la guida del docente facilitatore",
+      "Ascoltare passivamente la spiegazione del docente e ripeterla fedelmente all'interrogazione",
+      "Svolgere esercizi ripetitivi di calcolo senza porsi domande sul contesto",
+      "Valutare il comportamento disciplinare dei propri compagni di classe"
+    ],
+    "correct": 0,
+    "reference": "Inquiry-Based Learning (IBL) / Modello delle 5E (Bybee)",
+    "explanation": "L'IBL (spesso strutturato nel modello 5E: Engage, Explore, Explain, Elaborate, Evaluate) mette al centro l'indagine attiva, la formulazione di ipotesi e la verifica basata su evidenze."
+  },
+  {
+    "id": 94,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Qual è la differenza sostanziale tra 'Service Learning' (apprendimento-servizio) e una semplice attività di volontariato scolastico?",
+    "options": [
+      "Il Service Learning integra intenzionalmente un servizio solidale rivolto alla comunità reale con gli obiettivi curricolari e disciplinari, prevedendo fasi strutturate di riflessione e valutazione degli apprendimenti",
+      "Il Service Learning è obbligatorio solo negli istituti alberghieri",
+      "Il Service Learning si svolge esclusivamente all'estero tramite Erasmus+",
+      "Non esiste alcuna differenza: sono sinonimi perfetti nella normativa scolastica"
+    ],
+    "correct": 0,
+    "reference": "Service Learning — Avanguardie Educative INDIRE",
+    "explanation": "Nel Service Learning l'azione solidale sul territorio non è separata dallo studio, ma è strettamente connessa al curricolo disciplinare e genera competenze cognitive, civiche e trasversali."
+  },
+  {
+    "id": 95,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Nella metodologia del 'Debate' (dibattito regolamentato, promosso anche da Avanguardie Educative INDIRE), quale caratteristica sviluppa maggiormente il pensiero critico e la flessibilità cognitiva?",
+    "options": [
+      "Due squadre sostengono tesi opposte (pro e contro) su un tema dato, spesso assegnato a sorteggio, dovendo documentarsi rigorosamente, argomentare e confutare nel rispetto di tempi e regole precise",
+      "Gli studenti discutono liberamente senza limiti di tempo né preparazione previa",
+      "Vince sempre la squadra che parla a voce più alta o interrompe l'avversario",
+      "Il docente decide all'inizio chi ha ragione e gli studenti devono solo confermarlo"
+    ],
+    "correct": 0,
+    "reference": "Debate — Avanguardie Educative INDIRE",
+    "explanation": "Il Debate allena argomentazione, ricerca delle fonti, public speaking, ascolto attivo e pensiero critico, poiché spesso richiede di difendere anche una posizione diversa dalla propria opinione personale."
+  },
+  {
+    "id": 96,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Cosa indica il concetto di 'Scaffolding' introdotto da Jerome Bruner in connessione con la Zona di Sviluppo Prossimale (ZSP) di Vygotskij?",
+    "options": [
+      "Il sostegno temporaneo e calibrato fornito dal docente (o da un pari più esperto) per consentire allo studente di svolgere un compito che da solo non saprebbe ancora affrontare, riducendo gradualmente l'aiuto fino all'autonomia (fading)",
+      "La suddivisione rigida degli alunni in fasce di livello permanenti",
+      "L'assegnazione di compiti sempre al di sotto delle capacità attuali dello studente",
+      "Un sistema di premi e punizioni basato sul condizionamento operante di Skinner"
+    ],
+    "correct": 0,
+    "reference": "Wood, Bruner & Ross (1976); Vygotskij (ZSP)",
+    "explanation": "Lo scaffolding ('impalcatura') è l'aiuto mirato nella Zona di Sviluppo Prossimale che viene progressivamente rimosso (fading) man mano che lo studente acquisisce autonomia."
+  },
+  {
+    "id": 97,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Nella teoria di David Ausubel, quando un apprendimento si definisce 'significativo' anziché 'meccanico'?",
+    "options": [
+      "Quando le nuove informazioni si collegano in modo non arbitrario e sostanziale alle conoscenze pregresse già presenti nella struttura cognitiva dello studente (spesso facilitate da 'organizzatori anticipati')",
+      "Quando lo studente memorizza a memoria un testo parola per parola senza errori",
+      "Quando la lezione dura più di due ore consecutive",
+      "Quando l'argomento è valutato con un voto numerico superiore a 8/10"
+    ],
+    "correct": 0,
+    "reference": "David Ausubel (1968) — Apprendimento significativo e Advance Organizers",
+    "explanation": "Per Ausubel l'apprendimento è significativo quando il nuovo sapere si integra con la matrice cognitiva preesistente; gli 'organizzatori anticipati' (es. mappe concettuali) fungono da ponte cognitivo."
+  },
+  {
+    "id": 98,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Cos'è il 'Tinkering' nella didattica laboratoriale STEM?",
+    "options": [
+      "Un approccio basato sul 'pensare con le mani', in cui gli studenti esplorano, smontano, progettano e costruiscono artefatti con materiali di recupero e tecnologia, imparando per tentativi, errori e iterazioni",
+      "Un software per la correzione automatica dei test a risposta multipla",
+      "Una tecnica di lettura veloce per la comprensione del testo letterario",
+      "Un metodo esclusivamente teorico basato su lezioni frontali di fisica"
+    ],
+    "correct": 0,
+    "reference": "Tinkering / Costruzionismo (Seymour Papert; Exploratorium)",
+    "explanation": "Il Tinkering affonda le radici nel costruzionismo di Papert: stimola creatività, problem solving e pensiero computazionale attraverso la sperimentazione pratica e la prototipazione."
+  },
+  {
+    "id": 99,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Nella tassonomia rivista di Bloom (Anderson & Krathwohl, 2001), qual è il livello cognitivo più elevato della piramide degli obiettivi di apprendimento?",
+    "options": [
+      "Creare (Creating)",
+      "Ricordare (Remembering)",
+      "Applicare (Applying)",
+      "Comprendere (Understanding)"
+    ],
+    "correct": 0,
+    "reference": "Anderson & Krathwohl (2001) — Revised Bloom's Taxonomy",
+    "explanation": "Nella tassonomia rivista di Bloom i 6 livelli dal più semplice al più complesso sono: Ricordare, Comprendere, Applicare, Analizzare, Valutare, Creare."
+  },
+  {
+    "id": 100,
+    "area": 4,
+    "question": "[Avanzato · Metodologie] Qual è la funzione principale di una 'Rubrica di valutazione' (Evaluation Rubric) nella didattica per competenze?",
+    "options": [
+      "Esplicitare in modo trasparente dimensioni, criteri, indicatori e livelli di padronanza attesi per un compito autentico, rendendo la valutazione più oggettiva e formativa anche per l'autovalutazione dello studente",
+      "Registrare esclusivamente le assenze e i ritardi giornalieri degli alunni",
+      "Sostituire il verbale dello scrutinio finale",
+      "Elencare i recapiti telefonici delle famiglie della classe"
+    ],
+    "correct": 0,
+    "reference": "Valutazione autentica e didattica per competenze (Wiggins; Castoldi)",
+    "explanation": "La rubrica valutativa rende trasparenti i criteri e i livelli di qualità di una prestazione complessa, supportando sia la valutazione del docente sia la metacognizione dello studente."
+  },
+  {
     "id": 9,
     "area": 5,
     "question": "Ai sensi dell'art. 55-bis del D.Lgs. 165/2001, per le infrazioni di minore gravità (fino alla sospensione dal servizio fino a 10 giorni) commesse dal personale ATA, chi è competente per il procedimento disciplinare?",
@@ -1169,6 +1351,34 @@
     "correct": 0,
     "reference": "D.Lgs. 165/2001, art. 42; CCNL Istruzione e Ricerca",
     "explanation": "La parte sindacale nella contrattazione integrativa d'istituto è composta dalla RSU eletta dai lavoratori della scuola e dai rappresentanti territoriali delle OO.SS. firmatarie del CCNL."
+  },
+  {
+    "id": 103,
+    "area": 5,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del D.Lgs. 165/2001 definisce specificamente la figura, le competenze e le responsabilità dei Dirigenti delle istituzioni scolastiche?",
+    "options": [
+      "Art. 25 del D.Lgs. 165/2001",
+      "Art. 21 del D.Lgs. 165/2001",
+      "Art. 19 del D.Lgs. 165/2001",
+      "Art. 28 del D.Lgs. 165/2001"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 25 (Dirigenti delle istituzioni scolastiche)",
+    "explanation": "Nel D.Lgs. 165/2001: art. 19 = Incarichi di funzioni dirigenziali; art. 21 = Responsabilità dirigenziale; art. 25 = Dirigenti delle istituzioni scolastiche; art. 28 = Accesso alla qualifica di dirigente."
+  },
+  {
+    "id": 104,
+    "area": 5,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del D.Lgs. 165/2001 disciplina le forme e i termini del procedimento disciplinare nel pubblico impiego?",
+    "options": [
+      "Art. 55-bis del D.Lgs. 165/2001",
+      "Art. 53 del D.Lgs. 165/2001",
+      "Art. 55-quater del D.Lgs. 165/2001",
+      "Art. 52 del D.Lgs. 165/2001"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 55-bis (Forme e termini del procedimento disciplinare)",
+    "explanation": "Nel D.Lgs. 165/2001: art. 52 = Disciplina delle mansioni; art. 53 = Incompatibilità; art. 55-bis = Forme e termini del procedimento disciplinare; art. 55-quater = Licenziamento disciplinare."
   },
   {
     "id": 11,
@@ -1507,6 +1717,48 @@
     "explanation": "È annullabile il provvedimento amministrativo adottato in violazione di legge o viziato da eccesso di potere o da incompetenza."
   },
   {
+    "id": 105,
+    "area": 7,
+    "question": "[Avanzato · Norma puntuale] Quale articolo della Legge 241/1990 stabilisce l'obbligo generale di motivazione per ogni provvedimento amministrativo (salvo atti normativi e a contenuto generale)?",
+    "options": [
+      "Art. 3 della Legge 241/1990",
+      "Art. 2 della Legge 241/1990",
+      "Art. 6 della Legge 241/1990",
+      "Art. 7 della Legge 241/1990"
+    ],
+    "correct": 0,
+    "reference": "L. 241/1990, art. 3 (Motivazione del provvedimento)",
+    "explanation": "Nella L. 241/1990: art. 2 = Conclusione del procedimento (30 giorni); art. 3 = Motivazione del provvedimento; art. 6 = Compiti del responsabile del procedimento; art. 7 = Comunicazione di avvio del procedimento."
+  },
+  {
+    "id": 106,
+    "area": 7,
+    "question": "[Avanzato · Norma puntuale] Quale articolo della Legge 241/1990 disciplina il 'preavviso di rigetto' (comunicazione dei motivi ostativi all'accoglimento dell'istanza nei procedimenti ad istanza di parte)?",
+    "options": [
+      "Art. 10-bis della Legge 241/1990",
+      "Art. 7 della Legge 241/1990",
+      "Art. 14-bis della Legge 241/1990",
+      "Art. 21-nonies della Legge 241/1990"
+    ],
+    "correct": 0,
+    "reference": "L. 241/1990, art. 10-bis (Comunicazione dei motivi ostativi)",
+    "explanation": "L'art. 10-bis impone di comunicare tempestivamente i motivi ostativi prima dell'adozione formale di un provvedimento negativo (dando 10 giorni per osservazioni). L'art. 21-nonies disciplina invece l'annullamento d'ufficio."
+  },
+  {
+    "id": 107,
+    "area": 7,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del D.Lgs. 81/2008 elenca gli obblighi del datore di lavoro (Dirigente Scolastico) e del dirigente in materia di salute e sicurezza (distinti dai due obblighi non delegabili dell'art. 17)?",
+    "options": [
+      "Art. 18 del D.Lgs. 81/2008",
+      "Art. 17 del D.Lgs. 81/2008",
+      "Art. 19 del D.Lgs. 81/2008",
+      "Art. 20 del D.Lgs. 81/2008"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 81/2008, art. 18 (Obblighi del datore di lavoro e del dirigente)",
+    "explanation": "Nel D.Lgs. 81/2008: art. 17 = Obblighi non delegabili (DVR e RSPP); art. 18 = Obblighi del datore di lavoro e del dirigente; art. 19 = Obblighi del preposto; art. 20 = Obblighi dei lavoratori."
+  },
+  {
     "id": 15,
     "area": 8,
     "question": "Ai sensi del D.I. 129/2018, chi predispone il Programma Annuale e chi lo approva?",
@@ -1647,6 +1899,34 @@
     "explanation": "Le scuole sono tenute ad approvvigionarsi utilizzando prioritariamente le Convenzioni-quadro stipulate da Consip S.p.A.; solo in assenza di convenzioni attive (o idonee) possono ricorrere al MePA o ad altre procedure."
   },
   {
+    "id": 108,
+    "area": 8,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del D.I. 129/2018 disciplina le competenze del Consiglio di Istituto nell'attività negoziale (es. criteri e limiti per affidamenti superiori a 10.000 euro)?",
+    "options": [
+      "Art. 45 del D.I. 129/2018",
+      "Art. 43 del D.I. 129/2018",
+      "Art. 44 del D.I. 129/2018",
+      "Art. 46 del D.I. 129/2018"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 45 (Competenze del Consiglio d'istituto nell'attività negoziale)",
+    "explanation": "Nel D.I. 129/2018: art. 43 = Capacità ed autonomia negoziale; art. 44 = Funzioni e poteri del DS nell'attività negoziale; art. 45 = Competenze del Consiglio d'istituto; art. 46 = Strumenti di acquisto (Consip/MePA)."
+  },
+  {
+    "id": 109,
+    "area": 8,
+    "question": "[Avanzato · Norma puntuale] Quale articolo del nuovo Codice dei Contratti Pubblici (D.Lgs. 36/2023) definisce le procedure per l'affidamento dei contratti sotto soglia europea (tra cui l'affidamento diretto < 140.000 €)?",
+    "options": [
+      "Art. 50 del D.Lgs. 36/2023",
+      "Art. 15 del D.Lgs. 36/2023",
+      "Art. 49 del D.Lgs. 36/2023",
+      "Art. 14 del D.Lgs. 36/2023"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 36/2023, art. 50 (Procedure per l'affidamento)",
+    "explanation": "Nel D.Lgs. 36/2023: art. 14 = Soglie di rilevanza europea; art. 15 = RUP; art. 49 = Principio di rotazione; art. 50 = Procedure di affidamento sotto soglia."
+  },
+  {
     "id": 17,
     "area": 9,
     "question": "[Inglese B2] Choose the correct sentence to complete the formal notice to parents: 'Should the weather conditions deteriorate further, the school trip ___ postponed to next month.'",
@@ -1771,6 +2051,146 @@
     "correct": 0,
     "reference": "Lingua Inglese B2 — Concessive linkers (despite + noun phrase / the fact that)",
     "explanation": "'Despite' (o 'in spite of') è seguito da un sostantivo o da 'the fact that', mentre 'although' e 'whereas' richiedono direttamente soggetto + verbo."
+  },
+  {
+    "id": 111,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Come è strutturato il sistema scolastico della Francia per quanto riguarda la scuola secondaria di primo e secondo grado?",
+    "options": [
+      "Collège (4 anni, secondaria di I grado, con esame finale 'Brevet') seguito dal Lycée (3 anni, generale/tecnologico o professionale, che porta al 'Baccalauréat')",
+      "Grundschule (4 anni) seguita dal Gymnasium (9 anni)",
+      "ESO (4 anni) seguita dal Bachillerato (2 anni)",
+      "Peruskoulu unico di 9 anni seguito dal Lukio"
+    ],
+    "correct": 0,
+    "reference": "Eurydice — Sistema educativo della Francia",
+    "explanation": "In Francia: École maternelle (3–6 anni, obbligatoria dai 3 anni dal 2019), École élémentaire (5 anni), Collège (4 anni, fino al Brevet) e Lycée (3 anni, fino al Baccalauréat)."
+  },
+  {
+    "id": 112,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Nel sistema educativo della Francia, a partire dal 2019, a quale età inizia l'obbligo di istruzione ('instruction obligatoire')?",
+    "options": [
+      "A 3 anni (includendo quindi l'École maternelle)",
+      "A 6 anni, come in Italia",
+      "A 7 anni, come in Finlandia",
+      "A 5 anni, come nei Paesi Bassi"
+    ],
+    "correct": 0,
+    "reference": "Loi pour une école de la confiance (2019) — Eurydice Francia",
+    "explanation": "Dal 2019 la Francia ha abbassato l'inizio dell'obbligo di istruzione da 6 a 3 anni (rendendo obbligatoria l'école maternelle), fino ai 16 anni (con obbligo formativo fino a 18)."
+  },
+  {
+    "id": 113,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Nel sistema educativo della Germania, quale caratteristica istituzionale governa l'organizzazione delle scuole?",
+    "options": [
+      "È fortemente federalizzato: la sovranità in materia di istruzione (Kulturhoheit) spetta ai singoli 16 Länder, coordinati dalla Conferenza permanente dei Ministri dell'Istruzione (KMK)",
+      "È il sistema più centralizzato d'Europa, gestito integralmente dal Ministero federale di Berlino",
+      "Non prevede alcuna forma di istruzione professionale aziendale",
+      "Adotta un'unica scuola media comprensiva uguale in tutti i Länder fino ai 18 anni"
+    ],
+    "correct": 0,
+    "reference": "Eurydice — Sistema educativo della Germania",
+    "explanation": "In Germania l'istruzione è competenza dei 16 Länder (Kulturhoheit). Dopo la Grundschule (4 anni, 6 in Berlino/Brandeburgo), gli studenti si indirizzano verso Gymnasium (Abitur), Realschule, Hauptschule o Gesamtschule, affiancati dal celebre sistema duale."
+  },
+  {
+    "id": 114,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Nel sistema educativo della Spagna (riformato dalla LOMLOE del 2020), qual è la sequenza dell'istruzione obbligatoria (6–16 anni)?",
+    "options": [
+      "Educación Primaria (6 anni) seguita dalla ESO — Educación Secundaria Obligatoria (4 anni); dopo i 16 anni si accede al Bachillerato (2 anni) o alla Formación Profesional",
+      "Educación Primaria (5 anni) seguita dal Collège (4 anni)",
+      "Scuola unica di 9 anni seguita dal Gymnasium",
+      "Obbligo scolastico limitato ai 14 anni senza scuola secondaria obbligatoria"
+    ],
+    "correct": 0,
+    "reference": "Eurydice — Sistema educativo della Spagna (LOMLOE 2020)",
+    "explanation": "In Spagna l'obbligo dura 10 anni (6–16): 6 anni di Educación Primaria + 4 anni di ESO (Educación Secundaria Obligatoria). Il Bachillerato successivo dura 2 anni (16–18)."
+  },
+  {
+    "id": 115,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Quale caratteristica distingue il sistema scolastico della Finlandia rispetto alla maggior parte dei Paesi europei?",
+    "options": [
+      "L'istruzione di base (Peruskoulu) è un ciclo unico comprensivo di 9 anni (7–16 anni) senza selezione precoce, con elevata autonomia dei docenti (tutti con laurea magistrale) e assenza di prove standardizzate nazionali censuarie obbligatorie",
+      "L'obbligo inizia a 3 anni con esami nazionali ogni anno",
+      "Gli studenti sono divisi in tre indirizzi separati già a 10 anni",
+      "Le scuole sono prevalentemente private a pagamento"
+    ],
+    "correct": 0,
+    "reference": "Eurydice — Sistema educativo della Finlandia",
+    "explanation": "La Finlandia adotta il Peruskoulu unico dai 7 ai 16 anni (preceduto da 1 anno di pre-primaria obbligatoria a 6 anni), puntando su fiducia nella professionalità docente, valutazione formativa e supporto precoce."
+  },
+  {
+    "id": 116,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Nella classificazione internazionale UNESCO ISCED (2011) usata da Eurostat ed Eurydice per comparare i sistemi scolastici, a quali livelli corrispondono rispettivamente la scuola primaria, la secondaria di I grado e la secondaria di II grado?",
+    "options": [
+      "ISCED 1 (Primaria), ISCED 2 (Secondaria I grado), ISCED 3 (Secondaria II grado)",
+      "ISCED 0 (Primaria), ISCED 1 (Secondaria I grado), ISCED 2 (Secondaria II grado)",
+      "ISCED 2 (Primaria), ISCED 4 (Secondaria I grado), ISCED 6 (Secondaria II grado)",
+      "ISCED 3 (Primaria), ISCED 4 (Secondaria I grado), ISCED 5 (Secondaria II grado)"
+    ],
+    "correct": 0,
+    "reference": "UNESCO ISCED 2011 / Eurostat / Eurydice",
+    "explanation": "Nella scala ISCED 2011: 0 = Educazione della prima infanzia/Infanzia; 1 = Primaria; 2 = Secondaria I grado; 3 = Secondaria II grado; 4 = Post-secondaria non terziaria; 5–8 = Istruzione terziaria (fino al dottorato = 8)."
+  },
+  {
+    "id": 117,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Cos'è la rete 'Eurydice' promossa dalla Commissione Europea?",
+    "options": [
+      "La rete istituzionale europea che raccoglie, analizza e diffonde informazioni comparate sui sistemi e sulle politiche educative dei Paesi europei",
+      "Il tribunale europeo competente per i ricorsi disciplinari dei docenti",
+      "Una piattaforma di e-commerce per l'acquisto di arredi scolastici",
+      "Un esame linguistico obbligatorio di livello C2 per tutti gli studenti europei"
+    ],
+    "correct": 0,
+    "reference": "Commissione Europea — Rete Eurydice (Unità italiana presso INDIRE)",
+    "explanation": "Eurydice fornisce analisi comparate affidabili sui sistemi educativi europei; in Italia l'Unità nazionale Eurydice ha sede presso INDIRE."
+  },
+  {
+    "id": 118,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Quale principio dei Trattati UE (art. 165 TFUE) regola il rapporto tra Unione Europea e Stati membri in materia di istruzione?",
+    "options": [
+      "Il principio di sussidiarietà: l'UE ha una competenza di sostegno, coordinamento e completamento, nel pieno rispetto della responsabilità degli Stati membri per il contenuto dell'insegnamento e l'organizzazione dei sistemi educativi",
+      "La competenza legislativa esclusiva dell'UE sui programmi scolastici nazionali",
+      "Il divieto assoluto per l'UE di finanziare progetti scolastici come Erasmus+",
+      "L'obbligo per tutti gli Stati membri di adottare lo stesso calendario scolastico"
+    ],
+    "correct": 0,
+    "reference": "Trattato sul Funzionamento dell'Unione Europea (TFUE), art. 165",
+    "explanation": "L'art. 165 TFUE stabilisce che l'istruzione resta competenza nazionale; l'UE contribuisce allo sviluppo di un'istruzione di qualità incentivando la cooperazione tra Stati membri (es. Erasmus+)."
+  },
+  {
+    "id": 119,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Nell'ambito dei programmi europei per la scuola (Erasmus+ Azione Chiave 1 — KA1), cosa consente alle istituzioni scolastiche l''Accreditamento Erasmus'?",
+    "options": [
+      "Un accesso semplificato e pluriennale ai finanziamenti per la mobilità di docenti, staff e studenti (job shadowing, corsi, scambi) basato su un Piano Erasmus di sviluppo europeo d'istituto",
+      "L'esenzione dall'applicazione del D.I. 129/2018 per tutti gli acquisti della scuola",
+      "La possibilità di rilasciare lauree universitarie direttamente a scuola",
+      "L'assunzione diretta di docenti stranieri senza concorso"
+    ],
+    "correct": 0,
+    "reference": "Programma Erasmus+ 2021–2027 — KA120 Accreditamento Settore Scuola",
+    "explanation": "L'Accreditamento Erasmus (KA120) valida la strategia di internazionalizzazione della scuola (Piano Erasmus) e garantisce accesso continuativo ai fondi di mobilità per l'intero ciclo del programma."
+  },
+  {
+    "id": 120,
+    "area": 9,
+    "question": "[Avanzato · Sistemi UE] Nel sistema scolastico dei Paesi Bassi (Olanda), qual è una peculiarità storica sancita dall'art. 23 della Costituzione?",
+    "options": [
+      "La piena libertà di istruzione e la parità di finanziamento pubblico tra scuole statali e scuole private/confessionali o pedagogicamente orientate (es. Montessori, Dalton, Jena), con scuola primaria di 8 anni (4–12 anni)",
+      "Il divieto costituzionale di aprire scuole private",
+      "L'obbligo di insegnare esclusivamente in lingua inglese fin dalla prima classe",
+      "La durata della scuola primaria ridotta a soli 3 anni"
+    ],
+    "correct": 0,
+    "reference": "Eurydice — Sistema educativo dei Paesi Bassi",
+    "explanation": "Nei Paesi Bassi la 'libertà di educazione' garantisce finanziamento pubblico paritario alle scuole speciali/private; il 'Basisonderwijs' (primaria) dura 8 anni (dai 4 ai 12 anni, obbligatorio dai 5)."
   }
 ];
 
@@ -2315,7 +2735,7 @@
       a.href = url;
       a.download = scope === 'wrong'
         ? 'ripasso_errori_dirigente_scolastico_notebooklm.md'
-        : 'dispensa_90_quesiti_dirigente_scolastico_notebooklm.md';
+        : 'dispensa_120_quesiti_dirigente_scolastico_notebooklm.md';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
