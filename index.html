@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (120 Quesiti)</title>
+  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (180 Quesiti)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -63,7 +63,7 @@
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="header-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
-            120 Quesiti · 9 Aree
+            180 Quesiti · 9 Aree
           </span>
           <span class="text-xs text-[var(--muted-foreground)]">Allenamento & Esame Ufficiale 75 min</span>
         </div>
@@ -128,7 +128,7 @@
             <div>
               <h2 class="text-base font-semibold">Seleziona le aree tematiche</h2>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-                Banca dati potenziata a 120 quesiti (inclusi 30 quesiti Avanzati su Metodologie, Norme puntuali e Sistemi UE) su tutti i 9 nuclei tematici ufficiali (inclusi Cicli di studio, Leadership, PTOF/RAV, Inclusione/BES, Personale, SNV, Diritto Penale/Sicurezza/GDPR, Contabilità e Sistemi UE/Inglese B2).
+                Banca dati completa da 180 quesiti (20 per ciascuna delle 9 aree) (inclusi 30 quesiti Avanzati su Metodologie, Norme puntuali e Sistemi UE) su tutti i 9 nuclei tematici ufficiali (inclusi Cicli di studio, Leadership, PTOF/RAV, Inclusione/BES, Personale, SNV, Diritto Penale/Sicurezza/GDPR, Contabilità e Sistemi UE/Inglese B2).
               </p>
             </div>
             <div class="flex gap-2">
@@ -164,7 +164,8 @@
                 <option value="20" selected>20 quesiti (allenamento)</option>
                 <option value="35">35 quesiti (intenso)</option>
                 <option value="50">50 quesiti (prova intera)</option>
-                <option value="120">Tutti i 120 quesiti</option>
+                <option value="120">120 quesiti</option>
+                <option value="180">Tutti i 180 quesiti</option>
               </select>
             </label>
             <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
@@ -384,14 +385,14 @@
           <div>
             <h2 class="text-base font-semibold">Esporta fonti per Google NotebookLM</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Scarica la dispensa completa (120 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
+              Scarica la dispensa completa (180 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
             </p>
           </div>
           <button
             onclick="exportForNotebookLM('all')"
             class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
           >
-            ⬇ Scarica dispensa 120 quesiti (.md)
+            ⬇ Scarica dispensa 180 quesiti (.md)
           </button>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)] space-y-1">
@@ -695,6 +696,104 @@
     "explanation": "L'art. 7 del D.P.R. 275/1999 disciplina gli accordi di rete tra scuole (mentre l'art. 8 riguarda la definizione dei curricoli e l'art. 5 l'autonomia organizzativa)."
   },
   {
+    "id": 121,
+    "area": 1,
+    "question": "Ai sensi del D.P.R. 275/1999 (art. 4, c. 2), nell'esercizio dell'autonomia didattica le scuole possono regolare i tempi dell'insegnamento e dello svolgimento delle discipline nel modo più adeguato al tipo di studi e ai ritmi di apprendimento degli alunni, attivando percorsi individualizzati e:",
+    "options": [
+      "Articolando modulare del monte ore annuale di ciascuna disciplina e attività, nonché aggregando le discipline in aree e ambiti disciplinari",
+      "Abolendo integralmente gli obiettivi nazionali fissati dalle Indicazioni Nazionali",
+      "Riducendo il numero di giorni di lezione obbligatori sotto i 150 giorni annui",
+      "Sostituendo l'Esame di Stato con un colloquio interno non verbalizzato"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 275/1999, art. 4, comma 2",
+    "explanation": "L'autonomia didattica consente l'articolazione modulare del monte ore annuale, la definizione di unità di insegnamento non coincidenti con l'ora di 60 minuti e l'aggregazione delle discipline in ambiti."
+  },
+  {
+    "id": 122,
+    "area": 1,
+    "question": "Ai sensi dell'art. 74 del D.Lgs. 297/1994, qual è il numero minimo di giorni di lezione necessario per la validità dell'anno scolastico (fatte salve cause di forza maggiore o deroghe regionali)?",
+    "options": [
+      "Almeno 200 giorni",
+      "Almeno 180 giorni",
+      "Almeno 220 giorni",
+      "Almeno 165 giorni"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 297/1994, art. 74, comma 3",
+    "explanation": "Per la validità dell'anno scolastico, allo svolgimento delle lezioni sono assegnati almeno 200 giorni."
+  },
+  {
+    "id": 123,
+    "area": 1,
+    "question": "Secondo il D.P.R. 89/2010 (Riordino dei Licei), quanti sono gli indirizzi liceali ordinamentali (inclusi i nuovi percorsi previsti dalla normativa vigente)?",
+    "options": [
+      "6 percorsi liceali di base (Artistico, Classico, Linguistico, Musicale e coreutico, Scientifico, Scienze umane), cui si è aggiunto il Liceo del Made in Italy (L. 206/2023)",
+      "Solo 3 percorsi (Classico, Scientifico e Artistico)",
+      "11 indirizzi suddivisi in due settori",
+      "2 settori (Economico e Tecnologico)"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 89/2010; L. 206/2023 (Liceo del Made in Italy)",
+    "explanation": "Il D.P.R. 89/2010 ha riordinato i 6 licei storici, ai quali la L. 206/2023 ha aggiunto il Liceo del Made in Italy. I 2 settori (Economico/Tecnologico) sono degli Istituti Tecnici; gli 11 indirizzi sono dei Professionali."
+  },
+  {
+    "id": 124,
+    "area": 1,
+    "question": "Ai sensi del D.Lgs. 62/2017 (art. 15), nell'Esame di Stato conclusivo del secondo ciclo di istruzione, qual è il punteggio massimo attribuibile al credito scolastico maturato nel triennio finale?",
+    "options": [
+      "40 punti (su 100 complessivi)",
+      "25 punti (su 100 complessivi)",
+      "60 punti (su 100 complessivi)",
+      "50 punti (su 100 complessivi)"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 62/2017, art. 15, comma 2",
+    "explanation": "Il punteggio finale dell'Esame di Stato del II ciclo è espresso in centesimi: fino a 40 punti per il credito scolastico del triennio e fino a 60 punti per le prove d'esame (20 prima prova, 20 seconda prova, 20 colloquio)."
+  },
+  {
+    "id": 125,
+    "area": 1,
+    "question": "Ai sensi della Legge 150/2024, nella scuola secondaria di primo e secondo grado, quale conseguenza comporta l'attribuzione di un voto di comportamento inferiore a 6/10 in sede di scrutinio finale?",
+    "options": [
+      "La non ammissione alla classe successiva o all'Esame di Stato",
+      "L'ammissione automatica con un debito formativo in Educazione Civica",
+      "Unicamente una nota disciplinare senza effetti sullo scrutinio",
+      "L'obbligo di frequentare un corso estivo di 10 ore"
+    ],
+    "correct": 0,
+    "reference": "L. 150/2024 (Revisione della disciplina in materia di valutazione del comportamento)",
+    "explanation": "La L. 150/2024 prevede che il voto di comportamento inferiore a 6/10 determini la non ammissione alla classe successiva o all'Esame di Stato (con 6/10 alle superiori è invece previsto un elaborato critico in materia di cittadinanza attiva)."
+  },
+  {
+    "id": 126,
+    "area": 1,
+    "question": "Ai sensi del D.P.R. 249/1998 (Statuto delle studentesse e degli studenti, modif. D.P.R. 235/2007), quale documento deve essere sottoscritto contestualmente all'iscrizione da genitori e studenti per definire diritti e doveri nel rapporto tra scuola e famiglia?",
+    "options": [
+      "Il Patto Educativo di Corresponsabilità",
+      "Il Piano Annuale delle Attività (PAA)",
+      "Il Documento di Valutazione dei Rischi (DVR)",
+      "Il Contratto Integrativo d'Istituto"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 249/1998, art. 5-bis (introdotto dal D.P.R. 235/2007)",
+    "explanation": "Il Patto Educativo di Corresponsabilità impegna scuola, famiglia e studenti a condividere regole, diritti e doveri per il successo formativo e il rispetto della comunità scolastica."
+  },
+  {
+    "id": 127,
+    "area": 1,
+    "question": "Secondo il D.P.R. 89/2009 (art. 4), nella scuola primaria l'orario settimanale del 'tempo pieno' è pari a:",
+    "options": [
+      "40 ore settimanali, comprensive del tempo mensa, con compresenza/contitolarità di due docenti per classe",
+      "30 ore settimanali senza servizio mensa",
+      "24 ore settimanali affidate all'insegnante unico",
+      "50 ore settimanali obbligatorie per tutti gli alunni"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 89/2009, art. 4, comma 3",
+    "explanation": "Nella scuola primaria i modelli orari previsti dal D.P.R. 89/2009 sono: 24 ore, 27 ore, fino a 30 ore e 40 ore (tempo pieno)."
+  },
+  {
     "id": 4,
     "area": 2,
     "question": "Ai sensi dell'art. 25 del D.Lgs. 165/2001, nello svolgimento delle proprie funzioni organizzative e amministrative, il Dirigente Scolastico può avvalersi di docenti da lui individuati ai quali possono essere delegati specifici compiti?",
@@ -791,6 +890,188 @@
     "correct": 0,
     "reference": "D.Lgs. 165/2001, art. 25, c. 5; CCNL Istruzione e Ricerca",
     "explanation": "I collaboratori del DS sono scelti fiduciariamente dal Dirigente Scolastico; le Funzioni Strumentali al PTOF sono invece identificate e assegnate dal Collegio dei Docenti in coerenza con il PTOF."
+  },
+  {
+    "id": 128,
+    "area": 2,
+    "question": "Nella teoria della leadership situazionale di Hersey e Blanchard, da cosa dipende lo stile di leadership più efficace che il Dirigente Scolastico dovrebbe adottare?",
+    "options": [
+      "Dal livello di maturità professionale e motivazionale (readiness) dei collaboratori rispetto allo specifico compito da svolgere",
+      "Esclusivamente dall'anzianità anagrafica del Dirigente Scolastico",
+      "Dal numero di plessi dell'istituto scolastico",
+      "Dall'applicazione rigida dello stesso stile autoritario in ogni circostanza"
+    ],
+    "correct": 0,
+    "reference": "Hersey & Blanchard — Situational Leadership Theory",
+    "explanation": "La leadership situazionale adatta il grado di guida (compito) e di sostegno (relazione) in base alla competenza e motivazione del collaboratore: prescrivere, vendere/persuadere, coinvolgere, delegare."
+  },
+  {
+    "id": 129,
+    "area": 2,
+    "question": "Cos'è la 'leadership per l'apprendimento' (Instructional Leadership / Leadership educativa) promossa dalla letteratura internazionale (Hallinger, OCSE)?",
+    "options": [
+      "Una leadership focalizzata sul miglioramento continuo della qualità dell'insegnamento, del curricolo, del clima d'aula e degli esiti di apprendimento degli studenti",
+      "Una gestione limitata alla sola firma dei mandati di pagamento",
+      "La sostituzione diretta dei docenti assenti da parte del Dirigente",
+      "L'affidamento della progettazione didattica a consulenti esterni"
+    ],
+    "correct": 0,
+    "reference": "Hallinger; OCSE — Improving School Leadership",
+    "explanation": "L'Instructional Leadership orienta tutte le scelte organizzative e gestionali del DS verso il cuore della missione scolastica: la qualità della didattica e gli apprendimenti degli studenti."
+  },
+  {
+    "id": 130,
+    "area": 2,
+    "question": "Nel ciclo di miglioramento continuo di Deming (ciclo PDCA), spesso utilizzato nella gestione organizzativa delle scuole, cosa significano le quattro fasi?",
+    "options": [
+      "Plan (Pianificare), Do (Eseguire), Check (Verificare/Monitorare), Act (Agire/Migliorare)",
+      "Prepare, Delegate, Close, Archive",
+      "Print, Distribute, Collect, Approve",
+      "Program, Decide, Control, Audit"
+    ],
+    "correct": 0,
+    "reference": "W. Edwards Deming — Ciclo PDCA (Gestione della Qualità)",
+    "explanation": "Il ciclo PDCA (Plan-Do-Check-Act) è il modello base della qualità e ispira anche il ciclo PTOF–RAV–PdM–Rendicontazione sociale."
+  },
+  {
+    "id": 131,
+    "area": 2,
+    "question": "Nella gestione dei gruppi di lavoro scolastici (es. dipartimenti, commissioni PTOF), cosa descrive il modello di Bruce Tuckman (Forming, Storming, Norming, Performing)?",
+    "options": [
+      "Le fasi evolutive attraverso cui passa un team: formazione iniziale, conflitto/confronto, definizione delle norme condivise e piena operatività efficace",
+      "Le quattro fasi del bilancio dello Stato",
+      "I quattro livelli della certificazione delle competenze",
+      "Le fasi di evacuazione in caso di incendio"
+    ],
+    "correct": 0,
+    "reference": "Bruce Tuckman (1965) — Dinamiche dei gruppi di lavoro",
+    "explanation": "Comprendere che la fase di 'Storming' (confronto/attrito) è fisiologica aiuta il DS a governare i gruppi di lavoro verso il 'Norming' (regole condivise) e il 'Performing' (alte prestazioni)."
+  },
+  {
+    "id": 132,
+    "area": 2,
+    "question": "Qual è il principale rischio organizzativo della 'delega in bianco' (delega priva di obiettivi chiari, confini e monitoraggio) da parte del Dirigente Scolastico?",
+    "options": [
+      "Confusione di ruoli, perdita di controllo sugli esiti e permanenza comunque della responsabilità finale (culpa in vigilando/eligendo) in capo al dirigente",
+      "Aumento automatico dell'efficienza senza necessità di coordinamento",
+      "Trasferimento integrale della responsabilità penale sul collaboratore",
+      "Riduzione immediata dei costi del Programma Annuale"
+    ],
+    "correct": 0,
+    "reference": "Management scolastico e delega efficace",
+    "explanation": "Una delega efficace richiede obiettivi SMART, perimetro chiaro di autonomia, risorse adeguate e momenti di verifica concordati, senza abbandonare il collaboratore."
+  },
+  {
+    "id": 133,
+    "area": 2,
+    "question": "Nella negoziazione integrativa (modello di Harvard — Fisher & Ury, 'Getting to Yes'), qual è il principio fondamentale per risolvere un conflitto organizzativo?",
+    "options": [
+      "Separare le persone dal problema e concentrarsi sugli interessi sottostanti anziché sulle posizioni rigide, generando opzioni di reciproco vantaggio",
+      "Difendere la propria posizione iniziale senza ascoltare l'altra parte",
+      "Imporre la soluzione con un ordine di servizio immediato",
+      "Rimandare il problema indefinitamente sperando che si risolva da solo"
+    ],
+    "correct": 0,
+    "reference": "Fisher & Ury — Harvard Negotiation Project",
+    "explanation": "La negoziazione basata sui principi distingue le relazioni dal merito del problema, esplora gli interessi reali e cerca criteri oggettivi e soluzioni win-win."
+  },
+  {
+    "id": 134,
+    "area": 2,
+    "question": "Cosa si intende per 'analisi SWOT' applicata alla pianificazione strategica di un'istituzione scolastica?",
+    "options": [
+      "Uno strumento di diagnosi che analizza fattori interni (Strengths = punti di forza, Weaknesses = debolezze) e fattori esterni (Opportunities = opportunità, Threats = minacce)",
+      "Un software ministeriale per la gestione delle supplenze brevi",
+      "Una tecnica di valutazione sommativa degli alunni con DSA",
+      "Un metodo contabile per calcolare l'avanzo di amministrazione"
+    ],
+    "correct": 0,
+    "reference": "Pianificazione strategica nelle organizzazioni complesse",
+    "explanation": "L'analisi SWOT incrocia punti di forza e debolezza interni con opportunità e minacce del contesto territoriale, risultando utilissima per RAV, PdM e PTOF."
+  },
+  {
+    "id": 135,
+    "area": 2,
+    "question": "Nell'ambito della comunicazione interpersonale e della gestione delle riunioni (es. Collegio Docenti), cosa indica l''ascolto attivo'?",
+    "options": [
+      "Prestare attenzione piena al contenuto verbale e non verbale dell'interlocutore, riformulando per verificare la comprensione e sospendendo il giudizio affrettato",
+      "Interrompere chi parla per correggere subito ogni imprecisione",
+      "Limitarsi a leggere ad alta voce l'ordine del giorno senza dibattito",
+      "Registrare la riunione senza intervenire mai"
+    ],
+    "correct": 0,
+    "reference": "Comunicazione efficace e intelligenza emotiva (Rogers; Goleman)",
+    "explanation": "L'ascolto attivo riduce le difese, disinnesca i conflitti e favorisce un clima di fiducia e partecipazione costruttiva negli organi collegiali."
+  },
+  {
+    "id": 136,
+    "area": 2,
+    "question": "Secondo Daniel Goleman, quali sono le componenti chiave dell''intelligenza emotiva' particolarmente rilevanti per la leadership del Dirigente Scolastico?",
+    "options": [
+      "Consapevolezza di sé, autoregolazione, motivazione, empatia e abilità sociali",
+      "Esclusivamente il quoziente intellettivo logico-matematico",
+      "La conoscenza mnemonica di tutti i codici di bilancio",
+      "La capacità di evitare qualsiasi emozione sul luogo di lavoro"
+    ],
+    "correct": 0,
+    "reference": "Daniel Goleman — Leadership e Intelligenza Emotiva",
+    "explanation": "Goleman evidenzia che nei ruoli di leadership la competenza emotiva e relazionale (empatia, gestione dello stress, abilità sociali) è determinante per il clima organizzativo."
+  },
+  {
+    "id": 137,
+    "area": 2,
+    "question": "Nel gestire una resistenza al cambiamento (es. introduzione di un nuovo ambiente digitale o di nuove pratiche valutative), quale strategia organizzativa è più efficace secondo il modello di John Kotter?",
+    "options": [
+      "Creare una coalizione guida autorevole (staff/docenti innovatori), comunicare una visione chiara, coinvolgere il personale e valorizzare rapidamente i primi risultati positivi ('quick wins')",
+      "Imporre il cambiamento dall'oggi al domani senza alcuna formazione",
+      "Rinunciare definitivamente a qualsiasi innovazione al primo dissenso",
+      "Sanzionare disciplinarmente chiunque esprima dubbi in Collegio"
+    ],
+    "correct": 0,
+    "reference": "John Kotter — Change Management (Gli 8 passi del cambiamento)",
+    "explanation": "Il modello di Kotter mostra che il cambiamento duraturo nasce dal coinvolgimento, dalla coalizione guida, dalla rimozione degli ostacoli e dal consolidamento di piccoli successi iniziali."
+  },
+  {
+    "id": 138,
+    "area": 2,
+    "question": "Cosa si intende per 'benessere organizzativo' nella Pubblica Amministrazione e nelle istituzioni scolastiche?",
+    "options": [
+      "La capacità dell'organizzazione di promuovere e mantenere il benessere fisico, psicologico e sociale dei lavoratori attraverso clima sereno, equità, chiarezza dei ruoli e valorizzazione delle competenze",
+      "L'erogazione di premi in denaro uguali per tutti a fine anno",
+      "La riduzione dell'orario di lavoro al di sotto dei limiti contrattuali",
+      "L'assenza totale di verifiche sugli obiettivi raggiunti"
+    ],
+    "correct": 0,
+    "reference": "Direttiva Funzione Pubblica 24/03/2004; D.Lgs. 81/2008 (stress lavoro-correlato)",
+    "explanation": "Il benessere organizzativo incide direttamente sulla qualità del servizio scolastico, sulla prevenzione del burnout docente e sulla riduzione dello stress lavoro-correlato."
+  },
+  {
+    "id": 139,
+    "area": 2,
+    "question": "Nella definizione degli obiettivi di un progetto d'istituto o di un Piano di Miglioramento, cosa significa l'acronimo 'SMART'?",
+    "options": [
+      "Specific (Specifico), Measurable (Misurabile), Achievable (Raggiungibile), Relevant (Rilevante), Time-bound (Definito nel tempo)",
+      "Simple, Manual, Automatic, Rapid, Technical",
+      "School, Management, Assessment, Report, Team",
+      "Standard, Mandatory, Annual, Regional, Total"
+    ],
+    "correct": 0,
+    "reference": "Project Management e gestione per obiettivi (MBO)",
+    "explanation": "Gli obiettivi SMART evitano formulazioni generiche e permettono di monitorare oggettivamente i progressi entro scadenze chiare."
+  },
+  {
+    "id": 140,
+    "area": 2,
+    "question": "Qual è il ruolo dei Dipartimenti disciplinari (previsti anche dai decreti di riordino del II ciclo e diffusi negli istituti comprensivi) come articolazione funzionale del Collegio dei Docenti?",
+    "options": [
+      "Favorire la progettazione condivisa del curricolo verticale, la definizione di criteri comuni di valutazione, la scelta dei libri di testo e la ricerca didattica per ambiti disciplinari",
+      "Approvare il Programma Annuale al posto del Consiglio di Istituto",
+      "Sostituire il Dirigente Scolastico nelle relazioni sindacali",
+      "Gestire direttamente gli appalti per la mensa scolastica"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 88/2010 e 89/2010; D.Lgs. 297/1994, art. 7",
+    "explanation": "I dipartimenti sono articolazioni del Collegio dei Docenti fondamentali per garantire coerenza didattica, progettazione per competenze e omogeneità valutativa tra classi parallele."
   },
   {
     "id": 5,
@@ -931,6 +1212,146 @@
     "correct": 0,
     "reference": "D.Lgs. 297/1994, art. 7 (Collegio dei docenti)",
     "explanation": "Nel D.Lgs. 297/1994: art. 5 = Consigli di intersezione, interclasse e classe; art. 7 = Collegio dei docenti; art. 8 = Consiglio di circolo o di istituto e Giunta esecutiva; art. 10 = Attribuzioni del Consiglio di istituto."
+  },
+  {
+    "id": 141,
+    "area": 3,
+    "question": "Ai sensi della Legge 107/2015 (art. 1, c. 14), qual è il documento con cui il Dirigente Scolastico orienta il lavoro del Collegio dei Docenti prima dell'elaborazione del PTOF?",
+    "options": [
+      "L'Atto di indirizzo per le attività della scuola e delle scelte di gestione e di amministrazione",
+      "Il Conto Consuntivo dell'esercizio precedente",
+      "Il verbale della contrattazione integrativa",
+      "Il Piano di evacuazione antincendio"
+    ],
+    "correct": 0,
+    "reference": "L. 107/2015, art. 1, comma 14 (modif. art. 3 D.P.R. 275/1999)",
+    "explanation": "Il Collegio dei Docenti elabora il PTOF sulla base dell'Atto di indirizzo emanato dal Dirigente Scolastico, che tiene conto anche delle proposte di enti locali e realtà del territorio."
+  },
+  {
+    "id": 142,
+    "area": 3,
+    "question": "Quale relazione deve esistere tra il Piano di Miglioramento (PdM) e il Piano Triennale dell'Offerta Formativa (PTOF)?",
+    "options": [
+      "Il PdM è parte integrante del PTOF: le azioni di miglioramento individuate a partire dal RAV devono trovare piena coerenza progettuale, organizzativa e finanziaria nel PTOF e nel Programma Annuale",
+      "Sono due documenti separati che non devono avere collegamenti tra loro",
+      "Il PdM sostituisce integralmente il PTOF ogni tre anni",
+      "Il PdM riguarda solo le scuole secondarie di secondo grado"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 80/2013; L. 107/2015, art. 1, comma 14",
+    "explanation": "PTOF, RAV, PdM e Programma Annuale formano un sistema integrato di programmazione strategica, didattica e finanziaria."
+  },
+  {
+    "id": 143,
+    "area": 3,
+    "question": "Ai sensi dell'art. 10 del D.Lgs. 297/1994, quale tra le seguenti competenze appartiene al Consiglio di Istituto e NON al Collegio dei Docenti?",
+    "options": [
+      "L'adozione del Regolamento interno dell'istituto e l'approvazione del Programma Annuale e del Conto Consuntivo",
+      "La programmazione dell'azione didattica e l'adozione dei libri di testo",
+      "La suddivisione dell'anno scolastico in trimestri o quadrimestri",
+      "La designazione delle Funzioni Strumentali al PTOF"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 297/1994, artt. 7 e 10",
+    "explanation": "Il Consiglio di Istituto ha competenze di indirizzo politico-amministrativo e finanziario (Regolamento, bilancio, calendario/orari generali); il Collegio Docenti ha competenze tecnico-didattiche."
+  },
+  {
+    "id": 144,
+    "area": 3,
+    "question": "Quale organo collegiale ha il compito di preparare i lavori del Consiglio di Istituto e proporre il Programma Annuale (senza avere potere deliberativo autonomo sul bilancio)?",
+    "options": [
+      "La Giunta Esecutiva (presieduta dal Dirigente Scolastico, con il DSGA come segretario)",
+      "Il Comitato per la valutazione dei docenti",
+      "Il Consiglio di Classe",
+      "L'Assemblea dei genitori"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 297/1994, art. 8 e art. 10, c. 10; D.I. 129/2018, art. 5",
+    "explanation": "La Giunta Esecutiva predispone il bilancio preventivo/consuntivo da sottoporre al Consiglio di Istituto e cura l'esecuzione delle relative delibere."
+  },
+  {
+    "id": 145,
+    "area": 3,
+    "question": "Nel D.Lgs. 297/1994 (art. 5), quando il Consiglio di Classe opera per la valutazione periodica e finale degli alunni (scrutini), in quale composizione si riunisce?",
+    "options": [
+      "Con la sola presenza dei docenti della classe (presieduto dal Dirigente Scolastico o da un docente delegato), senza i rappresentanti dei genitori e degli studenti",
+      "In composizione plenaria con genitori e studenti",
+      "Con la presenza obbligatoria del DSGA",
+      "Solo con il coordinatore di classe e due docenti sorteggiati"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 297/1994, art. 5, comma 7",
+    "explanation": "Le competenze relative alla realizzazione del coordinamento didattico e alla valutazione periodica e finale spettano al Consiglio di Classe con la sola presenza dei docenti (organo perfetto negli scrutini)."
+  },
+  {
+    "id": 146,
+    "area": 3,
+    "question": "Cosa si intende per 'collegio perfetto' in diritto amministrativo applicato agli organi collegiali della scuola (es. Consiglio di Classe in sede di scrutinio)?",
+    "options": [
+      "Un organo collegiale la cui seduta è valida solo con la presenza di tutti i suoi componenti (plenum), pena l'illegittimità della delibera (salvo sostituzione legittima del docente assente)",
+      "Un collegio in cui tutte le delibere devono essere approvate all'unanimità",
+      "Un organo che si riunisce solo una volta l'anno",
+      "Un collegio presieduto da un genitore"
+    ],
+    "correct": 0,
+    "reference": "Diritto amministrativo scolastico — Scrutini e Commissioni d'esame",
+    "explanation": "Negli scrutini e nelle commissioni d'esame il Consiglio opera come collegio perfetto: occorre la presenza di tutti i docenti (o dei legittimi sostituti nominati dal DS), mentre le decisioni si assumono a maggioranza."
+  },
+  {
+    "id": 147,
+    "area": 3,
+    "question": "Ai sensi del D.P.R. 249/1998 (art. 5), quale organo interno alla scuola secondaria decide sui ricorsi contro le sanzioni disciplinari irrogate agli studenti?",
+    "options": [
+      "L'Organo di Garanzia interno alla scuola",
+      "Il Collegio dei Docenti in seduta plenaria",
+      "La Giunta Esecutiva",
+      "Il Collegio dei Revisori dei Conti"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 249/1998, art. 5, commi 1–2",
+    "explanation": "Contro le sanzioni disciplinari agli studenti è ammesso ricorso entro 15 giorni all'Organo di Garanzia interno (presieduto dal DS, composto da un docente e da rappresentanti di genitori/studenti)."
+  },
+  {
+    "id": 148,
+    "area": 3,
+    "question": "Ai sensi della Legge 107/2015 (art. 1, c. 12), entro quanto tempo dall'approvazione del Consiglio di Istituto il PTOF deve essere pubblicato sul sito web della scuola e su Scuola in Chiaro?",
+    "options": [
+      "Immediatamente dopo l'approvazione (e comunque prima dell'apertura delle iscrizioni per l'anno scolastico successivo), per garantire piena trasparenza alle famiglie",
+      "Solo al termine del triennio di riferimento",
+      "Non è richiesta la pubblicazione sul sito web della scuola",
+      "Solo dopo il visto della Corte dei Conti"
+    ],
+    "correct": 0,
+    "reference": "L. 107/2015, art. 1, c. 12 e 17",
+    "explanation": "Il PTOF è il documento identitario della scuola e va reso pubblico prima delle iscrizioni per consentire alle famiglie una scelta consapevole."
+  },
+  {
+    "id": 149,
+    "area": 3,
+    "question": "Nella redazione del Piano Triennale della Formazione dei Docenti (inserito nel PTOF ai sensi della L. 107/2015, art. 1, c. 124), come viene definita la formazione in servizio dei docenti di ruolo?",
+    "options": [
+      "Obbligatoria, permanente e strutturale, definita dalle singole istituzioni scolastiche in coerenza con il PTOF e il PdM",
+      "Facoltativa e gestita esclusivamente dai singoli comuni",
+      "Riservata ai soli docenti nell'anno di prova",
+      "Limitata a un massimo di 2 ore ogni cinque anni"
+    ],
+    "correct": 0,
+    "reference": "L. 107/2015, art. 1, comma 124",
+    "explanation": "La L. 107/2015 qualifica la formazione in servizio dei docenti di ruolo come obbligatoria, permanente e strutturale, in coerenza con il PTOF e le priorità nazionali."
+  },
+  {
+    "id": 150,
+    "area": 3,
+    "question": "Ai sensi del D.Lgs. 297/1994 (art. 8), qual è la durata in carica del Consiglio di Istituto?",
+    "options": [
+      "Tre anni scolastici (con rinnovo annuale della sola componente studentesca nelle scuole secondarie di II grado)",
+      "Un solo anno scolastico per tutte le componenti",
+      "Cinque anni scolastici",
+      "Due anni scolastici"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 297/1994, art. 8, comma 10",
+    "explanation": "Il Consiglio di Istituto dura in carica 3 anni scolastici; nelle superiori la rappresentanza studentesca viene rinnovata annualmente."
   },
   {
     "id": 7,
@@ -1381,6 +1802,118 @@
     "explanation": "Nel D.Lgs. 165/2001: art. 52 = Disciplina delle mansioni; art. 53 = Incompatibilità; art. 55-bis = Forme e termini del procedimento disciplinare; art. 55-quater = Licenziamento disciplinare."
   },
   {
+    "id": 151,
+    "area": 5,
+    "question": "Ai sensi dell'art. 55-quater del D.Lgs. 165/2001, quale tra le seguenti condotte comporta l'applicazione della sanzione disciplinare del licenziamento senza preavviso?",
+    "options": [
+      "Falsa attestazione della presenza in servizio mediante l'alterazione dei sistemi di rilevamento della presenza o altre modalità fraudolente",
+      "Un singolo ritardo di 10 minuti giustificato per motivi di traffico",
+      "La mancata partecipazione a una riunione facoltativa",
+      "Un errore materiale nella compilazione di una circolare interna"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 55-quater, comma 1, lett. a)",
+    "explanation": "L'art. 55-quater elenca le ipotesi tipiche di licenziamento disciplinare, tra cui la falsa attestazione della presenza in servizio, la falsa certificazione medica e le gravi condotte aggressive/moleste."
+  },
+  {
+    "id": 152,
+    "area": 5,
+    "question": "Nel CCNL Istruzione e Ricerca, a quante ore annue complessive ammontano le attività funzionali all'insegnamento di carattere collegiale (art. 44, c. 3, lett. a) relative a Collegio Docenti, programmazione e rapporti con le famiglie?",
+    "options": [
+      "Fino a 40 ore annue (più fino a ulteriori 40 ore annue per la partecipazione ai Consigli di classe/interclasse/intersezione)",
+      "Fino a 100 ore annue per il solo Collegio Docenti",
+      "Esattamente 18 ore annue",
+      "Non esiste alcun tetto orario contrattuale"
+    ],
+    "correct": 0,
+    "reference": "CCNL Istruzione e Ricerca 2019-2021, art. 44, comma 3",
+    "explanation": "Il CCNL prevede due distinti tetti: fino a 40 ore annue per Collegio Docenti, programmazione/verifica e informazione alle famiglie, e fino a 40 ore annue per i Consigli di classe/interclasse/intersezione."
+  },
+  {
+    "id": 153,
+    "area": 5,
+    "question": "Ai sensi della Legge 104/1992 (art. 33, c. 3), a quanti giorni di permesso mensile retribuito ha diritto il lavoratore dipendente che assiste una persona con disabilità in situazione di gravità (art. 3, c. 3)?",
+    "options": [
+      "3 giorni di permesso mensile retribuito, coperti da contribuzione figurativa",
+      "1 giorno di permesso mensile non retribuito",
+      "10 giorni di permesso mensile",
+      "3 giorni all'anno complessivamente"
+    ],
+    "correct": 0,
+    "reference": "L. 104/1992, art. 33, comma 3 (modif. D.Lgs. 105/2022)",
+    "explanation": "L'art. 33, c. 3 della L. 104/1992 riconosce 3 giorni di permesso mensile retribuito (con possibilità di fruizione condivisa tra più referenti in alternativa tra loro dopo il D.Lgs. 105/2022)."
+  },
+  {
+    "id": 154,
+    "area": 5,
+    "question": "Ai sensi della Legge 146/1990 e dell'Accordo sulle norme di garanzia dei servizi pubblici essenziali nel comparto Istruzione e Ricerca (2 dicembre 2020), cosa deve fare il Dirigente Scolastico in occasione di uno sciopero proclamato?",
+    "options": [
+      "Invitare in forma scritta il personale a comunicare volontariamente la propria intenzione (adesione, non adesione o non ancora deciso), valutare l'impatto sul servizio e informare le famiglie almeno 5 giorni prima",
+      "Obbligare ogni dipendente a dichiarare per iscritto se sciopererà, sanzionando chi non risponde",
+      "Chiudere sempre la scuola d'ufficio senza alcuna verifica",
+      "Vietare al personale ATA di aderire allo sciopero"
+    ],
+    "correct": 0,
+    "reference": "L. 146/1990; Accordo ARAN-OO.SS. 2 dicembre 2020",
+    "explanation": "La comunicazione del personale è volontaria (può anche indicare di non aver ancora maturato alcuna decisione); sulla base dei dati raccolti e del protocollo d'istituto, il DS informa le famiglie almeno 5 giorni prima."
+  },
+  {
+    "id": 155,
+    "area": 5,
+    "question": "Nel CCNL Istruzione e Ricerca, qual è l'orario settimanale di insegnamento dei docenti della scuola dell'infanzia, della scuola primaria e della scuola secondaria (I e II grado)?",
+    "options": [
+      "25 ore nella scuola dell'infanzia, 22 ore (+ 2 di programmazione) nella scuola primaria, 18 ore nella scuola secondaria di I e II grado",
+      "18 ore in tutti gli ordini di scuola",
+      "36 ore settimanali per tutti i docenti",
+      "24 ore nell'infanzia, 24 nella primaria e 24 nella secondaria"
+    ],
+    "correct": 0,
+    "reference": "CCNL Istruzione e Ricerca 2019-2021, art. 43, comma 5",
+    "explanation": "L'orario di insegnamento è: 25 ore/settimana all'infanzia, 22 ore + 2 di programmazione alla primaria, 18 ore alla secondaria di I e II grado. Per il personale ATA l'orario ordinario è invece di 36 ore settimanali."
+  },
+  {
+    "id": 156,
+    "area": 5,
+    "question": "In caso di assenza del Dirigente Scolastico per ferie o malattia, chi lo sostituisce nella gestione ordinaria dell'istituzione scolastica?",
+    "options": [
+      "Il docente collaboratore vicario individuato dal Dirigente Scolastico ai sensi dell'art. 25, c. 5 del D.Lgs. 165/2001 (salvo nomina di un dirigente reggente da parte dell'USR per assenze prolungate)",
+      "Il Presidente del Consiglio di Istituto",
+      "Il DSGA assume automaticamente la firma di tutti gli atti dirigenziali",
+      "Il docente più giovane di età"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 25, comma 5",
+    "explanation": "Il collaboratore vicario sostituisce il DS nelle assenze brevi secondo la delega conferita; per assenze prolungate o sedi vacanti l'USR conferisce l'incarico di reggenza a un altro Dirigente Scolastico."
+  },
+  {
+    "id": 157,
+    "area": 5,
+    "question": "Secondo il D.Lgs. 165/2001 (art. 55-bis, c. 9-quater), qual è la sanzione disciplinare massima che il Dirigente Scolastico può irrogare direttamente al personale docente?",
+    "options": [
+      "La sospensione dal servizio con privazione della retribuzione fino a 10 giorni",
+      "Il licenziamento con preavviso",
+      "Solo il rimprovero verbale",
+      "La sospensione fino a 6 mesi"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 55-bis, comma 9-quater",
+    "explanation": "Per le infrazioni di minore gravità (fino alla sospensione dal servizio fino a 10 giorni) la competenza è del DS; per le sanzioni superiori gli atti vanno trasmessi entro 10 giorni all'UPD presso l'USR."
+  },
+  {
+    "id": 158,
+    "area": 5,
+    "question": "Nel pubblico impiego privatizzato (D.Lgs. 165/2001, art. 63), a quale giudice spettano di norma le controversie relative ai rapporti di lavoro del personale scolastico (es. sanzioni disciplinari, ferie, mansioni)?",
+    "options": [
+      "Al Giudice Ordinario, in funzione di Giudice del Lavoro",
+      "Al Tribunale Amministrativo Regionale (TAR)",
+      "Alla Corte dei Conti",
+      "Alla Corte Costituzionale"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 63, comma 1",
+    "explanation": "Sono devolute al Giudice Ordinario (Giudice del Lavoro) tutte le controversie relative ai rapporti di lavoro alle dipendenze delle PA; restano al TAR le controversie relative alle procedure concorsuali per l'assunzione."
+  },
+  {
     "id": 11,
     "area": 6,
     "question": "Ai sensi della Legge 107/2015 (art. 1, c. 129), in quale composizione opera il Comitato per la valutazione dei docenti quando esprime il parere sul superamento del periodo di formazione e di prova?",
@@ -1519,6 +2052,146 @@
     "correct": 0,
     "reference": "L. 107/2015, art. 1, c. 93–94; Direttiva MIUR 36/2016",
     "explanation": "La valutazione dei Dirigenti Scolastici è affidata a Nuclei di Valutazione istituiti presso gli USR, composti da un coordinatore (di norma Dirigente Tecnico) e due esperti."
+  },
+  {
+    "id": 159,
+    "area": 6,
+    "question": "Quale scala di punteggio viene utilizzata nel Rapporto di Autovalutazione (RAV) per esprimere il giudizio autovalutativo sulle singole aree degli Esiti e dei Processi?",
+    "options": [
+      "Una scala da 1 (molto critico) a 7 (eccellente), ancorata a descrittori di rubrica forniti dall'INVALSI",
+      "Una scala da 1 a 100 senza descrittori",
+      "Un semplice giudizio binario 'Idoneo / Non idoneo'",
+      "Una scala da A a Z"
+    ],
+    "correct": 0,
+    "reference": "INVALSI — Rubrica di valutazione del RAV",
+    "explanation": "Il RAV utilizza una rubrica su scala 1–7 con descrittori analitici (1 = molto critico, 3 = con qualche criticità, 5 = positivo, 7 = eccellente) per garantire comparabilità nazionale."
+  },
+  {
+    "id": 160,
+    "area": 6,
+    "question": "Nella valutazione degli apprendimenti, qual è la differenza tra valutazione 'formativa' e valutazione 'sommativa'?",
+    "options": [
+      "La valutazione formativa accompagna il processo di apprendimento in itinere per fornire feedback e regolare la didattica; quella sommativa certifica i risultati raggiunti al termine di un periodo o percorso",
+      "La valutazione formativa si fa solo all'Esame di Stato",
+      "La valutazione sommativa non usa mai voti o giudizi",
+      "Sono due termini identici usati solo nella scuola dell'infanzia"
+    ],
+    "correct": 0,
+    "reference": "Docimologia (Scriven; Bloom; D.Lgs. 62/2017, art. 1)",
+    "explanation": "L'art. 1 del D.Lgs. 62/2017 sottolinea che la valutazione ha per oggetto il processo formativo e i risultati di apprendimento, con finalità formativa ed educativa (valutazione per l'apprendimento)."
+  },
+  {
+    "id": 161,
+    "area": 6,
+    "question": "In docimologia, cos'è l''effetto alone' (halo effect) nella valutazione scolastica?",
+    "options": [
+      "Una distorsione valutativa per cui un tratto positivo o negativo dello studente (es. comportamento, ordine, reputazione pregressa) influenza impropriamente il giudizio su una prestazione specifica",
+      "La media matematica esatta dei voti dello scrutinio",
+      "L'utilizzo di rubriche oggettive con indicatori condivisi",
+      "La correzione anonima delle prove INVALSI"
+    ],
+    "correct": 0,
+    "reference": "Docimologia — Errori e distorsioni nella valutazione",
+    "explanation": "Tra le classiche distorsioni docimologiche vi sono l'effetto alone, l'effetto Pigmalione (profezia che si autoavvera), l'effetto contrasto e la stereotipia."
+  },
+  {
+    "id": 162,
+    "area": 6,
+    "question": "Cos'è l''effetto Pigmalione' (o effetto Rosenthal) in ambito educativo?",
+    "options": [
+      "Il fenomeno per cui le aspettative (positive o negative) del docente nei confronti di uno studente tendono a influenzare il rendimento reale dello studente stesso (profezia che si autoavvera)",
+      "L'obbligo di ripetere l'anno scolastico in caso di assenze",
+      "La preferenza per le prove orali rispetto a quelle scritte",
+      "Un metodo statistico usato dall'INVALSI per campionare le classi"
+    ],
+    "correct": 0,
+    "reference": "Rosenthal & Jacobson (1968) — Pygmalion in the Classroom",
+    "explanation": "Le aspettative alte e realistiche dei docenti stimolano fiducia e migliori risultati negli alunni; viceversa, aspettative basse possono penalizzare l'apprendimento."
+  },
+  {
+    "id": 163,
+    "area": 6,
+    "question": "Nelle indagini internazionali OCSE-PISA (Programme for International Student Assessment), quale fascia di studenti viene rilevata ogni tre anni?",
+    "options": [
+      "Gli studenti quindicenni scolarizzati, valutandone le competenze in Lettura, Matematica e Scienze applicate a contesti reali",
+      "Esclusivamente i bambini della scuola dell'infanzia",
+      "I laureandi universitari al termine del percorso magistrale",
+      "I Dirigenti Scolastici al primo anno di incarico"
+    ],
+    "correct": 0,
+    "reference": "OCSE — Indagine PISA",
+    "explanation": "OCSE-PISA valuta ogni 3 anni le competenze funzionali degli studenti di 15 anni in Lettura, Matematica e Scienze (oltre a un dominio innovativo variabile, es. pensiero creativo)."
+  },
+  {
+    "id": 164,
+    "area": 6,
+    "question": "Cos'è l'indagine internazionale OCSE-TALIS?",
+    "options": [
+      "L'indagine internazionale sull'insegnamento e l'apprendimento che raccoglie dati su condizioni di lavoro, formazione, pratiche didattiche e leadership di docenti e dirigenti scolastici",
+      "Una prova di lingua inglese obbligatoria per i docenti di sostegno",
+      "Il sistema di contabilità europea per gli istituti tecnici",
+      "Un test d'ingresso per i licei scientifici"
+    ],
+    "correct": 0,
+    "reference": "OCSE — TALIS (Teaching and Learning International Survey)",
+    "explanation": "TALIS analizza il punto di vista di docenti e dirigenti scolastici su leadership, sviluppo professionale, clima scolastico e innovazione didattica."
+  },
+  {
+    "id": 165,
+    "area": 6,
+    "question": "Nel periodo di formazione e prova dei docenti neoassunti (D.M. 226/2022), qual è il numero minimo di giorni di servizio effettivamente prestato e di giorni di attività didattica richiesti per la validità dell'anno di prova?",
+    "options": [
+      "Almeno 180 giorni di servizio effettivamente prestato, di cui almeno 120 giorni per le attività didattiche",
+      "Almeno 200 giorni di servizio, tutti in aula",
+      "Almeno 90 giorni di servizio complessivi",
+      "Almeno 60 giorni di attività didattica"
+    ],
+    "correct": 0,
+    "reference": "D.M. 226/2022, art. 3 (Periodo di formazione e prova docenti)",
+    "explanation": "Per il superamento dell'anno di prova dei docenti occorrono almeno 180 giorni di servizio effettivo, di cui almeno 120 di attività didattiche, più il percorso formativo da 50 ore e il colloquio davanti al Comitato di valutazione."
+  },
+  {
+    "id": 166,
+    "area": 6,
+    "question": "Nel D.M. 226/2022 sul periodo di prova dei docenti neoassunti, chi esprime il parere (obbligatorio ma non vincolante) sul superamento del periodo di prova e chi adotta il provvedimento finale di conferma in ruolo?",
+    "options": [
+      "Il Comitato per la valutazione dei docenti esprime il parere; il Dirigente Scolastico adotta il provvedimento motivato finale (potendo discostarsi dal parere solo con adeguata motivazione)",
+      "Il Collegio dei Docenti vota la conferma in ruolo",
+      "Il docente tutor firma il decreto di conferma in ruolo",
+      "Il Consiglio di Istituto adotta il provvedimento finale"
+    ],
+    "correct": 0,
+    "reference": "D.M. 226/2022, art. 13–14",
+    "explanation": "Il parere del Comitato di valutazione è obbligatorio ma non vincolante per il Dirigente Scolastico, che emette il provvedimento finale di conferma (o ripetizione) motivando l'eventuale scostamento."
+  },
+  {
+    "id": 167,
+    "area": 6,
+    "question": "Nelle prove INVALSI, cosa rappresenta l'indice 'ESCS'?",
+    "options": [
+      "L'indice di status socio-economico-culturale della famiglia dello studente (Economic, Social and Cultural Status), usato per confrontare la scuola con istituti dal contesto simile",
+      "Il voto medio di uscita dall'Esame di Stato",
+      "Il numero di computer disponibili per classe",
+      "La percentuale di docenti a tempo indeterminato"
+    ],
+    "correct": 0,
+    "reference": "INVALSI — Indicatore ESCS",
+    "explanation": "L'indice ESCS consente di confrontare gli esiti della scuola non solo con la media nazionale/regionale, ma anche con scuole aventi un background socio-economico-culturale analogo."
+  },
+  {
+    "id": 168,
+    "area": 6,
+    "question": "Cos'è il 'RAV Infanzia' introdotto nell'ambito del Sistema Nazionale di Valutazione?",
+    "options": [
+      "Lo strumento di autovalutazione specifico per le scuole dell'infanzia (statali e paritarie), calibrato sui campi di esperienza e sui processi educativi 3–6 anni",
+      "Una prova INVALSI standardizzata per i bambini di 4 anni",
+      "Il bilancio preventivo degli asili nido comunali",
+      "Il registro delle vaccinazioni obbligatorie"
+    ],
+    "correct": 0,
+    "reference": "SNV — Sperimentazione e adozione RAV Infanzia (INVALSI/MIM)",
+    "explanation": "Il RAV Infanzia estende la cultura dell'autovalutazione al segmento 3–6 anni con indicatori specifici, senza ricorrere a prove standardizzate sui bambini."
   },
   {
     "id": 3,
@@ -1759,6 +2432,48 @@
     "explanation": "Nel D.Lgs. 81/2008: art. 17 = Obblighi non delegabili (DVR e RSPP); art. 18 = Obblighi del datore di lavoro e del dirigente; art. 19 = Obblighi del preposto; art. 20 = Obblighi dei lavoratori."
   },
   {
+    "id": 169,
+    "area": 7,
+    "question": "[Diritto penale] Quale reato contro la Pubblica Amministrazione (art. 328 c.p.) si configura quando un pubblico ufficiale rifiuta indebitamente un atto del suo ufficio che, per ragioni di giustizia, sicurezza pubblica, ordine pubblico o igiene e sanità, deve essere compiuto senza ritardo?",
+    "options": [
+      "Rifiuto di atti d'ufficio (e al comma 2, Omissione di atti d'ufficio decorsi 30 giorni dalla richiesta scritta senza risposta motivata)",
+      "Peculato d'uso",
+      "Corruzione per atto contrario ai doveri d'ufficio",
+      "Millantato credito"
+    ],
+    "correct": 0,
+    "reference": "Codice Penale, art. 328 (Rifiuto di atti d'ufficio. Omissione)",
+    "explanation": "L'art. 328 c.p. punisce al comma 1 il rifiuto indebito di atti urgenti qualificati e al comma 2 l'omissione di atti entro 30 giorni dalla richiesta scritta di chi vi abbia interesse, senza esporre le ragioni del ritardo."
+  },
+  {
+    "id": 170,
+    "area": 7,
+    "question": "[Anticorruzione e Trasparenza] Ai sensi della Legge 190/2012 e del D.Lgs. 33/2013, chi svolge di norma le funzioni di Responsabile della Prevenzione della Corruzione e della Trasparenza (RPCT) per le istituzioni scolastiche statali?",
+    "options": [
+      "Il Direttore Generale dell'Ufficio Scolastico Regionale (USR), con i Dirigenti Scolastici quali referenti a livello di singola istituzione scolastica",
+      "Il Presidente del Consiglio di Istituto di ogni scuola",
+      "Il docente collaboratore vicario",
+      "Il Sindaco del Comune"
+    ],
+    "correct": 0,
+    "reference": "L. 190/2012; Delibera ANAC n. 430/2016 (Linee guida trasparenza scuole)",
+    "explanation": "In base alle Linee guida ANAC per le scuole, il RPCT è individuato nel Direttore Generale dell'USR, mentre i Dirigenti Scolastici operano come referenti responsabili dell'attuazione e della pubblicazione in Amministrazione Trasparente."
+  },
+  {
+    "id": 171,
+    "area": 7,
+    "question": "[Privacy GDPR] Chi è il 'Titolare del trattamento' (Data Controller) dei dati personali trattati da una singola istituzione scolastica statale?",
+    "options": [
+      "L'Istituzione Scolastica stessa, nella persona del suo legale rappresentante (il Dirigente Scolastico), affiancata da un DPO (Responsabile della Protezione dei Dati) designato obbligatoriamente",
+      "Il singolo docente coordinatore di classe",
+      "Il gestore privato del registro elettronico",
+      "Il Garante per la protezione dei dati personali"
+    ],
+    "correct": 0,
+    "reference": "Regolamento UE 2016/679 (GDPR), artt. 4 e 37",
+    "explanation": "La scuola (ente pubblico) è il Titolare del trattamento, legalmente rappresentata dal DS; come PA è inoltre tenuta a designare un DPO/RPD (art. 37 GDPR)."
+  },
+  {
     "id": 15,
     "area": 8,
     "question": "Ai sensi del D.I. 129/2018, chi predispone il Programma Annuale e chi lo approva?",
@@ -1925,6 +2640,118 @@
     "correct": 0,
     "reference": "D.Lgs. 36/2023, art. 50 (Procedure per l'affidamento)",
     "explanation": "Nel D.Lgs. 36/2023: art. 14 = Soglie di rilevanza europea; art. 15 = RUP; art. 49 = Principio di rotazione; art. 50 = Procedure di affidamento sotto soglia."
+  },
+  {
+    "id": 172,
+    "area": 8,
+    "question": "Ai sensi dell'art. 11 del D.I. 129/2018, entro quale data il Dirigente Scolastico presenta al Consiglio di Istituto la verifica sullo stato di attuazione del Programma Annuale (assestamento di bilancio)?",
+    "options": [
+      "Entro il 30 giugno di ciascun anno",
+      "Entro il 31 gennaio di ciascun anno",
+      "Entro il 30 settembre di ciascun anno",
+      "Entro il 15 dicembre di ciascun anno"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 10, comma 2",
+    "explanation": "Entro il 30 giugno il Consiglio di Istituto verifica le disponibilità finanziarie dell'istituto nonché lo stato di attuazione del Programma Annuale, al fine di apportare le modifiche necessarie."
+  },
+  {
+    "id": 173,
+    "area": 8,
+    "question": "Secondo il D.I. 129/2018 (art. 10, c. 6), entro quale termine ultimo possono essere effettuati storni o variazioni al Programma Annuale (salvo casi eccezionali di entrate finalizzate)?",
+    "options": [
+      "Entro il 30 novembre dell'esercizio finanziario di riferimento",
+      "Entro il 31 dicembre a mezzanotte",
+      "Entro il 30 aprile",
+      "In qualsiasi momento dell'anno successivo"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 10, comma 6",
+    "explanation": "Le variazioni al Programma Annuale sono vietate dopo il 30 novembre, fatte salve quelle conseguenti a entrate finalizzate o casi eccezionali debitamente motivati."
+  },
+  {
+    "id": 174,
+    "area": 8,
+    "question": "Ai sensi dell'art. 29 e seguenti del D.I. 129/2018, chi è il consegnatario dei beni mobili e immobili dell'istituzione scolastica e cura la tenuta dell'inventario?",
+    "options": [
+      "Il Direttore dei Servizi Generali e Amministrativi (DSGA)",
+      "Il Dirigente Scolastico personalmente",
+      "Il Presidente del Consiglio di Istituto",
+      "Il docente responsabile di laboratorio per l'intero edificio"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 30 (Consegnatario dei beni)",
+    "explanation": "Le funzioni di consegnatario sono svolte dal DSGA, che cura la tenuta degli inventari e la custodia dei beni; il DS vigila e può nominare sub-consegnatari (es. docenti per i laboratori)."
+  },
+  {
+    "id": 175,
+    "area": 8,
+    "question": "Nel D.I. 129/2018 (art. 16), quali sono le quattro fasi della procedura di spesa nella contabilità pubblica scolastica?",
+    "options": [
+      "Impegno, liquidazione, ordinazione (mandato di pagamento) e pagamento",
+      "Accertamento, riscossione, versamento e archiviazione",
+      "Preventivo, delibera, firma e collaudo",
+      "Bando, gara, aggiudicazione e fattura"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 15–17 (Gestione della spesa)",
+    "explanation": "Le fasi della spesa sono: Impegno (DS), Liquidazione (DSGA), Ordinazione/mandato (DS+DSGA) e Pagamento (istituto cassiere). Accertamento, riscossione e versamento sono invece le fasi dell'entrata."
+  },
+  {
+    "id": 176,
+    "area": 8,
+    "question": "Nel D.I. 129/2018 (art. 48), da chi è formato il Collegio dei Revisori dei Conti che esercita il controllo di regolarità amministrativo-contabile sulle istituzioni scolastiche?",
+    "options": [
+      "Da due membri: un rappresentante del Ministero dell'Economia e delle Finanze (MEF, con funzioni di presidente) e un rappresentante del Ministero dell'Istruzione e del Merito (MIM)",
+      "Da tre genitori eletti dal Consiglio di Istituto",
+      "Dal DSGA e dal Dirigente Scolastico di una scuola vicina",
+      "Da un giudice del TAR e un consigliere comunale"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 49 (Composizione Collegio Revisori dei Conti)",
+    "explanation": "Il Collegio dei Revisori dei Conti presso gli ambiti scolastici è composto da 2 membri effettivi: uno designato dal MEF (Presidente) e uno dal MIM."
+  },
+  {
+    "id": 177,
+    "area": 8,
+    "question": "Nel Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 1), qual è il principio sovraordinato che guida l'intera azione delle stazioni appaltanti nell'affidamento e nell'esecuzione dei contratti?",
+    "options": [
+      "Il principio del risultato (affidamento ed esecuzione del contratto con la massima tempestività e il migliore rapporto possibile tra qualità e prezzo, nel rispetto di legalità, trasparenza e concorrenza)",
+      "Il principio del massimo ribasso assoluto senza riguardo alla qualità",
+      "Il principio dell'esclusività del fornitore storico",
+      "Il principio della segretezza integrale delle procedure di gara"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 36/2023, art. 1 (Principio del risultato)",
+    "explanation": "Il nuovo Codice dei Contratti (D.Lgs. 36/2023) apre con i super-principi del risultato (art. 1), della fiducia (art. 2) e dell'accesso al mercato (art. 3)."
+  },
+  {
+    "id": 178,
+    "area": 8,
+    "question": "Cosa sono il CIG e il CUP richiesti obbligatoriamente nelle procedure di acquisto e nei progetti scolastici (es. PNRR, PON, Erasmus+)?",
+    "options": [
+      "CIG = Codice Identificativo di Gara (rilasciato da ANAC per tracciabilità dei flussi finanziari); CUP = Codice Unico di Progetto (identifica il progetto di investimento pubblico)",
+      "Due codici fiscali dei docenti coinvolti nel progetto",
+      "Due capitoli del Registro Elettronico",
+      "Le sigle dei due sindacati maggiormente rappresentativi"
+    ],
+    "correct": 0,
+    "reference": "L. 136/2010 (Tracciabilità); D.Lgs. 36/2023; L. 3/2003 (CUP)",
+    "explanation": "Il CIG (ANAC) traccia ogni singolo affidamento/contratto pubblico; il CUP identifica in modo univoco ogni progetto di investimento pubblico (come i progetti PNRR)."
+  },
+  {
+    "id": 179,
+    "area": 8,
+    "question": "Ai sensi dell'art. 17 del D.Lgs. 36/2023, in caso di affidamento diretto, quale atto semplificato adotta il Dirigente Scolastico prima dell'avvio della procedura?",
+    "options": [
+      "Una decisione a contrarre (determina a contrarre) che individua l'oggetto, l'importo e il contraente, unitamente alle ragioni della sua scelta e ai requisiti di carattere generale",
+      "Un bando europeo pubblicato sulla Gazzetta Ufficiale dell'UE per 60 giorni",
+      "Una semplice telefonata al fornitore senza alcun atto scritto",
+      "Una delibera del Collegio dei Docenti"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 36/2023, art. 17, comma 2",
+    "explanation": "In caso di affidamento diretto, la decisione a contrarre è un atto unico semplificato che indica oggetto, importo, contraente, motivazione della scelta e possesso dei requisiti."
   },
   {
     "id": 17,
@@ -2191,6 +3018,20 @@
     "correct": 0,
     "reference": "Eurydice — Sistema educativo dei Paesi Bassi",
     "explanation": "Nei Paesi Bassi la 'libertà di educazione' garantisce finanziamento pubblico paritario alle scuole speciali/private; il 'Basisonderwijs' (primaria) dura 8 anni (dai 4 ai 12 anni, obbligatorio dai 5)."
+  },
+  {
+    "id": 180,
+    "area": 9,
+    "question": "[Inglese B2 — EU Education Policy] Choose the correct option to complete the sentence: 'Not only ___ digital competences among teachers, but the European Action Plan also promotes equitable access to high-speed connectivity.'",
+    "options": [
+      "does it strengthen",
+      "it strengthens",
+      "strengthens it",
+      "it does strengthen"
+    ],
+    "correct": 0,
+    "reference": "Lingua Inglese B2 — Negative Inversion (Not only + auxiliary + subject + verb)",
+    "explanation": "Quando una frase inizia con un'espressione negativa o restrittiva come 'Not only', in inglese formale è obbligatoria l'inversione tra ausiliare e soggetto: 'Not only does it strengthen...'."
   }
 ];
 
@@ -2735,7 +3576,7 @@
       a.href = url;
       a.download = scope === 'wrong'
         ? 'ripasso_errori_dirigente_scolastico_notebooklm.md'
-        : 'dispensa_120_quesiti_dirigente_scolastico_notebooklm.md';
+        : 'dispensa_180_quesiti_dirigente_scolastico_notebooklm.md';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
