@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (50 Quesiti)</title>
+  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (90 Quesiti)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -63,7 +63,7 @@
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="header-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
-            50 Quesiti · 9 Aree
+            90 Quesiti · 9 Aree
           </span>
           <span class="text-xs text-[var(--muted-foreground)]">Allenamento & Esame Ufficiale 75 min</span>
         </div>
@@ -128,7 +128,7 @@
             <div>
               <h2 class="text-base font-semibold">Seleziona le aree tematiche</h2>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-                Banca dati completa da 50 quesiti sulle 9 aree ufficiali (inclusi Cicli di istruzione, Filiera 4+2, RUP, GDPR, Inglese B2).
+                Banca dati potenziata a 90 quesiti su tutti i 9 nuclei tematici ufficiali (inclusi Cicli di studio, Leadership, PTOF/RAV, Inclusione/BES, Personale, SNV, Diritto Penale/Sicurezza/GDPR, Contabilità e Sistemi UE/Inglese B2).
               </p>
             </div>
             <div class="flex gap-2">
@@ -163,7 +163,8 @@
                 <option value="10">10 quesiti (rapido)</option>
                 <option value="20" selected>20 quesiti (allenamento)</option>
                 <option value="35">35 quesiti (intenso)</option>
-                <option value="50">Tutti i 50 quesiti</option>
+                <option value="50">50 quesiti (prova intera)</option>
+                <option value="90">Tutti i 90 quesiti</option>
               </select>
             </label>
             <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
@@ -379,14 +380,14 @@
           <div>
             <h2 class="text-base font-semibold">Esporta fonti per Google NotebookLM</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Scarica la dispensa completa (50 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
+              Scarica la dispensa completa (90 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
             </p>
           </div>
           <button
             onclick="exportForNotebookLM('all')"
             class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
           >
-            ⬇ Scarica dispensa 50 quesiti (.md)
+            ⬇ Scarica dispensa 90 quesiti (.md)
           </button>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)] space-y-1">
@@ -459,386 +460,1315 @@
 
   <script>
     const AREAS = [
-      { id: 1, short: "Area 1 · Normativa e Cicli", full: "Sistema educativo, cicli di istruzione e ordinamenti" },
-      { id: 2, short: "Area 2 · Organizzazioni e sicurezza", full: "Conduzione organizzazioni complesse e D.Lgs. 81/2008" },
-      { id: 3, short: "Area 3 · PTOF, RAV e PDM", full: "Programmazione, gestione e organi collegiali" },
-      { id: 4, short: "Area 4 · Inclusione e didattica", full: "Ambienti di apprendimento, BES, PEI/PDP" },
-      { id: 5, short: "Area 5 · Gestione del personale", full: "Organizzazione del lavoro, CCNL e disciplinare" },
-      { id: 6, short: "Area 6 · Valutazione e SNV", full: "Valutazione apprendimenti, personale e processi" },
-      { id: 7, short: "Area 7 · Diritto civ. e amm.", full: "Diritto amministrativo e responsabilità del DS" },
-      { id: 8, short: "Area 8 · Contabilità e appalti", full: "D.I. 129/2018 e Codice dei Contratti D.Lgs. 36/2023" },
-      { id: 9, short: "Area 9 · UE, Inglese B2 e Digitale", full: "Sistemi UE, Inglese B2, GDPR e Competenze Digitali" }
-    ];
+  {
+    "id": 1,
+    "short": "Area 1 · Normativa e Cicli",
+    "full": "Autonomia, cicli di studio, valutazione ed esami di Stato"
+  },
+  {
+    "id": 2,
+    "short": "Area 2 · Leadership e Organizzazione",
+    "full": "Organizzazioni complesse, staff, comunicazione e conflitti"
+  },
+  {
+    "id": 3,
+    "short": "Area 3 · PTOF, RAV, PdM e Rendicontazione",
+    "full": "Programmazione, gestione e valutazione delle scuole"
+  },
+  {
+    "id": 4,
+    "short": "Area 4 · Ambienti, Inclusione e Digitale",
+    "full": "Didattica innovativa, disabilità/DSA/BES, laboratori"
+  },
+  {
+    "id": 5,
+    "short": "Area 5 · Gestione del Personale",
+    "full": "Pubblico impiego, contrattazione, organici e disciplinare"
+  },
+  {
+    "id": 6,
+    "short": "Area 6 · Valutazione e SNV",
+    "full": "SNV, merito, indicatori di qualità e certificazione"
+  },
+  {
+    "id": 7,
+    "short": "Area 7 · Diritto, Privacy, Sicurezza e Penale",
+    "full": "Responsabilità DS, accesso, GDPR, D.Lgs. 81/08, reati PA/minori"
+  },
+  {
+    "id": 8,
+    "short": "Area 8 · Contabilità e Contratti",
+    "full": "D.I. 129/2018, Programma Annuale, Consuntivo, D.Lgs. 36/2023"
+  },
+  {
+    "id": 9,
+    "short": "Area 9 · Sistemi UE e Inglese B2",
+    "full": "Modelli europei, strategie UE, competenze chiave e Inglese B2"
+  }
+];
 
     const QUESTION_BANK = [
-      // ==================== AREA 1 (11 quesiti) ====================
-      {
-        id: 1, area: 1,
-        question: "Ai sensi del D.P.R. 275/1999, quale organo elabora il Piano Triennale dell'Offerta Formativa (PTOF) sulla base degli indirizzi definiti dal Dirigente Scolastico?",
-        options: ["Il Consiglio di Istituto", "Il Collegio dei Docenti", "La Giunta Esecutiva", "Il Comitato per la valutazione dei docenti"],
-        correct: 1, reference: "D.P.R. 275/1999, art. 3 (modif. L. 107/2015)",
-        explanation: "Il PTOF è elaborato dal Collegio dei Docenti sulla base degli indirizzi definiti dal Dirigente Scolastico, ed è poi approvato dal Consiglio di Istituto."
-      },
-      {
-        id: 2, area: 1,
-        question: "Secondo il D.Lgs. 62/2017, nella scuola secondaria di primo grado, quale requisito minimo di frequenza è richiesto per la validità dell'anno scolastico, fatte salve le deroghe deliberate dal Collegio dei Docenti?",
-        options: ["Almeno due terzi del monte ore annuale personalizzato", "Almeno tre quarti del monte ore annuale personalizzato", "Almeno l'80% dei giorni di lezione effettivi", "Almeno 160 giorni di presenza certificata"],
-        correct: 1, reference: "D.Lgs. 62/2017, art. 5, comma 1",
-        explanation: "Nella scuola secondaria di primo grado è richiesta la frequenza di almeno tre quarti del monte ore annuale personalizzato."
-      },
-      {
-        id: 19, area: 1,
-        question: "[Cicli di istruzione] Ai sensi della Legge 296/2006 (art. 1, c. 622) e del D.M. 139/2007, qual è la durata dell'obbligo di istruzione in Italia?",
-        options: ["8 anni, corrispondenti all'intero primo ciclo di istruzione", "10 anni, nella fascia di età compresa tra i 6 e i 16 anni", "12 anni, fino al compimento del 18° anno di età", "13 anni, comprensivi della scuola dell'infanzia"],
-        correct: 1, reference: "L. 296/2006, art. 1, c. 622; D.M. 139/2007",
-        explanation: "L'obbligo di istruzione ha durata di 10 anni (6–16 anni). Il diritto-dovere di istruzione e formazione (D.Lgs. 76/2005) si estende invece fino a 18 anni o al conseguimento di una qualifica."
-      },
-      {
-        id: 20, area: 1,
-        question: "[Cicli di istruzione] Secondo il D.P.R. 89/2009, come è articolato il Primo Ciclo di istruzione in Italia?",
-        options: ["Scuola dell'infanzia (3 anni) e scuola primaria (5 anni)", "Scuola primaria (5 anni) e scuola secondaria di primo grado (3 anni)", "Scuola primaria (5 anni), secondaria di I grado (3 anni) e biennio superiore (2 anni)", "Esclusivamente dalla scuola primaria di durata quinquennale"],
-        correct: 1, reference: "L. 53/2003, art. 2; D.P.R. 89/2009",
-        explanation: "Il Primo Ciclo ha durata complessiva di 8 anni: scuola primaria (5 anni) + scuola secondaria di I grado (3 anni). La scuola dell'infanzia appartiene al sistema integrato 0–6 (D.Lgs. 65/2017)."
-      },
-      {
-        id: 21, area: 1,
-        question: "[Cicli di istruzione] Ai sensi del D.Lgs. 61/2017 di revisione dei percorsi dell'istruzione professionale, quale strumento personalizzato deve essere redatto dal consiglio di classe per ogni studente entro il 31 gennaio del primo anno?",
-        options: ["Il Piano Educativo Individualizzato (PEI)", "Il Progetto Formativo Individuale (PFI)", "Il Piano Didattico Personalizzato (PDP)", "Il Bilancio delle Competenze Iniziali (BCI)"],
-        correct: 1, reference: "D.Lgs. 61/2017, art. 5, c. 1, lett. a)",
-        explanation: "Per ciascuno studente degli istituti professionali è redatto un Progetto Formativo Individuale (PFI), finalizzato a personalizzare il percorso didattico."
-      },
-      {
-        id: 22, area: 1,
-        question: "[Cicli di istruzione] Secondo il D.P.R. 89/2009, qual è l'orario di funzionamento ordinario della scuola dell'infanzia?",
-        options: ["25 ore settimanali, non estendibili", "40 ore settimanali, con possibilità di estensione fino a 50 ore o riduzione a 25 ore (solo turno antimeridiano)", "30 ore settimanali obbligatorie", "36 ore settimanali con mensa obbligatoria"],
-        correct: 1, reference: "D.P.R. 89/2009, art. 2, comma 5",
-        explanation: "L'orario ordinario della scuola dell'infanzia è di 40 ore settimanali (estendibile fino a 50 ore o riducibile a 25 ore solo al mattino su richiesta delle famiglie)."
-      },
-      {
-        id: 23, area: 1,
-        question: "[Cicli di istruzione] Quale durata minima complessiva hanno i Percorsi per le Competenze Trasversali e per l'Orientamento (PCTO) nel secondo biennio e nell'ultimo anno dei Licei (L. 145/2018)?",
-        options: ["Almeno 210 ore", "Almeno 150 ore", "Almeno 90 ore", "Almeno 400 ore"],
-        correct: 2, reference: "L. 145/2018, art. 1, comma 784",
-        explanation: "Le ore minime di PCTO nel triennio finale sono: almeno 90 ore nei Licei, 150 negli Istituti Tecnici e 210 negli Istituti Professionali."
-      },
-      {
-        id: 24, area: 1,
-        question: "[Cicli di istruzione] Cosa sono i CPIA disciplinati dal D.P.R. 263/2012?",
-        options: ["Centri Provinciali per l'Istruzione degli Adulti, istituzioni scolastiche autonome articolate in reti territoriali di servizio", "Comitati Provinciali per l'Inclusione degli Alunni con disabilità", "Consorzi Pubblici per l'Innovazione dell'Apprendistato", "Centri di Programmazione degli Istituti Agrari"],
-        correct: 0, reference: "D.P.R. 263/2012",
-        explanation: "I CPIA sono istituzioni scolastiche autonome dedicate all'istruzione degli adulti (alfabetizzazione italiano L2, percorsi di primo livello e in rete di secondo livello)."
-      },
-      {
-        id: 37, area: 1,
-        question: "[Cicli di istruzione] Cosa prevede la riforma della filiera tecnologico-professionale '4+2' istituita dalla Legge 121/2024?",
-        options: ["Un percorso quadriennale di istruzione tecnica o professionale collegato a un biennio di specializzazione presso gli ITS Academy", "Quattro anni di scuola primaria seguiti da due anni di scuola media", "Quattro anni di liceo classico più due anni di università", "Un percorso biennale obbligatorio dopo la scuola dell'infanzia"],
-        correct: 0, reference: "L. 121/2024 (Filiera formativa tecnologico-professionale)",
-        explanation: "La Legge 121/2024 istituisce la filiera tecnologico-professionale 4+2, composta da percorsi quadriennali di istruzione tecnica/professionale integrati con i percorsi biennali degli ITS Academy."
-      },
-      {
-        id: 38, area: 1,
-        question: "[Cicli di istruzione] Ai sensi della Legge 92/2019, l'insegnamento trasversale dell'Educazione Civica nel primo e secondo ciclo prevede un orario minimo annuale pari a:",
-        options: ["Non inferiore a 33 ore annue", "Non inferiore a 66 ore annue", "Non inferiore a 18 ore annue", "A discrezione totale del singolo docente senza minimo orario"],
-        correct: 0, reference: "L. 92/2019, art. 2, comma 3",
-        explanation: "L'insegnamento trasversale dell'Educazione Civica ha un orario complessivo annuo non inferiore a 33 ore, da svolgersi nell'ambito del monte ore obbligatorio previsto dagli ordinamenti vigenti."
-      },
-      {
-        id: 39, area: 1,
-        question: "[Cicli di istruzione] Secondo il D.Lgs. 62/2017 (art. 8), da quali prove è costituito l'Esame di Stato conclusivo del primo ciclo di istruzione?",
-        options: ["Due prove scritte (Italiano e Matematica) e un colloquio", "Tre prove scritte (Italiano, competenze logico-matematiche, lingue straniere) e un colloquio", "Unicamente da un colloquio interdisciplinare", "Quattro prove scritte incluse le prove INVALSI"],
-        correct: 1, reference: "D.Lgs. 62/2017, art. 8, comma 3",
-        explanation: "L'Esame di Stato del primo ciclo è costituito da tre prove scritte (italiano, competenze logico-matematiche, lingue straniere) e da un colloquio."
-      },
-
-      // ==================== AREA 2 (5 quesiti) ====================
-      {
-        id: 3, area: 2,
-        question: "Ai sensi dell'art. 17 del D.Lgs. 81/2008, quale tra i seguenti obblighi del Dirigente Scolastico, in qualità di datore di lavoro, NON è delegabile?",
-        options: ["La designazione degli addetti al servizio di prevenzione incendi e primo soccorso", "La valutazione di tutti i rischi con la conseguente elaborazione del DVR e la designazione del RSPP", "L'organizzazione delle prove di evacuazione periodiche", "La verifica della corretta tenuta del registro dei controlli antincendio"],
-        correct: 1, reference: "D.Lgs. 81/2008, art. 17",
-        explanation: "Il datore di lavoro non può delegare la valutazione di tutti i rischi con la conseguente elaborazione del DVR e la designazione del RSPP."
-      },
-      {
-        id: 4, area: 2,
-        question: "Ai sensi dell'art. 25 del D.Lgs. 165/2001, nello svolgimento delle proprie funzioni organizzative e amministrative, il Dirigente Scolastico può avvalersi di docenti da lui individuati ai quali possono essere delegati specifici compiti?",
-        options: ["Sì, ma solo previa elezione da parte del Collegio dei Docenti", "Sì, può avvalersi di docenti da lui individuati ai quali delegare specifici compiti", "No, le funzioni organizzative sono attribuite esclusivamente al DSGA", "Sì, ma esclusivamente per la sostituzione in caso di assenza superiore a 30 giorni"],
-        correct: 1, reference: "D.Lgs. 165/2001, art. 25, comma 5",
-        explanation: "Il dirigente scolastico può avvalersi di docenti da lui individuati, ai quali possono essere delegati specifici compiti."
-      },
-      {
-        id: 25, area: 2,
-        question: "In materia di sicurezza negli edifici scolastici (D.Lgs. 81/2008, art. 18, c. 3), a chi spettano gli obblighi relativi agli interventi strutturali e di manutenzione necessari per assicurare la sicurezza dei locali?",
-        options: ["Al Dirigente Scolastico mediante i fondi del Programma Annuale", "All'Ente locale proprietario (Comune per il I ciclo, Provincia/Città Metropolitana per il II ciclo), restando in capo al DS l'obbligo di richiesta formale", "Al Responsabile del Servizio di Prevenzione e Protezione (RSPP)", "Al Ministero dell'Istruzione e del Merito in via diretta"],
-        correct: 1, reference: "D.Lgs. 81/2008, art. 18, comma 3",
-        explanation: "Gli interventi strutturali e di manutenzione spettano all'Ente locale. Il DS assolve il proprio obbligo richiedendone formalmente l'adempimento e adottando misure organizzative di cautela."
-      },
-      {
-        id: 26, area: 2,
-        question: "Ai sensi dell'art. 35 del D.Lgs. 81/2008, con quale frequenza minima il Dirigente Scolastico (nelle scuole con più di 15 lavoratori) deve indire la riunione periodica di prevenzione e protezione dai rischi?",
-        options: ["Almeno una volta all'anno", "Ogni tre anni, in coincidenza con il PTOF", "Ogni sei mesi obbligatoriamente", "Solo a seguito di un infortunio grave"],
-        correct: 0, reference: "D.Lgs. 81/2008, art. 35, comma 1",
-        explanation: "Nelle unità produttive con più di 15 lavoratori, il datore di lavoro indice almeno una volta all'anno la riunione periodica di prevenzione e protezione."
-      },
-      {
-        id: 40, area: 2,
-        question: "Secondo il D.M. 26 agosto 1992 (Norme di prevenzione incendi per l'edilizia scolastica), quante prove di evacuazione devono essere effettuate almeno nel corso di ciascun anno scolastico?",
-        options: ["Almeno una volta all'anno", "Almeno due volte nel corso dell'anno scolastico", "Almeno una volta al mese", "Solo in caso di cambio di edificio"],
-        correct: 1, reference: "D.M. 26 agosto 1992, punto 12.0",
-        explanation: "La normativa antincendio per l'edilizia scolastica prescrive l'effettuazione di almeno due prove di evacuazione nel corso di ciascun anno scolastico."
-      },
-
-      // ==================== AREA 3 (5 quesiti) ====================
-      {
-        id: 5, area: 3,
-        question: "Nel procedimento di valutazione delle istituzioni scolastiche disciplinato dal D.P.R. 80/2013, quale fase segue immediatamente l'autovalutazione (RAV) e la definizione del Piano di Miglioramento (PDM)?",
-        options: ["La valutazione esterna da parte dei Nuclei di Valutazione Esterna (NEV) e le azioni di miglioramento", "L'approvazione del Conto Consuntivo da parte dei Revisori dei Conti", "La pubblicazione immediata del Bilancio di Previsione", "La ridefinizione dell'organico dell'autonomia da parte dell'USR"],
-        correct: 0, reference: "D.P.R. 80/2013, art. 6",
-        explanation: "Le 4 fasi del SNV sono: 1) Autovalutazione (RAV e PDM); 2) Valutazione esterna (NEV); 3) Azioni di miglioramento; 4) Rendicontazione sociale."
-      },
-      {
-        id: 6, area: 3,
-        question: "Entro quale termine il PTOF può essere rivisto annualmente dalle istituzioni scolastiche ai sensi della Legge 107/2015?",
-        options: ["Entro il 31 dicembre di ciascun anno solare", "Entro il mese di ottobre di ciascun anno scolastico", "Entro il 31 agosto prima dell'inizio delle lezioni", "Non è mai modificabile prima della scadenza del triennio"],
-        correct: 1, reference: "L. 107/2015, art. 1, comma 12",
-        explanation: "Il PTOF è predisposto entro ottobre dell'anno precedente al triennio e può essere rivisto annualmente entro il mese di ottobre."
-      },
-      {
-        id: 27, area: 3,
-        question: "Quale documento conclude il ciclo triennale di valutazione delle istituzioni scolastiche previsto dal D.P.R. 80/2013, comunicando alla comunità e al territorio i risultati raggiunti?",
-        options: ["La Relazione illustrativa al Programma Annuale", "La Rendicontazione Sociale", "Il Piano Annuale delle Attività (PAA)", "Il Regolamento di Istituto"],
-        correct: 1, reference: "D.P.R. 80/2013, art. 6, c. 1, lett. d)",
-        explanation: "La Rendicontazione Sociale conclude il ciclo triennale di valutazione, rendendo trasparenti i risultati conseguiti rispetto alle priorità del RAV."
-      },
-      {
-        id: 28, area: 3,
-        question: "Ai sensi del D.Lgs. 297/1994 (Testo Unico), chi presiede il Consiglio di Istituto?",
-        options: ["Il Dirigente Scolastico", "Uno dei membri eletto tra i rappresentanti dei genitori degli alunni", "Il DSGA con funzioni di presidente e segretario", "Il docente più anziano per servizio"],
-        correct: 1, reference: "D.Lgs. 297/1994, art. 8, comma 6",
-        explanation: "Il Consiglio di Istituto è presieduto da uno dei membri eletto tra i rappresentanti dei genitori degli alunni. Il DS presiede invece la Giunta Esecutiva e il Collegio Docenti."
-      },
-      {
-        id: 41, area: 3,
-        question: "Secondo il CCNL Istruzione e Ricerca, chi predispone il Piano Annuale delle Attività (PAA) dei docenti e chi lo delibera?",
-        options: ["Lo predispone il Dirigente Scolastico e lo delibera il Collegio dei Docenti", "Lo predispone il DSGA e lo approva il Consiglio di Istituto", "Lo predispone la RSU d'istituto e lo ratifica il DS", "Lo predispone il Consiglio di Istituto e lo approva l'USR"],
-        correct: 0, reference: "CCNL Istruzione e Ricerca, art. 43 (già art. 28 CCNL 2007)",
-        explanation: "Il Piano Annuale delle Attività dei docenti è predisposto dal Dirigente Scolastico sulla base delle eventuali proposte degli organi collegiali ed è deliberato dal Collegio dei Docenti."
-      },
-
-      // ==================== AREA 4 (5 quesiti) ====================
-      {
-        id: 7, area: 4,
-        question: "Secondo il D.Lgs. 66/2017 (come modif. dal D.Lgs. 96/2019), quale soggetto elabora e approva il Piano Educativo Individualizzato (PEI) per l'alunno con disabilità certificata?",
-        options: ["Il solo docente di sostegno, previa firma del Dirigente Scolastico", "Il Gruppo di Lavoro Operativo per l'inclusione (GLO)", "Il Gruppo di Lavoro per l'Inclusione (GLI) d'istituto", "L'Unità di Valutazione Multidisciplinare dell'ASL in via esclusiva"],
-        correct: 1, reference: "D.Lgs. 66/2017, art. 7 e art. 9, c. 10",
-        explanation: "Il PEI è elaborato e approvato dal GLO, composto dai docenti della classe, dai genitori, dalle figure professionali specifiche e con il supporto dell'UVM."
-      },
-      {
-        id: 8, area: 4,
-        question: "Ai sensi della Legge 170/2010, per uno studente con diagnosi di Disturbo Specifico di Apprendimento (DSA), la scuola è tenuta a predisporre:",
-        options: ["Un Piano Educativo Individualizzato (PEI) con assegnazione obbligatoria del docente di sostegno", "Un Piano Didattico Personalizzato (PDP) con strumenti compensativi e misure dispensative", "Un semplice verbale di consiglio di classe senza coinvolgimento della famiglia", "Un programma differenziato che esclude il conseguimento del titolo di studio"],
-        correct: 1, reference: "L. 170/2010, art. 5; D.M. 5669/2011",
-        explanation: "Per gli alunni con DSA la scuola redige il Piano Didattico Personalizzato (PDP) con strumenti compensativi e misure dispensative."
-      },
-      {
-        id: 29, area: 4,
-        question: "Ai sensi del D.I. 182/2020 (come modif. dal D.I. 153/2023), entro quale mese dell'anno scolastico deve essere di norma redatto e approvato il PEI definitivo?",
-        options: ["Entro il mese di settembre", "Entro il mese di ottobre", "Entro il mese di dicembre", "Entro il termine del primo quadrimestre"],
-        correct: 1, reference: "D.I. 182/2020, art. 15, comma 1",
-        explanation: "Il PEI è redatto in via definitiva e approvato dal GLO di norma non oltre il mese di ottobre."
-      },
-      {
-        id: 30, area: 4,
-        question: "In base al D.Lgs. 66/2017 (art. 8), quale documento è parte integrante del PTOF e definisce le modalità per l'utilizzo coordinato delle risorse per l'inclusione scolastica d'istituto?",
-        options: ["Il Piano per l'Inclusione (PI)", "Il Profilo di Funzionamento (PF)", "Il Progetto Individuale (ex art. 14 L. 328/2000)", "Il Piano Annuale dei Flussi di Cassa"],
-        correct: 0, reference: "D.Lgs. 66/2017, art. 8",
-        explanation: "Nell'ambito del PTOF ciascuna scuola predispone il Piano per l'Inclusione (PI), supportata dal GLI."
-      },
-      {
-        id: 42, area: 4,
-        question: "Secondo il D.Lgs. 66/2017, quale documento redatto secondo i criteri del modello bio-psico-sociale ICF dell'OMS sostituisce la Diagnosi Funzionale (DF) e il Profilo Dinamico Funzionale (PDF)?",
-        options: ["Il Profilo di Funzionamento", "Il Piano Didattico Personalizzato", "Il Bilancio Sociale di Classe", "La Certificazione delle Competenze"],
-        correct: 0, reference: "D.Lgs. 66/2017, art. 5, comma 3",
-        explanation: "Il Profilo di Funzionamento, redatto dall'Unità di Valutazione Multidisciplinare secondo il modello ICF dell'OMS, ricomprende e sostituisce la Diagnosi Funzionale e il Profilo Dinamico Funzionale."
-      },
-
-      // ==================== AREA 5 (5 quesiti) ====================
-      {
-        id: 9, area: 5,
-        question: "Ai sensi dell'art. 55-bis del D.Lgs. 165/2001, per le infrazioni di minore gravità (fino alla sospensione dal servizio fino a 10 giorni) commesse dal personale ATA, chi è competente per il procedimento disciplinare?",
-        options: ["Esclusivamente l'Ufficio per i Procedimenti Disciplinari (UPD) presso l'USR", "Il Dirigente Scolastico, responsabile della struttura in cui il dipendente lavora", "Il Direttore dei Servizi Generali e Amministrativi (DSGA)", "Il Consiglio di Istituto in seduta riservata"],
-        correct: 1, reference: "D.Lgs. 165/2001, art. 55-bis, c. 1 e 9-quater",
-        explanation: "Per le infrazioni di minore gravità (fino a 10 giorni di sospensione), la competenza è del Dirigente Scolastico."
-      },
-      {
-        id: 10, area: 5,
-        question: "Nell'ambito delle relazioni sindacali di istituto (CCNL Istruzione e Ricerca), quale delle seguenti materie è oggetto di contrattazione integrativa a livello di singola istituzione scolastica?",
-        options: ["L'assegnazione dei docenti alle classi e alle sezioni", "I criteri per la ripartizione delle risorse del Fondo per il Miglioramento dell'Offerta Formativa (FMOF)", "La definizione dell'orario delle lezioni curricolari", "La nomina dei collaboratori del Dirigente Scolastico"],
-        correct: 1, reference: "CCNL Istruzione e Ricerca 2019-2021, art. 30",
-        explanation: "I criteri per la ripartizione del FMOF e l'attribuzione dei compensi accessori sono oggetto di contrattazione integrativa d'istituto."
-      },
-      {
-        id: 31, area: 5,
-        question: "Ai sensi dell'art. 55-bis, c. 4 del D.Lgs. 165/2001, entro quanti giorni dalla notizia dell'infrazione deve essere contestato per iscritto l'addebito al dipendente?",
-        options: ["Entro 5 giorni lavorativi", "Con immediatezza e comunque non oltre 30 giorni", "Entro 60 giorni solari", "Entro 120 giorni dalla segnalazione"],
-        correct: 1, reference: "D.Lgs. 165/2001, art. 55-bis, comma 4",
-        explanation: "La contestazione scritta va effettuata con immediatezza e comunque non oltre 30 giorni. Il procedimento si conclude entro 120 giorni dalla contestazione."
-      },
-      {
-        id: 43, area: 5,
-        question: "Il Codice di comportamento dei dipendenti pubblici (D.P.R. 62/2013, aggiornato dal D.P.R. 81/2023) fissa un limite massimo di valore orientativo per i regali o altre utilità di modico valore che il dipendente può accettare. A quanto ammonta?",
-        options: ["Non superiore a 150 euro, anche sotto forma di sconto", "Non superiore a 500 euro annui", "Non superiore a 50 euro", "È consentito qualsiasi regalo purché dichiarato al DSGA"],
-        correct: 0, reference: "D.P.R. 62/2013, art. 4, comma 5",
-        explanation: "Per regali o altre utilità di modico valore si intendono quelle di valore non superiore, in via orientativa, a 150 euro, anche sotto forma di sconto."
-      },
-      {
-        id: 44, area: 5,
-        question: "Quale atto definisce le direttive di massima del Dirigente Scolastico nei confronti del Direttore dei Servizi Generali e Amministrativi (DSGA) per l'organizzazione dei servizi amministrativi e generali?",
-        options: ["La Direttiva di massima del Dirigente Scolastico, sulla cui base il DSGA predispone il Piano delle attività del personale ATA", "La delibera del Collegio dei Docenti di inizio anno", "Il verbale della Giunta Esecutiva", "La contrattazione nazionale ARAN"],
-        correct: 0, reference: "D.Lgs. 165/2001, art. 25, c. 5; CCNL Istruzione e Ricerca",
-        explanation: "Il Dirigente Scolastico impartisce le direttive di massima al DSGA, il quale, nell'ambito dell'autonomia operativa assegnata, predispone la proposta di Piano delle attività del personale ATA che il DS poi adotta."
-      },
-
-      // ==================== AREA 6 (4 quesiti) ====================
-      {
-        id: 11, area: 6,
-        question: "Ai sensi della Legge 107/2015 (art. 1, c. 129), in quale composizione opera il Comitato per la valutazione dei docenti quando esprime il parere sul superamento del periodo di formazione e di prova?",
-        options: ["In composizione plenaria, inclusi i rappresentanti dei genitori/studenti e il componente esterno", "In composizione ristretta: Dirigente Scolastico, tre docenti dell'istituzione scolastica ed è integrato dal docente tutor", "Esclusivamente il Dirigente Scolastico e il docente tutor", "Il Collegio dei Docenti integrato dal Dirigente Scolastico"],
-        correct: 1, reference: "D.Lgs. 297/1994, art. 11 (sost. L. 107/2015)",
-        explanation: "Per il periodo di prova, il Comitato opera in forma ristretta: DS, 3 docenti dell'istituto + docente tutor."
-      },
-      {
-        id: 12, area: 6,
-        question: "Quale ente nazionale ha il compito di effettuare rilevazioni periodiche e sistematiche sugli apprendimenti degli studenti (prove nazionali) e supportare il Sistema Nazionale di Valutazione?",
-        options: ["ANVUR", "INVALSI", "INDIRE", "CSPI"],
-        correct: 1, reference: "D.P.R. 80/2013, art. 2 e 3",
-        explanation: "L'INVALSI coordina il SNV ed effettua le rilevazioni nazionali sugli apprendimenti. INDIRE supporta i processi di miglioramento e innovazione."
-      },
-      {
-        id: 32, area: 6,
-        question: "Ai sensi del D.Lgs. 62/2017 (art. 13), la partecipazione alle prove nazionali INVALSI nell'ultimo anno della scuola secondaria di secondo grado costituisce:",
-        options: ["Un requisito di ammissione all'Esame di Stato, ma il relativo esito non concorre alla determinazione del voto finale", "Un elemento facoltativo a discrezione dello studente", "Una prova il cui punteggio vale il 20% del voto finale dell'Esame di Stato", "Una verifica sostituibile dal colloquio orale"],
-        correct: 0, reference: "D.Lgs. 62/2017, art. 13, c. 2, lett. b)",
-        explanation: "La partecipazione alle prove INVALSI è requisito di ammissione all'Esame di Stato del II ciclo, ma l'esito non incide sul voto finale."
-      },
-      {
-        id: 45, area: 6,
-        question: "Con la Legge 150/2024, come viene espressa la valutazione periodica e finale degli apprendimenti nella scuola primaria?",
-        options: ["Attraverso giudizi sintetici (da Ottimo a Non sufficiente) correlati alla descrizione dei livelli di apprendimento raggiunti", "Esclusivamente tramite voti numerici in decimi senza alcuna descrizione", "Unicamente mediante un giudizio globale di ammissione/non ammissione", "Attraverso lettere dalla A alla F secondo il modello anglosassone"],
-        correct: 0, reference: "L. 150/2024, art. 1 (modif. D.Lgs. 62/2017)",
-        explanation: "La Legge 150/2024 ha reintrodotto nella scuola primaria i giudizi sintetici (Ottimo, Distinto, Buono, Discreto, Sufficiente, Non sufficiente) correlati alla descrizione dei livelli di apprendimento."
-      },
-
-      // ==================== AREA 7 (5 quesiti) ====================
-      {
-        id: 13, area: 7,
-        question: "Ai sensi della Legge 241/1990, il diritto di accesso documentale (art. 22) può essere esercitato da:",
-        options: ["Chiunque, senza alcuna limitazione soggettiva e senza necessità di motivazione", "Tutti i soggetti privati che abbiano un interesse diretto, concreto e attuale, corrispondente a una situazione giuridicamente tutelata e collegata al documento", "Esclusivamente dai dipendenti pubblici in servizio presso la stessa amministrazione", "Solo previa autorizzazione del Giudice Amministrativo (TAR)"],
-        correct: 1, reference: "L. 241/1990, art. 22, c. 1, lett. b)",
-        explanation: "L'accesso documentale ex L. 241/1990 richiede un interesse diretto, concreto e attuale, corrispondente a una situazione giuridicamente tutelata."
-      },
-      {
-        id: 14, area: 7,
-        question: "Quale giudice è competente a giudicare in materia di responsabilità amministrativo-contabile (danno erariale) del Dirigente Scolastico?",
-        options: ["Il Tribunale Amministrativo Regionale (TAR)", "La Corte dei Conti", "Il Giudice del Lavoro presso il Tribunale Ordinario", "Il Consiglio di Stato"],
-        correct: 1, reference: "Costituzione, art. 103; D.Lgs. 174/2016",
-        explanation: "La giurisdizione in materia di contabilità pubblica e danno erariale spetta alla Corte dei Conti."
-      },
-      {
-        id: 33, area: 7,
-        question: "Ai sensi dell'art. 2 della Legge 241/1990, qual è il termine generale entro cui le pubbliche amministrazioni devono concludere un procedimento amministrativo, salvo diverso termine previsto da legge o regolamento?",
-        options: ["15 giorni", "30 giorni", "60 giorni", "90 giorni"],
-        correct: 1, reference: "L. 241/1990, art. 2, comma 2",
-        explanation: "In assenza di un termine diverso, i procedimenti amministrativi delle amministrazioni statali devono concludersi entro 30 giorni."
-      },
-      {
-        id: 46, area: 7,
-        question: "In materia di responsabilità civile per danni causati dagli alunni durante il tempo in cui sono sottoposti alla vigilanza del personale scolastico (art. 61 L. 312/1980), nei confronti del danneggiato risponde in via diretta:",
-        options: ["Il Ministero dell'Istruzione e del Merito (che può poi esercitare azione di rivalsa in caso di dolo o colpa grave)", "Esclusivamente il singolo docente con il proprio patrimonio personale", "Il Consiglio di Istituto in solido", "Il Comune proprietario dell'edificio"],
-        correct: 0, reference: "L. 312/1980, art. 61; art. 2048 c.c.",
-        explanation: "L'art. 61 della L. 312/1980 prevede la sostituzione dell'Amministrazione (MIM) nella legittimazione passiva rispetto al danneggiato, limitando la responsabilità patrimoniale del personale scolastico ai soli casi di dolo o colpa grave."
-      },
-      {
-        id: 47, area: 7,
-        question: "A differenza dell'accesso documentale (L. 241/1990), l'accesso civico generalizzato (FOIA, art. 5, c. 2 D.Lgs. 33/2013):",
-        options: ["Può essere esercitato da chiunque senza necessità di motivazione né di dimostrare un interesse diretto, fatti salvi i limiti di legge", "È riservato esclusivamente ai giornalisti iscritti all'albo", "Richiede sempre il pagamento di una marca da bollo da 16 euro", "Riguarda solo i documenti già pubblicati in Amministrazione Trasparente"],
-        correct: 0, reference: "D.Lgs. 33/2013, art. 5, comma 2",
-        explanation: "L'accesso civico generalizzato (FOIA) consente a chiunque di accedere a dati e documenti detenuti dalla PA ulteriori rispetto a quelli oggetto di pubblicazione obbligatoria, senza necessità di motivazione, nel rispetto dei limiti relativi a interessi pubblici e privati."
-      },
-
-      // ==================== AREA 8 (6 quesiti) ====================
-      {
-        id: 15, area: 8,
-        question: "Ai sensi del D.I. 129/2018, chi predispone il Programma Annuale e chi lo approva?",
-        options: ["Lo predispone il DSGA in autonomia e lo approva il Collegio dei Docenti", "Lo predispone il Dirigente Scolastico con la collaborazione del DSGA, lo propone la Giunta Esecutiva e lo approva il Consiglio di Istituto", "Lo predispone il Consiglio di Istituto e lo approvano i Revisori dei Conti", "Lo predispone l'Ufficio Scolastico Regionale e lo ratifica il Dirigente Scolastico"],
-        correct: 1, reference: "D.I. 129/2018, art. 5, commi 1 e 8",
-        explanation: "Il Programma Annuale è predisposto dal DS con il DSGA, proposto dalla Giunta Esecutiva (con parere dei Revisori) e approvato dal Consiglio di Istituto."
-      },
-      {
-        id: 16, area: 8,
-        question: "Ai sensi del nuovo Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 50), qual è la soglia massima per l'affidamento diretto di servizi e forniture?",
-        options: ["Inferiore a 40.000 euro", "Inferiore a 140.000 euro", "Inferiore a 221.000 euro", "Inferiore a 10.000 euro"],
-        correct: 1, reference: "D.Lgs. 36/2023, art. 50, c. 1, lett. b)",
-        explanation: "L'affidamento diretto di servizi e forniture è consentito per importi inferiori a 140.000 euro (per lavori: inferiore a 150.000 euro)."
-      },
-      {
-        id: 34, area: 8,
-        question: "Secondo il D.I. 129/2018 (art. 23), entro quale data il Consiglio di Istituto deve di norma approvare il Conto Consuntivo dell'esercizio finanziario precedente?",
-        options: ["Entro il 31 gennaio", "Entro il 30 aprile", "Entro il 30 giugno", "Entro il 15 marzo"],
-        correct: 1, reference: "D.I. 129/2018, art. 23, comma 2",
-        explanation: "Il Conto Consuntivo è predisposto dal DSGA entro il 15 marzo, esaminato dai Revisori e approvato dal Consiglio di Istituto entro il 30 aprile."
-      },
-      {
-        id: 35, area: 8,
-        question: "Nel D.I. 129/2018 (art. 45), per gli affidamenti di lavori, servizi e forniture di importo superiore a 10.000 euro, chi delibera i criteri e i limiti per lo svolgimento dell'attività negoziale da parte del DS?",
-        options: ["Il Collegio dei Docenti", "Il Consiglio di Istituto", "Il DSGA", "I Revisori dei Conti"],
-        correct: 1, reference: "D.I. 129/2018, art. 45, c. 2, lett. a)",
-        explanation: "Spetta al Consiglio di Istituto deliberare criteri e limiti per gli affidamenti di importo superiore a 10.000 euro."
-      },
-      {
-        id: 48, area: 8,
-        question: "Nel nuovo Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 15), la figura del RUP (Responsabile Unico del Progetto) viene nominata:",
-        options: ["Nel primo atto di avvio dell'intervento pubblico da realizzare mediante un contratto", "Solo dopo l'aggiudicazione definitiva della gara", "Esclusivamente dal Ministero dell'Economia e delle Finanze", "Solo per appalti di importo superiore alla soglia comunitaria"],
-        correct: 0, reference: "D.Lgs. 36/2023, art. 15, comma 1",
-        explanation: "Nel primo atto di avvio dell'intervento pubblico le stazioni appaltanti nominano un Responsabile Unico del Progetto (RUP) per le fasi di programmazione, progettazione, affidamento e per l'esecuzione."
-      },
-      {
-        id: 49, area: 8,
-        question: "Ai sensi dell'art. 21 del D.I. 129/2018, chi gestisce il fondo economale per le minute spese e chi ne determina la consistenza massima in sede di approvazione del Programma Annuale?",
-        options: ["Lo gestisce il DSGA; la consistenza massima e l'importo massimo di ogni spesa sono stabiliti dal Consiglio di Istituto", "Lo gestisce il Dirigente Scolastico; l'importo è deciso dal Collegio Docenti", "Lo gestiscono i Revisori dei Conti", "È stato abolito dal D.I. 129/2018"],
-        correct: 0, reference: "D.I. 129/2018, art. 21, commi 1 e 2",
-        explanation: "La consistenza massima del fondo economale per le minute spese e l'importo massimo di ciascuna spesa sono stabiliti dal Consiglio di Istituto; la gestione spetta al DSGA."
-      },
-
-      // ==================== AREA 9 (4 quesiti) ====================
-      {
-        id: 17, area: 9,
-        question: "[Inglese B2] Choose the correct sentence to complete the formal notice to parents: 'Should the weather conditions deteriorate further, the school trip ___ postponed to next month.'",
-        options: ["will be", "would have been", "is being", "was"],
-        correct: 0, reference: "Lingua Inglese B2 — First Conditional with Inversion",
-        explanation: "'Should the weather conditions deteriorate...' equivale a 'If the weather conditions deteriorate...' (First Conditional) e richiede 'will be postponed'."
-      },
-      {
-        id: 18, area: 9,
-        question: "[Competenze Digitali & Privacy] In base al GDPR (UE 2016/679), in caso di violazione dei dati personali (data breach) che presenti un rischio per i diritti degli interessati, entro quanto tempo il Titolare deve notificarla al Garante?",
-        options: ["Entro 72 ore dal momento in cui ne è venuto a conoscenza", "Entro 15 giorni lavorativi dalla scoperta", "Entro 24 ore, esclusivamente tramite posta raccomandata", "Solo in occasione della relazione annuale del DPO"],
-        correct: 0, reference: "Regolamento UE 2016/679 (GDPR), art. 33",
-        explanation: "In caso di data breach il Titolare notifica la violazione al Garante Privacy senza ingiustificato ritardo e, ove possibile, entro 72 ore."
-      },
-      {
-        id: 36, area: 9,
-        question: "[Sistemi educativi UE] Qual è il quadro di riferimento europeo che descrive le 8 competenze chiave per l'apprendimento permanente, aggiornato il 22 maggio 2018?",
-        options: ["Il Quadro DigCompEdu", "La Raccomandazione del Consiglio UE sulle competenze chiave per l'apprendimento permanente (2018)", "Il Trattato di Bologna sull'istruzione superiore", "Il Programma PISA dell'OCSE"],
-        correct: 1, reference: "Raccomandazione del Consiglio UE del 22 maggio 2018",
-        explanation: "La Raccomandazione del 22 maggio 2018 aggiorna le 8 competenze chiave per l'apprendimento permanente (alfabetica funzionale, multilinguistica, STEM, digitale, personale/sociale, cittadinanza, imprenditoriale, culturale)."
-      },
-      {
-        id: 50, area: 9,
-        question: "[Inglese B2] Choose the correct option: 'The headteacher insisted ___ the new safety protocol before the beginning of the term.'",
-        options: ["on implementing", "to implement", "that implementing", "for implement"],
-        correct: 0, reference: "Lingua Inglese B2 — Verb + Preposition + Gerund (insist on + -ing)",
-        explanation: "Il verbo 'insist' regge la preposizione 'on' seguita dal gerundio ('insist on doing something'). La forma corretta è quindi 'insisted on implementing'."
-      }
-    ];
+  {
+    "id": 1,
+    "area": 1,
+    "question": "Ai sensi del D.P.R. 275/1999, quale organo elabora il Piano Triennale dell'Offerta Formativa (PTOF) sulla base degli indirizzi definiti dal Dirigente Scolastico?",
+    "options": [
+      "Il Consiglio di Istituto",
+      "Il Collegio dei Docenti",
+      "La Giunta Esecutiva",
+      "Il Comitato per la valutazione dei docenti"
+    ],
+    "correct": 1,
+    "reference": "D.P.R. 275/1999, art. 3 (modif. L. 107/2015)",
+    "explanation": "Il PTOF è elaborato dal Collegio dei Docenti sulla base degli indirizzi definiti dal Dirigente Scolastico, ed è poi approvato dal Consiglio di Istituto."
+  },
+  {
+    "id": 2,
+    "area": 1,
+    "question": "Secondo il D.Lgs. 62/2017, nella scuola secondaria di primo grado, quale requisito minimo di frequenza è richiesto per la validità dell'anno scolastico, fatte salve le deroghe deliberate dal Collegio dei Docenti?",
+    "options": [
+      "Almeno due terzi del monte ore annuale personalizzato",
+      "Almeno tre quarti del monte ore annuale personalizzato",
+      "Almeno l'80% dei giorni di lezione effettivi",
+      "Almeno 160 giorni di presenza certificata"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 62/2017, art. 5, comma 1",
+    "explanation": "Nella scuola secondaria di primo grado è richiesta la frequenza di almeno tre quarti del monte ore annuale personalizzato."
+  },
+  {
+    "id": 19,
+    "area": 1,
+    "question": "[Cicli di istruzione] Ai sensi della Legge 296/2006 (art. 1, c. 622) e del D.M. 139/2007, qual è la durata dell'obbligo di istruzione in Italia?",
+    "options": [
+      "8 anni, corrispondenti all'intero primo ciclo di istruzione",
+      "10 anni, nella fascia di età compresa tra i 6 e i 16 anni",
+      "12 anni, fino al compimento del 18° anno di età",
+      "13 anni, comprensivi della scuola dell'infanzia"
+    ],
+    "correct": 1,
+    "reference": "L. 296/2006, art. 1, c. 622; D.M. 139/2007",
+    "explanation": "L'obbligo di istruzione ha durata di 10 anni (6–16 anni). Il diritto-dovere di istruzione e formazione (D.Lgs. 76/2005) si estende invece fino a 18 anni o al conseguimento di una qualifica."
+  },
+  {
+    "id": 20,
+    "area": 1,
+    "question": "[Cicli di istruzione] Secondo il D.P.R. 89/2009, come è articolato il Primo Ciclo di istruzione in Italia?",
+    "options": [
+      "Scuola dell'infanzia (3 anni) e scuola primaria (5 anni)",
+      "Scuola primaria (5 anni) e scuola secondaria di primo grado (3 anni)",
+      "Scuola primaria (5 anni), secondaria di I grado (3 anni) e biennio superiore (2 anni)",
+      "Esclusivamente dalla scuola primaria di durata quinquennale"
+    ],
+    "correct": 1,
+    "reference": "L. 53/2003, art. 2; D.P.R. 89/2009",
+    "explanation": "Il Primo Ciclo ha durata complessiva di 8 anni: scuola primaria (5 anni) + scuola secondaria di I grado (3 anni). La scuola dell'infanzia appartiene al sistema integrato 0–6 (D.Lgs. 65/2017)."
+  },
+  {
+    "id": 21,
+    "area": 1,
+    "question": "[Cicli di istruzione] Ai sensi del D.Lgs. 61/2017 di revisione dei percorsi dell'istruzione professionale, quale strumento personalizzato deve essere redatto dal consiglio di classe per ogni studente entro il 31 gennaio del primo anno?",
+    "options": [
+      "Il Piano Educativo Individualizzato (PEI)",
+      "Il Progetto Formativo Individuale (PFI)",
+      "Il Piano Didattico Personalizzato (PDP)",
+      "Il Bilancio delle Competenze Iniziali (BCI)"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 61/2017, art. 5, c. 1, lett. a)",
+    "explanation": "Per ciascuno studente degli istituti professionali è redatto un Progetto Formativo Individuale (PFI), finalizzato a personalizzare il percorso didattico."
+  },
+  {
+    "id": 22,
+    "area": 1,
+    "question": "[Cicli di istruzione] Secondo il D.P.R. 89/2009, qual è l'orario di funzionamento ordinario della scuola dell'infanzia?",
+    "options": [
+      "25 ore settimanali, non estendibili",
+      "40 ore settimanali, con possibilità di estensione fino a 50 ore o riduzione a 25 ore (solo turno antimeridiano)",
+      "30 ore settimanali obbligatorie",
+      "36 ore settimanali con mensa obbligatoria"
+    ],
+    "correct": 1,
+    "reference": "D.P.R. 89/2009, art. 2, comma 5",
+    "explanation": "L'orario ordinario della scuola dell'infanzia è di 40 ore settimanali (estendibile fino a 50 ore o riducibile a 25 ore solo al mattino su richiesta delle famiglie)."
+  },
+  {
+    "id": 23,
+    "area": 1,
+    "question": "[Cicli di istruzione] Quale durata minima complessiva hanno i Percorsi per le Competenze Trasversali e per l'Orientamento (PCTO) nel secondo biennio e nell'ultimo anno dei Licei (L. 145/2018)?",
+    "options": [
+      "Almeno 210 ore",
+      "Almeno 150 ore",
+      "Almeno 90 ore",
+      "Almeno 400 ore"
+    ],
+    "correct": 2,
+    "reference": "L. 145/2018, art. 1, comma 784",
+    "explanation": "Le ore minime di PCTO nel triennio finale sono: almeno 90 ore nei Licei, 150 negli Istituti Tecnici e 210 negli Istituti Professionali."
+  },
+  {
+    "id": 24,
+    "area": 1,
+    "question": "[Cicli di istruzione] Cosa sono i CPIA disciplinati dal D.P.R. 263/2012?",
+    "options": [
+      "Centri Provinciali per l'Istruzione degli Adulti, istituzioni scolastiche autonome articolate in reti territoriali di servizio",
+      "Comitati Provinciali per l'Inclusione degli Alunni con disabilità",
+      "Consorzi Pubblici per l'Innovazione dell'Apprendistato",
+      "Centri di Programmazione degli Istituti Agrari"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 263/2012",
+    "explanation": "I CPIA sono istituzioni scolastiche autonome dedicate all'istruzione degli adulti (alfabetizzazione italiano L2, percorsi di primo livello e in rete di secondo livello)."
+  },
+  {
+    "id": 37,
+    "area": 1,
+    "question": "[Cicli di istruzione] Cosa prevede la riforma della filiera tecnologico-professionale '4+2' istituita dalla Legge 121/2024?",
+    "options": [
+      "Un percorso quadriennale di istruzione tecnica o professionale collegato a un biennio di specializzazione presso gli ITS Academy",
+      "Quattro anni di scuola primaria seguiti da due anni di scuola media",
+      "Quattro anni di liceo classico più due anni di università",
+      "Un percorso biennale obbligatorio dopo la scuola dell'infanzia"
+    ],
+    "correct": 0,
+    "reference": "L. 121/2024 (Filiera formativa tecnologico-professionale)",
+    "explanation": "La Legge 121/2024 istituisce la filiera tecnologico-professionale 4+2, composta da percorsi quadriennali di istruzione tecnica/professionale integrati con i percorsi biennali degli ITS Academy."
+  },
+  {
+    "id": 38,
+    "area": 1,
+    "question": "[Cicli di istruzione] Ai sensi della Legge 92/2019, l'insegnamento trasversale dell'Educazione Civica nel primo e secondo ciclo prevede un orario minimo annuale pari a:",
+    "options": [
+      "Non inferiore a 33 ore annue",
+      "Non inferiore a 66 ore annue",
+      "Non inferiore a 18 ore annue",
+      "A discrezione totale del singolo docente senza minimo orario"
+    ],
+    "correct": 0,
+    "reference": "L. 92/2019, art. 2, comma 3",
+    "explanation": "L'insegnamento trasversale dell'Educazione Civica ha un orario complessivo annuo non inferiore a 33 ore, da svolgersi nell'ambito del monte ore obbligatorio previsto dagli ordinamenti vigenti."
+  },
+  {
+    "id": 39,
+    "area": 1,
+    "question": "[Cicli di istruzione] Secondo il D.Lgs. 62/2017 (art. 8), da quali prove è costituito l'Esame di Stato conclusivo del primo ciclo di istruzione?",
+    "options": [
+      "Due prove scritte (Italiano e Matematica) e un colloquio",
+      "Tre prove scritte (Italiano, competenze logico-matematiche, lingue straniere) e un colloquio",
+      "Unicamente da un colloquio interdisciplinare",
+      "Quattro prove scritte incluse le prove INVALSI"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 62/2017, art. 8, comma 3",
+    "explanation": "L'Esame di Stato del primo ciclo è costituito da tre prove scritte (italiano, competenze logico-matematiche, lingue straniere) e da un colloquio."
+  },
+  {
+    "id": 4,
+    "area": 2,
+    "question": "Ai sensi dell'art. 25 del D.Lgs. 165/2001, nello svolgimento delle proprie funzioni organizzative e amministrative, il Dirigente Scolastico può avvalersi di docenti da lui individuati ai quali possono essere delegati specifici compiti?",
+    "options": [
+      "Sì, ma solo previa elezione da parte del Collegio dei Docenti",
+      "Sì, può avvalersi di docenti da lui individuati ai quali delegare specifici compiti",
+      "No, le funzioni organizzative sono attribuite esclusivamente al DSGA",
+      "Sì, ma esclusivamente per la sostituzione in caso di assenza superiore a 30 giorni"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 165/2001, art. 25, comma 5",
+    "explanation": "Il dirigente scolastico può avvalersi di docenti da lui individuati, ai quali possono essere delegati specifici compiti."
+  },
+  {
+    "id": 51,
+    "area": 2,
+    "question": "Nella teoria organizzativa applicata alla scuola, cosa caratterizza la 'leadership distribuita' (distributed leadership)?",
+    "options": [
+      "La condivisione di responsabilità e funzioni di guida tra dirigente, staff, funzioni strumentali e dipartimenti, valorizzando le competenze diffuse",
+      "L'assenza totale di un Dirigente Scolastico responsabile degli atti",
+      "La rotazione mensile dell'incarico di presidenza tra tutti i docenti",
+      "La delega integrale della firma degli atti contabili ai genitori"
+    ],
+    "correct": 0,
+    "reference": "Teorie della leadership educativa (Spillane; OCSE TALIS)",
+    "explanation": "La leadership distribuita promuove la corresponsabilità organizzativa e didattica attraverso lo staff di dirigenza, i coordinatori e i gruppi di lavoro, pur mantenendo la titolarità giuridica del DS."
+  },
+  {
+    "id": 52,
+    "area": 2,
+    "question": "Nel modello di gestione dei conflitti di Thomas-Kilmann, quale stile è caratterizzato da un alto grado di assertività e un alto grado di cooperatività, mirando a una soluzione 'win-win'?",
+    "options": [
+      "Competizione (Competing)",
+      "Collaborazione (Collaborating)",
+      "Elusione (Avoiding)",
+      "Accomodamento (Accommodating)"
+    ],
+    "correct": 1,
+    "reference": "Modello Thomas-Kilmann (Gestione dei conflitti organizzativi)",
+    "explanation": "Lo stile collaborativo (Collaborating) combina alta assertività e alta cooperatività, cercando soluzioni creative che soddisfino pienamente gli interessi di entrambe le parti."
+  },
+  {
+    "id": 53,
+    "area": 2,
+    "question": "Quale dei seguenti comportamenti del Dirigente Scolastico è tipico della 'leadership trasformazionale' rispetto a quella puramente transazionale?",
+    "options": [
+      "Limitarsi a controllare il rispetto formale dell'orario di servizio tramite sanzioni",
+      "Ispirare una visione condivisa della scuola, stimolare l'innovazione didattica e sostenere la crescita professionale dei docenti",
+      "Evitare qualsiasi cambiamento organizzativo per prevenire resistenze",
+      "Gestire il personale esclusivamente tramite incentivi economici individuali"
+    ],
+    "correct": 1,
+    "reference": "Leadership trasformazionale (Bass & Avolio; Leithwood)",
+    "explanation": "La leadership trasformazionale punta su visione condivisa, motivazione intrinseca, stimolazione intellettuale e sviluppo professionale del personale, andando oltre lo scambio prestazione/ricompensa."
+  },
+  {
+    "id": 54,
+    "area": 2,
+    "question": "Nella comunicazione interna di un'istituzione scolastica complessa (es. istituto comprensivo su più plessi), quale strumento riduce maggiormente le asimmetrie informative e i conflitti organizzativi?",
+    "options": [
+      "Comunicazioni esclusivamente verbali affidate al passaparola tra plessi",
+      "Un piano di comunicazione strutturato con circolari chiare, canali istituzionali unici, riunioni di staff periodiche e feedback bidirezionale",
+      "L'invio di messaggi privati su chat personali solo a una parte dei docenti",
+      "La pubblicazione delle decisioni solo al termine dell'anno scolastico"
+    ],
+    "correct": 1,
+    "reference": "Gestione delle organizzazioni complesse e comunicazione interna",
+    "explanation": "La comunicazione organizzativa efficace nelle scuole multi-plesso richiede canali ufficiali trasparenti, circolari tempestive, coordinamento dei referenti di plesso e ascolto attivo."
+  },
+  {
+    "id": 55,
+    "area": 2,
+    "question": "Cosa si intende per 'organizzazioni a legame debole' (loosely coupled systems), concetto formulato da Karl Weick spesso applicato alle istituzioni scolastiche?",
+    "options": [
+      "Organizzazioni prive di qualsiasi norma giuridica di riferimento",
+      "Sistemi in cui le diverse unità (es. singole classi, dipartimenti, plessi) mantengono un'elevata autonomia operativa pur essendo collegate all'interno della stessa istituzione",
+      "Aziende che non dispongono di personale a tempo indeterminato",
+      "Enti che non possono stipulare accordi di rete con altri soggetti"
+    ],
+    "correct": 1,
+    "reference": "Karl Weick (1976), Educational Organizations as Loosely Coupled Systems",
+    "explanation": "Weick definisce le scuole sistemi a legame debole perché i sottosistemi (classi, docenti, plessi) operano con ampia autonomia; ciò rende cruciale una leadership capace di creare senso e coerenza condivisa."
+  },
+  {
+    "id": 56,
+    "area": 2,
+    "question": "Nell'organizzazione dello staff di dirigenza, qual è la differenza principale tra i collaboratori del Dirigente Scolastico (art. 25, c. 5 D.Lgs. 165/2001) e le Funzioni Strumentali al PTOF?",
+    "options": [
+      "I collaboratori sono individuati direttamente dal Dirigente Scolastico; le Funzioni Strumentali sono identificate e attribuite con delibera del Collegio dei Docenti",
+      "Entrambe le figure sono nominate dal Consiglio di Istituto",
+      "Le Funzioni Strumentali sono scelte dal DSGA tra il personale ATA",
+      "Non esiste alcuna differenza giuridica o procedurale tra le due figure"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 25, c. 5; CCNL Istruzione e Ricerca",
+    "explanation": "I collaboratori del DS sono scelti fiduciariamente dal Dirigente Scolastico; le Funzioni Strumentali al PTOF sono invece identificate e assegnate dal Collegio dei Docenti in coerenza con il PTOF."
+  },
+  {
+    "id": 5,
+    "area": 3,
+    "question": "Nel procedimento di valutazione delle istituzioni scolastiche disciplinato dal D.P.R. 80/2013, quale fase segue immediatamente l'autovalutazione (RAV) e la definizione del Piano di Miglioramento (PDM)?",
+    "options": [
+      "La valutazione esterna da parte dei Nuclei di Valutazione Esterna (NEV) e le azioni di miglioramento",
+      "L'approvazione del Conto Consuntivo da parte dei Revisori dei Conti",
+      "La pubblicazione immediata del Bilancio di Previsione",
+      "La ridefinizione dell'organico dell'autonomia da parte dell'USR"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 80/2013, art. 6",
+    "explanation": "Le 4 fasi del SNV sono: 1) Autovalutazione (RAV e PDM); 2) Valutazione esterna (NEV); 3) Azioni di miglioramento; 4) Rendicontazione sociale."
+  },
+  {
+    "id": 6,
+    "area": 3,
+    "question": "Entro quale termine il PTOF può essere rivisto annualmente dalle istituzioni scolastiche ai sensi della Legge 107/2015?",
+    "options": [
+      "Entro il 31 dicembre di ciascun anno solare",
+      "Entro il mese di ottobre di ciascun anno scolastico",
+      "Entro il 31 agosto prima dell'inizio delle lezioni",
+      "Non è mai modificabile prima della scadenza del triennio"
+    ],
+    "correct": 1,
+    "reference": "L. 107/2015, art. 1, comma 12",
+    "explanation": "Il PTOF è predisposto entro ottobre dell'anno precedente al triennio e può essere rivisto annualmente entro il mese di ottobre."
+  },
+  {
+    "id": 27,
+    "area": 3,
+    "question": "Quale documento conclude il ciclo triennale di valutazione delle istituzioni scolastiche previsto dal D.P.R. 80/2013, comunicando alla comunità e al territorio i risultati raggiunti?",
+    "options": [
+      "La Relazione illustrativa al Programma Annuale",
+      "La Rendicontazione Sociale",
+      "Il Piano Annuale delle Attività (PAA)",
+      "Il Regolamento di Istituto"
+    ],
+    "correct": 1,
+    "reference": "D.P.R. 80/2013, art. 6, c. 1, lett. d)",
+    "explanation": "La Rendicontazione Sociale conclude il ciclo triennale di valutazione, rendendo trasparenti i risultati conseguiti rispetto alle priorità del RAV."
+  },
+  {
+    "id": 28,
+    "area": 3,
+    "question": "Ai sensi del D.Lgs. 297/1994 (Testo Unico), chi presiede il Consiglio di Istituto?",
+    "options": [
+      "Il Dirigente Scolastico",
+      "Uno dei membri eletto tra i rappresentanti dei genitori degli alunni",
+      "Il DSGA con funzioni di presidente e segretario",
+      "Il docente più anziano per servizio"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 297/1994, art. 8, comma 6",
+    "explanation": "Il Consiglio di Istituto è presieduto da uno dei membri eletto tra i rappresentanti dei genitori degli alunni. Il DS presiede invece la Giunta Esecutiva e il Collegio Docenti."
+  },
+  {
+    "id": 41,
+    "area": 3,
+    "question": "Secondo il CCNL Istruzione e Ricerca, chi predispone il Piano Annuale delle Attività (PAA) dei docenti e chi lo delibera?",
+    "options": [
+      "Lo predispone il Dirigente Scolastico e lo delibera il Collegio dei Docenti",
+      "Lo predispone il DSGA e lo approva il Consiglio di Istituto",
+      "Lo predispone la RSU d'istituto e lo ratifica il DS",
+      "Lo predispone il Consiglio di Istituto e lo approva l'USR"
+    ],
+    "correct": 0,
+    "reference": "CCNL Istruzione e Ricerca, art. 43 (già art. 28 CCNL 2007)",
+    "explanation": "Il Piano Annuale delle Attività dei docenti è predisposto dal Dirigente Scolastico sulla base delle eventuali proposte degli organi collegiali ed è deliberato dal Collegio dei Docenti."
+  },
+  {
+    "id": 57,
+    "area": 3,
+    "question": "Nel Rapporto di Autovalutazione (RAV), quale relazione lega le 'Priorità', i 'Traguardi' e gli 'Obiettivi di processo'?",
+    "options": [
+      "Le Priorità riguardano gli esiti degli studenti, i Traguardi definiscono i risultati attesi a medio-lungo termine e gli Obiettivi di processo indicano le azioni organizzative/didattiche per raggiungerli",
+      "Gli Obiettivi di processo riguardano solo il bilancio finanziario e non incidono sugli esiti",
+      "I Traguardi sono fissati dal Comune e non dalla scuola",
+      "Priorità e Traguardi sono facoltativi e possono essere lasciati vuoti"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 80/2013; Guida all'autovalutazione SNV",
+    "explanation": "Nel RAV la scuola individua le Priorità sugli esiti degli studenti, fissa i relativi Traguardi misurabili nel triennio e definisce gli Obiettivi di processo che guideranno il Piano di Miglioramento (PdM)."
+  },
+  {
+    "id": 58,
+    "area": 3,
+    "question": "Quale organismo interno all'istituzione scolastica coordina operativamente, sotto la guida del Dirigente Scolastico, la redazione del RAV e il monitoraggio del Piano di Miglioramento (PdM)?",
+    "options": [
+      "Il Nucleo Interno di Valutazione (NIV)",
+      "La Giunta Esecutiva",
+      "Il Collegio dei Revisori dei Conti",
+      "L'Organo di Garanzia d'istituto"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 80/2013; Direttiva MIUR 11/2014",
+    "explanation": "Il Nucleo Interno di Valutazione (NIV), costituito dal DS e da docenti referenti della valutazione, cura l'autovalutazione (RAV), l'attuazione del PdM e la Rendicontazione sociale."
+  },
+  {
+    "id": 59,
+    "area": 3,
+    "question": "Attraverso quale portale ministeriale le istituzioni scolastiche pubblicano e rendono accessibili alle famiglie il PTOF, il RAV e la Rendicontazione Sociale?",
+    "options": [
+      "Scuola in Chiaro",
+      "MEPA (Mercato Elettronico della Pubblica Amministrazione)",
+      "NoiPA",
+      "INPS Servizi"
+    ],
+    "correct": 0,
+    "reference": "L. 107/2015, art. 1, c. 17 e 136",
+    "explanation": "Il portale 'Scuola in Chiaro' del Ministero dell'Istruzione e del Merito garantisce la trasparenza e la pubblicità di PTOF, RAV, Rendicontazione sociale e dati essenziali di ciascuna scuola."
+  },
+  {
+    "id": 60,
+    "area": 3,
+    "question": "Ai sensi della Legge 107/2015, quale elemento relativo alle risorse umane deve essere obbligatoriamente indicato all'interno del PTOF?",
+    "options": [
+      "Il fabbisogno di posti comuni, di sostegno e per il potenziamento dell'offerta formativa (organico dell'autonomia) e il fabbisogno di personale ATA",
+      "L'elenco nominativo degli stipendi netti di ciascun dipendente",
+      "Le graduatorie provinciali per le supplenze (GPS)",
+      "Il piano ferie estivo del personale amministrativo"
+    ],
+    "correct": 0,
+    "reference": "L. 107/2015, art. 1, comma 14",
+    "explanation": "Il PTOF esplicita il fabbisogno di posti comuni e di sostegno dell'organico dell'autonomia, il fabbisogno dei posti per il potenziamento dell'offerta formativa, nonché il fabbisogno di personale ATA, infrastrutture e attrezzature."
+  },
+  {
+    "id": 7,
+    "area": 4,
+    "question": "Secondo il D.Lgs. 66/2017 (come modif. dal D.Lgs. 96/2019), quale soggetto elabora e approva il Piano Educativo Individualizzato (PEI) per l'alunno con disabilità certificata?",
+    "options": [
+      "Il solo docente di sostegno, previa firma del Dirigente Scolastico",
+      "Il Gruppo di Lavoro Operativo per l'inclusione (GLO)",
+      "Il Gruppo di Lavoro per l'Inclusione (GLI) d'istituto",
+      "L'Unità di Valutazione Multidisciplinare dell'ASL in via esclusiva"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 66/2017, art. 7 e art. 9, c. 10",
+    "explanation": "Il PEI è elaborato e approvato dal GLO, composto dai docenti della classe, dai genitori, dalle figure professionali specifiche e con il supporto dell'UVM."
+  },
+  {
+    "id": 8,
+    "area": 4,
+    "question": "Ai sensi della Legge 170/2010, per uno studente con diagnosi di Disturbo Specifico di Apprendimento (DSA), la scuola è tenuta a predisporre:",
+    "options": [
+      "Un Piano Educativo Individualizzato (PEI) con assegnazione obbligatoria del docente di sostegno",
+      "Un Piano Didattico Personalizzato (PDP) con strumenti compensativi e misure dispensative",
+      "Un semplice verbale di consiglio di classe senza coinvolgimento della famiglia",
+      "Un programma differenziato che esclude il conseguimento del titolo di studio"
+    ],
+    "correct": 1,
+    "reference": "L. 170/2010, art. 5; D.M. 5669/2011",
+    "explanation": "Per gli alunni con DSA la scuola redige il Piano Didattico Personalizzato (PDP) con strumenti compensativi e misure dispensative."
+  },
+  {
+    "id": 29,
+    "area": 4,
+    "question": "Ai sensi del D.I. 182/2020 (come modif. dal D.I. 153/2023), entro quale mese dell'anno scolastico deve essere di norma redatto e approvato il PEI definitivo?",
+    "options": [
+      "Entro il mese di settembre",
+      "Entro il mese di ottobre",
+      "Entro il mese di dicembre",
+      "Entro il termine del primo quadrimestre"
+    ],
+    "correct": 1,
+    "reference": "D.I. 182/2020, art. 15, comma 1",
+    "explanation": "Il PEI è redatto in via definitiva e approvato dal GLO di norma non oltre il mese di ottobre."
+  },
+  {
+    "id": 30,
+    "area": 4,
+    "question": "In base al D.Lgs. 66/2017 (art. 8), quale documento è parte integrante del PTOF e definisce le modalità per l'utilizzo coordinato delle risorse per l'inclusione scolastica d'istituto?",
+    "options": [
+      "Il Piano per l'Inclusione (PI)",
+      "Il Profilo di Funzionamento (PF)",
+      "Il Progetto Individuale (ex art. 14 L. 328/2000)",
+      "Il Piano Annuale dei Flussi di Cassa"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 66/2017, art. 8",
+    "explanation": "Nell'ambito del PTOF ciascuna scuola predispone il Piano per l'Inclusione (PI), supportata dal GLI."
+  },
+  {
+    "id": 42,
+    "area": 4,
+    "question": "Secondo il D.Lgs. 66/2017, quale documento redatto secondo i criteri del modello bio-psico-sociale ICF dell'OMS sostituisce la Diagnosi Funzionale (DF) e il Profilo Dinamico Funzionale (PDF)?",
+    "options": [
+      "Il Profilo di Funzionamento",
+      "Il Piano Didattico Personalizzato",
+      "Il Bilancio Sociale di Classe",
+      "La Certificazione delle Competenze"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 66/2017, art. 5, comma 3",
+    "explanation": "Il Profilo di Funzionamento, redatto dall'Unità di Valutazione Multidisciplinare secondo il modello ICF dell'OMS, ricomprende e sostituisce la Diagnosi Funzionale e il Profilo Dinamico Funzionale."
+  },
+  {
+    "id": 61,
+    "area": 4,
+    "question": "Secondo la Direttiva Ministeriale del 27 dicembre 2012, in quali tre grandi sotto-categorie si articola l'area dei Bisogni Educativi Speciali (BES)?",
+    "options": [
+      "Disabilità (L. 104/1992); Disturbi evolutivi specifici (inclusi DSA, ADHD, disturbi del linguaggio); Svantaggio socio-economico, linguistico e culturale",
+      "Solo disabilità motoria, visiva e uditiva",
+      "Studenti stranieri, studenti lavoratori e studenti atleti",
+      "Esclusivamente dislessia, disgrafia e discalculia"
+    ],
+    "correct": 0,
+    "reference": "Direttiva Ministeriale 27/12/2012; C.M. 8/2013",
+    "explanation": "L'area dei BES comprende: 1) disabilità certificata; 2) disturbi evolutivi specifici (DSA, deficit del linguaggio, ADHD, funzionamento intellettivo limite); 3) svantaggio socio-economico, linguistico e culturale."
+  },
+  {
+    "id": 62,
+    "area": 4,
+    "question": "Cos'è l'Universal Design for Learning (UDL) applicato agli ambienti di apprendimento inclusivi?",
+    "options": [
+      "Un framework pedagogico che progetta fin dall'inizio ambienti, materiali e attività flessibili accessibili a tutti gli studenti attraverso molteplici mezzi di coinvolgimento, rappresentazione ed espressione",
+      "Un software obbligatorio per la gestione del registro elettronico",
+      "Una norma edilizia relativa esclusivamente alle rampe di accesso",
+      "Un metodo per separare gli studenti per livelli di rendimento in classi differenziate"
+    ],
+    "correct": 0,
+    "reference": "CAST — Universal Design for Learning (UDL) Guidelines",
+    "explanation": "L'UDL supera la logica dell'adattamento a posteriori progettando percorsi didattici accessibili a tutti sin dall'origine, valorizzando la variabilità individuale."
+  },
+  {
+    "id": 63,
+    "area": 4,
+    "question": "Nella metodologia didattica della 'Flipped Classroom' (classe capovolta), come vengono riorganizzati i tempi di apprendimento?",
+    "options": [
+      "L'acquisizione iniziale dei contenuti avviene autonomamente a casa tramite risorse digitali/video, mentre il tempo in aula è dedicato ad attività laboratoriali, problem solving e confronto guidato dal docente",
+      "Gli studenti svolgono le verifiche scritte a casa e ascoltano lezioni frontali a scuola",
+      "Gli alunni sostituiscono il docente nella valutazione sommativa finale",
+      "Tutte le lezioni si svolgono esclusivamente a distanza senza presenza in aula"
+    ],
+    "correct": 0,
+    "reference": "Didattica innovativa e metodologie attive (Bergmann & Sams)",
+    "explanation": "La Flipped Classroom ribalta il ciclo tradizionale: lo studio dei contenuti base avviene prima della lezione (spesso con supporti multimediali) per liberare il tempo d'aula al lavoro attivo, cooperativo e laboratoriale."
+  },
+  {
+    "id": 64,
+    "area": 4,
+    "question": "Nel quadro del Piano Nazionale Scuola Digitale (PNSD) e della transizione digitale, quale figura di sistema supporta il Dirigente Scolastico nella progettazione e realizzazione di progetti di innovazione digitale e formazione interna?",
+    "options": [
+      "L'Animatore Digitale (affiancato dal Team per l'innovazione digitale)",
+      "Il Responsabile del Servizio di Prevenzione e Protezione (RSPP)",
+      "Il Presidente del Consiglio di Istituto",
+      "Il Medico Competente"
+    ],
+    "correct": 0,
+    "reference": "L. 107/2015, art. 1, c. 56–59; PNSD Azione #28",
+    "explanation": "L'Animatore Digitale, insieme al Team per l'innovazione digitale, promuove la formazione interna, il coinvolgimento della comunità scolastica e la creazione di soluzioni innovative negli ambienti di apprendimento."
+  },
+  {
+    "id": 65,
+    "area": 4,
+    "question": "Qual è il principio cardine dell'apprendimento cooperativo (Cooperative Learning) che lo distingue dal semplice lavoro di gruppo tradizionale?",
+    "options": [
+      "L'interdipendenza positiva tra i membri del gruppo, abbinata alla responsabilità individuale e allo sviluppo di abilità sociali",
+      "L'assegnazione di un unico compito svolto dal solo studente più preparato",
+      "L'assenza di ruoli e di obiettivi definiti dal docente",
+      "La competizione individuale tra compagni dello stesso gruppo"
+    ],
+    "correct": 0,
+    "reference": "Johnson & Johnson; Kagan — Cooperative Learning",
+    "explanation": "Nel Cooperative Learning il successo del singolo è legato a quello del gruppo (interdipendenza positiva), ma ciascuno resta personalmente responsabile del proprio contributo."
+  },
+  {
+    "id": 9,
+    "area": 5,
+    "question": "Ai sensi dell'art. 55-bis del D.Lgs. 165/2001, per le infrazioni di minore gravità (fino alla sospensione dal servizio fino a 10 giorni) commesse dal personale ATA, chi è competente per il procedimento disciplinare?",
+    "options": [
+      "Esclusivamente l'Ufficio per i Procedimenti Disciplinari (UPD) presso l'USR",
+      "Il Dirigente Scolastico, responsabile della struttura in cui il dipendente lavora",
+      "Il Direttore dei Servizi Generali e Amministrativi (DSGA)",
+      "Il Consiglio di Istituto in seduta riservata"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 165/2001, art. 55-bis, c. 1 e 9-quater",
+    "explanation": "Per le infrazioni di minore gravità (fino a 10 giorni di sospensione), la competenza è del Dirigente Scolastico."
+  },
+  {
+    "id": 10,
+    "area": 5,
+    "question": "Nell'ambito delle relazioni sindacali di istituto (CCNL Istruzione e Ricerca), quale delle seguenti materie è oggetto di contrattazione integrativa a livello di singola istituzione scolastica?",
+    "options": [
+      "L'assegnazione dei docenti alle classi e alle sezioni",
+      "I criteri per la ripartizione delle risorse del Fondo per il Miglioramento dell'Offerta Formativa (FMOF)",
+      "La definizione dell'orario delle lezioni curricolari",
+      "La nomina dei collaboratori del Dirigente Scolastico"
+    ],
+    "correct": 1,
+    "reference": "CCNL Istruzione e Ricerca 2019-2021, art. 30",
+    "explanation": "I criteri per la ripartizione del FMOF e l'attribuzione dei compensi accessori sono oggetto di contrattazione integrativa d'istituto."
+  },
+  {
+    "id": 31,
+    "area": 5,
+    "question": "Ai sensi dell'art. 55-bis, c. 4 del D.Lgs. 165/2001, entro quanti giorni dalla notizia dell'infrazione deve essere contestato per iscritto l'addebito al dipendente?",
+    "options": [
+      "Entro 5 giorni lavorativi",
+      "Con immediatezza e comunque non oltre 30 giorni",
+      "Entro 60 giorni solari",
+      "Entro 120 giorni dalla segnalazione"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 165/2001, art. 55-bis, comma 4",
+    "explanation": "La contestazione scritta va effettuata con immediatezza e comunque non oltre 30 giorni. Il procedimento si conclude entro 120 giorni dalla contestazione."
+  },
+  {
+    "id": 43,
+    "area": 5,
+    "question": "Il Codice di comportamento dei dipendenti pubblici (D.P.R. 62/2013, aggiornato dal D.P.R. 81/2023) fissa un limite massimo di valore orientativo per i regali o altre utilità di modico valore che il dipendente può accettare. A quanto ammonta?",
+    "options": [
+      "Non superiore a 150 euro, anche sotto forma di sconto",
+      "Non superiore a 500 euro annui",
+      "Non superiore a 50 euro",
+      "È consentito qualsiasi regalo purché dichiarato al DSGA"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 62/2013, art. 4, comma 5",
+    "explanation": "Per regali o altre utilità di modico valore si intendono quelle di valore non superiore, in via orientativa, a 150 euro, anche sotto forma di sconto."
+  },
+  {
+    "id": 44,
+    "area": 5,
+    "question": "Quale atto definisce le direttive di massima del Dirigente Scolastico nei confronti del Direttore dei Servizi Generali e Amministrativi (DSGA) per l'organizzazione dei servizi amministrativi e generali?",
+    "options": [
+      "La Direttiva di massima del Dirigente Scolastico, sulla cui base il DSGA predispone il Piano delle attività del personale ATA",
+      "La delibera del Collegio dei Docenti di inizio anno",
+      "Il verbale della Giunta Esecutiva",
+      "La contrattazione nazionale ARAN"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 25, c. 5; CCNL Istruzione e Ricerca",
+    "explanation": "Il Dirigente Scolastico impartisce le direttive di massima al DSGA, il quale, nell'ambito dell'autonomia operativa assegnata, predispone la proposta di Piano delle attività del personale ATA che il DS poi adotta."
+  },
+  {
+    "id": 66,
+    "area": 5,
+    "question": "Nel sistema delle relazioni sindacali previsto dal CCNL Istruzione e Ricerca, quali sono i tre livelli/modelli relazionali a livello di istituzione scolastica?",
+    "options": [
+      "Informazione, Confronto e Contrattazione integrativa",
+      "Concertazione, Arbitrato e Sciopero",
+      "Delibera, Ratifica e Decreto",
+      "Voto segreto, Referendum e Consultazione"
+    ],
+    "correct": 0,
+    "reference": "CCNL Istruzione e Ricerca 2019-2021, art. 4–7 e art. 30",
+    "explanation": "Il CCNL articola le relazioni sindacali d'istituto in Informazione (preventiva e successiva), Confronto (dialogo approfondito su specifiche materie) e Contrattazione integrativa (accordi vincolanti, es. FMOF)."
+  },
+  {
+    "id": 67,
+    "area": 5,
+    "question": "Ai sensi dell'art. 53 del D.Lgs. 165/2001 (Incompatibilità e cumulo di impieghi), un docente a tempo pieno che intende svolgere un incarico retribuito esterno non rientrante tra quelli liberalizzati deve:",
+    "options": [
+      "Richiedere e ottenere preventivamente l'autorizzazione del Dirigente Scolastico, che verifica l'assenza di conflitti di interesse e di pregiudizio al servizio",
+      "Comunicare l'incarico solo dopo averlo concluso",
+      "Chiedere l'autorizzazione al Collegio dei Docenti",
+      "Non ha alcun obbligo di autorizzazione se l'incarico si svolge nel pomeriggio"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 53, commi 7 e 10",
+    "explanation": "I dipendenti pubblici non possono svolgere incarichi retribuiti non conferiti o previamente autorizzati dall'amministrazione di appartenenza (per i docenti e ATA, il Dirigente Scolastico)."
+  },
+  {
+    "id": 68,
+    "area": 5,
+    "question": "Qual è la differenza tra 'organico di diritto' (organico dell'autonomia) e 'organico di fatto' nelle istituzioni scolastiche?",
+    "options": [
+      "L'organico di diritto è determinato prima dell'inizio dell'anno sulla base delle iscrizioni previste; l'organico di fatto è l'adeguamento successivo alle situazioni reali (es. alunni effettivi, nuove certificazioni di sostegno)",
+      "L'organico di fatto riguarda solo il personale ATA, mentre quello di diritto solo i docenti",
+      "L'organico di diritto è stabilito dal Consiglio di Istituto",
+      "Non esiste alcuna distinzione normativa tra i due concetti"
+    ],
+    "correct": 0,
+    "reference": "Normativa sugli organici scolastici; L. 107/2015",
+    "explanation": "L'organico di diritto (triennale/annuale) si basa sulle previsioni di iscrizione; prima dell'avvio delle lezioni viene adeguato alla situazione di fatto (organico di fatto) per coprire variazioni reali di classi e sostegno."
+  },
+  {
+    "id": 69,
+    "area": 5,
+    "question": "Ai sensi dell'art. 21 del D.Lgs. 165/2001, cosa comporta la 'responsabilità dirigenziale' in caso di mancato raggiungimento degli obiettivi accertato attraverso le risultanze del sistema di valutazione?",
+    "options": [
+      "L'impossibilità di rinnovo dello stesso incarico dirigenziale e, nei casi più gravi, la revoca dell'incarico o il recesso dal rapporto di lavoro secondo il CCNL",
+      "Unicamente una sanzione pecuniaria amministrativa irrogata dal Comune",
+      "Il trasferimento automatico al ruolo di docente di scuola primaria",
+      "Nessuna conseguenza giuridica se non vi è reato penale"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 21",
+    "explanation": "La responsabilità dirigenziale (distinta da quella disciplinare) è legata ai risultati di gestione e al mancato raggiungimento degli obiettivi, e può comportare mancato rinnovo, revoca dell'incarico o recesso."
+  },
+  {
+    "id": 70,
+    "area": 5,
+    "question": "Quale soggetto giuridico rappresenta i lavoratori a livello di singola istituzione scolastica al tavolo della contrattazione integrativa d'istituto, insieme alle organizzazioni sindacali territoriali firmatarie del CCNL?",
+    "options": [
+      "La RSU (Rappresentanza Sindacale Unitaria) eletta dal personale della scuola",
+      "Il Comitato per la valutazione dei docenti",
+      "La Giunta Esecutiva",
+      "L'Organo di Garanzia"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 165/2001, art. 42; CCNL Istruzione e Ricerca",
+    "explanation": "La parte sindacale nella contrattazione integrativa d'istituto è composta dalla RSU eletta dai lavoratori della scuola e dai rappresentanti territoriali delle OO.SS. firmatarie del CCNL."
+  },
+  {
+    "id": 11,
+    "area": 6,
+    "question": "Ai sensi della Legge 107/2015 (art. 1, c. 129), in quale composizione opera il Comitato per la valutazione dei docenti quando esprime il parere sul superamento del periodo di formazione e di prova?",
+    "options": [
+      "In composizione plenaria, inclusi i rappresentanti dei genitori/studenti e il componente esterno",
+      "In composizione ristretta: Dirigente Scolastico, tre docenti dell'istituzione scolastica ed è integrato dal docente tutor",
+      "Esclusivamente il Dirigente Scolastico e il docente tutor",
+      "Il Collegio dei Docenti integrato dal Dirigente Scolastico"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 297/1994, art. 11 (sost. L. 107/2015)",
+    "explanation": "Per il periodo di prova, il Comitato opera in forma ristretta: DS, 3 docenti dell'istituto + docente tutor."
+  },
+  {
+    "id": 12,
+    "area": 6,
+    "question": "Quale ente nazionale ha il compito di effettuare rilevazioni periodiche e sistematiche sugli apprendimenti degli studenti (prove nazionali) e supportare il Sistema Nazionale di Valutazione?",
+    "options": [
+      "ANVUR",
+      "INVALSI",
+      "INDIRE",
+      "CSPI"
+    ],
+    "correct": 1,
+    "reference": "D.P.R. 80/2013, art. 2 e 3",
+    "explanation": "L'INVALSI coordina il SNV ed effettua le rilevazioni nazionali sugli apprendimenti. INDIRE supporta i processi di miglioramento e innovazione."
+  },
+  {
+    "id": 32,
+    "area": 6,
+    "question": "Ai sensi del D.Lgs. 62/2017 (art. 13), la partecipazione alle prove nazionali INVALSI nell'ultimo anno della scuola secondaria di secondo grado costituisce:",
+    "options": [
+      "Un requisito di ammissione all'Esame di Stato, ma il relativo esito non concorre alla determinazione del voto finale",
+      "Un elemento facoltativo a discrezione dello studente",
+      "Una prova il cui punteggio vale il 20% del voto finale dell'Esame di Stato",
+      "Una verifica sostituibile dal colloquio orale"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 62/2017, art. 13, c. 2, lett. b)",
+    "explanation": "La partecipazione alle prove INVALSI è requisito di ammissione all'Esame di Stato del II ciclo, ma l'esito non incide sul voto finale."
+  },
+  {
+    "id": 45,
+    "area": 6,
+    "question": "Con la Legge 150/2024, come viene espressa la valutazione periodica e finale degli apprendimenti nella scuola primaria?",
+    "options": [
+      "Attraverso giudizi sintetici (da Ottimo a Non sufficiente) correlati alla descrizione dei livelli di apprendimento raggiunti",
+      "Esclusivamente tramite voti numerici in decimi senza alcuna descrizione",
+      "Unicamente mediante un giudizio globale di ammissione/non ammissione",
+      "Attraverso lettere dalla A alla F secondo il modello anglosassone"
+    ],
+    "correct": 0,
+    "reference": "L. 150/2024, art. 1 (modif. D.Lgs. 62/2017)",
+    "explanation": "La Legge 150/2024 ha reintrodotto nella scuola primaria i giudizi sintetici (Ottimo, Distinto, Buono, Discreto, Sufficiente, Non sufficiente) correlati alla descrizione dei livelli di apprendimento."
+  },
+  {
+    "id": 71,
+    "area": 6,
+    "question": "Nel Rapporto di Autovalutazione (RAV), in quali tre grandi sezioni analitiche sono organizzati gli indicatori di qualità dell'istituzione scolastica?",
+    "options": [
+      "Contesto e risorse; Esiti; Processi (Pratiche educative/didattiche e Pratiche gestionali/organizzative)",
+      "Bilancio; Edilizia; Sicurezza",
+      "Docenti; Studenti; Genitori",
+      "Programmazione; Contrattazione; Archiviazione"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 80/2013; Quadro di riferimento RAV INVALSI",
+    "explanation": "Il RAV analizza la scuola attraverso tre aree di indicatori: Contesto e risorse, Esiti degli studenti e Processi (sia didattici che gestionali/organizzativi)."
+  },
+  {
+    "id": 72,
+    "area": 6,
+    "question": "Nelle rilevazioni INVALSI, cosa misura l'indicatore del 'Valore Aggiunto' (o effetto scuola)?",
+    "options": [
+      "Il contributo specifico della scuola ai risultati degli studenti, al netto dell'influenza di fattori esterni come il background socio-economico-culturale (ESCS) e la preparazione pregressa",
+      "Il totale dei finanziamenti europei ottenuti dalla scuola nell'anno",
+      "Il numero di ore di potenziamento svolte nel pomeriggio",
+      "La media aritmetica dei voti di condotta dell'istituto"
+    ],
+    "correct": 0,
+    "reference": "INVALSI — Guida alla lettura dei dati e Valore Aggiunto",
+    "explanation": "L'effetto scuola (valore aggiunto) isola l'apporto effettivo dell'azione educativa della scuola rispetto al contesto socio-economico-culturale (ESCS) di provenienza degli alunni."
+  },
+  {
+    "id": 73,
+    "area": 6,
+    "question": "In materia di valorizzazione del merito dei docenti (ex art. 1, c. 126–129 L. 107/2015), come sono state successivamente ricondotte le risorse del relativo fondo dalla Legge di Bilancio 2020 (L. 160/2019)?",
+    "options": [
+      "Sono confluite nel Fondo per il Miglioramento dell'Offerta Formativa (FMOF) per essere utilizzate dalla contrattazione integrativa d'istituto a favore di tutto il personale scolastico, senza vincolo di destinazione esclusiva",
+      "Sono state trasferite interamente ai Comuni per la manutenzione scolastica",
+      "Vengono distribuite a sorteggio tra i docenti con più di 20 anni di servizio",
+      "Sono state destinate esclusivamente all'acquisto di libri di testo"
+    ],
+    "correct": 0,
+    "reference": "L. 160/2019, art. 1, comma 249",
+    "explanation": "L'art. 1, c. 249 della L. 160/2019 ha stabilito che le risorse per la valorizzazione del merito sono utilizzate dalla contrattazione integrativa per retribuire e valorizzare le attività e gli impegni svolti dal personale scolastico."
+  },
+  {
+    "id": 74,
+    "area": 6,
+    "question": "Ai sensi del D.Lgs. 62/2017, in quali momenti del primo ciclo di istruzione la scuola rilascia obbligatoriamente la Certificazione delle Competenze?",
+    "options": [
+      "Al termine della classe quinta della scuola primaria e al termine del primo ciclo di istruzione (terza media)",
+      "Alla fine di ogni singolo anno scolastico a partire dalla prima elementare",
+      "Solo su richiesta a pagamento della famiglia",
+      "Esclusivamente al termine della scuola dell'infanzia"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 62/2017, art. 9; D.M. 742/2017",
+    "explanation": "La Certificazione delle Competenze descrive i risultati del processo formativo al termine della scuola primaria e al termine della scuola secondaria di primo grado."
+  },
+  {
+    "id": 75,
+    "area": 6,
+    "question": "Nel Sistema Nazionale di Valutazione (D.P.R. 80/2013), da quali tre soggetti istituzionali è composto il SNV?",
+    "options": [
+      "INVALSI, INDIRE e Contingente ispettivo (Dirigenti tecnici)",
+      "MIM, Corte dei Conti e ANAC",
+      "USR, Comuni e Province",
+      "Consiglio di Istituto, Collegio Docenti e RSU"
+    ],
+    "correct": 0,
+    "reference": "D.P.R. 80/2013, art. 2, comma 2",
+    "explanation": "Il Sistema Nazionale di Valutazione è costituito da tre soggetti: INVALSI (coordinamento e prove), INDIRE (supporto al miglioramento) e Contingente ispettivo (valutazione esterna)."
+  },
+  {
+    "id": 76,
+    "area": 6,
+    "question": "Quale soggetto presiede il Nucleo di Valutazione dei Dirigenti Scolastici istituito presso ciascun Ufficio Scolastico Regionale (USR)?",
+    "options": [
+      "Un Dirigente Tecnico (o dirigente amministrativo/scolastico) nominato dal Direttore Generale dell'USR, che coordina il nucleo composto da tre membri",
+      "Il Presidente del Consiglio di Istituto della scuola valutata",
+      "Il DSGA dell'istituzione scolastica",
+      "Il Sindaco del Comune sede della scuola"
+    ],
+    "correct": 0,
+    "reference": "L. 107/2015, art. 1, c. 93–94; Direttiva MIUR 36/2016",
+    "explanation": "La valutazione dei Dirigenti Scolastici è affidata a Nuclei di Valutazione istituiti presso gli USR, composti da un coordinatore (di norma Dirigente Tecnico) e due esperti."
+  },
+  {
+    "id": 3,
+    "area": 7,
+    "question": "Ai sensi dell'art. 17 del D.Lgs. 81/2008, quale tra i seguenti obblighi del Dirigente Scolastico, in qualità di datore di lavoro, NON è delegabile?",
+    "options": [
+      "La designazione degli addetti al servizio di prevenzione incendi e primo soccorso",
+      "La valutazione di tutti i rischi con la conseguente elaborazione del DVR e la designazione del RSPP",
+      "L'organizzazione delle prove di evacuazione periodiche",
+      "La verifica della corretta tenuta del registro dei controlli antincendio"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 81/2008, art. 17",
+    "explanation": "Il datore di lavoro non può delegare la valutazione di tutti i rischi con la conseguente elaborazione del DVR e la designazione del RSPP."
+  },
+  {
+    "id": 13,
+    "area": 7,
+    "question": "Ai sensi della Legge 241/1990, il diritto di accesso documentale (art. 22) può essere esercitato da:",
+    "options": [
+      "Chiunque, senza alcuna limitazione soggettiva e senza necessità di motivazione",
+      "Tutti i soggetti privati che abbiano un interesse diretto, concreto e attuale, corrispondente a una situazione giuridicamente tutelata e collegata al documento",
+      "Esclusivamente dai dipendenti pubblici in servizio presso la stessa amministrazione",
+      "Solo previa autorizzazione del Giudice Amministrativo (TAR)"
+    ],
+    "correct": 1,
+    "reference": "L. 241/1990, art. 22, c. 1, lett. b)",
+    "explanation": "L'accesso documentale ex L. 241/1990 richiede un interesse diretto, concreto e attuale, corrispondente a una situazione giuridicamente tutelata."
+  },
+  {
+    "id": 14,
+    "area": 7,
+    "question": "Quale giudice è competente a giudicare in materia di responsabilità amministrativo-contabile (danno erariale) del Dirigente Scolastico?",
+    "options": [
+      "Il Tribunale Amministrativo Regionale (TAR)",
+      "La Corte dei Conti",
+      "Il Giudice del Lavoro presso il Tribunale Ordinario",
+      "Il Consiglio di Stato"
+    ],
+    "correct": 1,
+    "reference": "Costituzione, art. 103; D.Lgs. 174/2016",
+    "explanation": "La giurisdizione in materia di contabilità pubblica e danno erariale spetta alla Corte dei Conti."
+  },
+  {
+    "id": 18,
+    "area": 7,
+    "question": "[Competenze Digitali & Privacy] In base al GDPR (UE 2016/679), in caso di violazione dei dati personali (data breach) che presenti un rischio per i diritti degli interessati, entro quanto tempo il Titolare deve notificarla al Garante?",
+    "options": [
+      "Entro 72 ore dal momento in cui ne è venuto a conoscenza",
+      "Entro 15 giorni lavorativi dalla scoperta",
+      "Entro 24 ore, esclusivamente tramite posta raccomandata",
+      "Solo in occasione della relazione annuale del DPO"
+    ],
+    "correct": 0,
+    "reference": "Regolamento UE 2016/679 (GDPR), art. 33",
+    "explanation": "In caso di data breach il Titolare notifica la violazione al Garante Privacy senza ingiustificato ritardo e, ove possibile, entro 72 ore."
+  },
+  {
+    "id": 25,
+    "area": 7,
+    "question": "In materia di sicurezza negli edifici scolastici (D.Lgs. 81/2008, art. 18, c. 3), a chi spettano gli obblighi relativi agli interventi strutturali e di manutenzione necessari per assicurare la sicurezza dei locali?",
+    "options": [
+      "Al Dirigente Scolastico mediante i fondi del Programma Annuale",
+      "All'Ente locale proprietario (Comune per il I ciclo, Provincia/Città Metropolitana per il II ciclo), restando in capo al DS l'obbligo di richiesta formale",
+      "Al Responsabile del Servizio di Prevenzione e Protezione (RSPP)",
+      "Al Ministero dell'Istruzione e del Merito in via diretta"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 81/2008, art. 18, comma 3",
+    "explanation": "Gli interventi strutturali e di manutenzione spettano all'Ente locale. Il DS assolve il proprio obbligo richiedendone formalmente l'adempimento e adottando misure organizzative di cautela."
+  },
+  {
+    "id": 26,
+    "area": 7,
+    "question": "Ai sensi dell'art. 35 del D.Lgs. 81/2008, con quale frequenza minima il Dirigente Scolastico (nelle scuole con più di 15 lavoratori) deve indire la riunione periodica di prevenzione e protezione dai rischi?",
+    "options": [
+      "Almeno una volta all'anno",
+      "Ogni tre anni, in coincidenza con il PTOF",
+      "Ogni sei mesi obbligatoriamente",
+      "Solo a seguito di un infortunio grave"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 81/2008, art. 35, comma 1",
+    "explanation": "Nelle unità produttive con più di 15 lavoratori, il datore di lavoro indice almeno una volta all'anno la riunione periodica di prevenzione e protezione."
+  },
+  {
+    "id": 33,
+    "area": 7,
+    "question": "Ai sensi dell'art. 2 della Legge 241/1990, qual è il termine generale entro cui le pubbliche amministrazioni devono concludere un procedimento amministrativo, salvo diverso termine previsto da legge o regolamento?",
+    "options": [
+      "15 giorni",
+      "30 giorni",
+      "60 giorni",
+      "90 giorni"
+    ],
+    "correct": 1,
+    "reference": "L. 241/1990, art. 2, comma 2",
+    "explanation": "In assenza di un termine diverso, i procedimenti amministrativi delle amministrazioni statali devono concludersi entro 30 giorni."
+  },
+  {
+    "id": 40,
+    "area": 7,
+    "question": "Secondo il D.M. 26 agosto 1992 (Norme di prevenzione incendi per l'edilizia scolastica), quante prove di evacuazione devono essere effettuate almeno nel corso di ciascun anno scolastico?",
+    "options": [
+      "Almeno una volta all'anno",
+      "Almeno due volte nel corso dell'anno scolastico",
+      "Almeno una volta al mese",
+      "Solo in caso di cambio di edificio"
+    ],
+    "correct": 1,
+    "reference": "D.M. 26 agosto 1992, punto 12.0",
+    "explanation": "La normativa antincendio per l'edilizia scolastica prescrive l'effettuazione di almeno due prove di evacuazione nel corso di ciascun anno scolastico."
+  },
+  {
+    "id": 46,
+    "area": 7,
+    "question": "In materia di responsabilità civile per danni causati dagli alunni durante il tempo in cui sono sottoposti alla vigilanza del personale scolastico (art. 61 L. 312/1980), nei confronti del danneggiato risponde in via diretta:",
+    "options": [
+      "Il Ministero dell'Istruzione e del Merito (che può poi esercitare azione di rivalsa in caso di dolo o colpa grave)",
+      "Esclusivamente il singolo docente con il proprio patrimonio personale",
+      "Il Consiglio di Istituto in solido",
+      "Il Comune proprietario dell'edificio"
+    ],
+    "correct": 0,
+    "reference": "L. 312/1980, art. 61; art. 2048 c.c.",
+    "explanation": "L'art. 61 della L. 312/1980 prevede la sostituzione dell'Amministrazione (MIM) nella legittimazione passiva rispetto al danneggiato, limitando la responsabilità patrimoniale del personale scolastico ai soli casi di dolo o colpa grave."
+  },
+  {
+    "id": 47,
+    "area": 7,
+    "question": "A differenza dell'accesso documentale (L. 241/1990), l'accesso civico generalizzato (FOIA, art. 5, c. 2 D.Lgs. 33/2013):",
+    "options": [
+      "Può essere esercitato da chiunque senza necessità di motivazione né di dimostrare un interesse diretto, fatti salvi i limiti di legge",
+      "È riservato esclusivamente ai giornalisti iscritti all'albo",
+      "Richiede sempre il pagamento di una marca da bollo da 16 euro",
+      "Riguarda solo i documenti già pubblicati in Amministrazione Trasparente"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 33/2013, art. 5, comma 2",
+    "explanation": "L'accesso civico generalizzato (FOIA) consente a chiunque di accedere a dati e documenti detenuti dalla PA ulteriori rispetto a quelli oggetto di pubblicazione obbligatoria, senza necessità di motivazione, nel rispetto dei limiti relativi a interessi pubblici e privati."
+  },
+  {
+    "id": 77,
+    "area": 7,
+    "question": "[Diritto penale] Il Dirigente Scolastico, in qualità di pubblico ufficiale, viene a conoscenza nell'esercizio delle sue funzioni di un reato procedibile d'ufficio (es. maltrattamenti o abuso ai danni di un minore). Quale obbligo giuridico ha ai sensi dell'art. 331 c.p.p. e 361 c.p.?",
+    "options": [
+      "Ha l'obbligo di farne denuncia per iscritto senza ritardo al Pubblico Ministero o a un ufficiale di polizia giudiziaria; l'omissione o il ritardo costituiscono reato",
+      "Deve prima attendere l'autorizzazione scritta dei genitori dell'alunno",
+      "Può limitarsi a un richiamo verbale interno senza informare l'autorità giudiziaria",
+      "Deve sottoporre la decisione a votazione del Consiglio di Istituto"
+    ],
+    "correct": 0,
+    "reference": "Art. 331 c.p.p.; art. 361 c.p. (Omessa denuncia di reato da parte del pubblico ufficiale)",
+    "explanation": "Il pubblico ufficiale che nell'esercizio delle sue funzioni ha notizia di un reato perseguibile d'ufficio ha l'obbligo inderogabile di denuncia scritta senza ritardo all'Autorità Giudiziaria."
+  },
+  {
+    "id": 78,
+    "area": 7,
+    "question": "[Diritto penale] Quale reato contro la Pubblica Amministrazione commette il pubblico ufficiale che, avendo per ragione del suo ufficio il possesso o la disponibilità di denaro o di altra cosa mobile altrui, se ne appropria?",
+    "options": [
+      "Peculato (art. 314 c.p.)",
+      "Concussione (art. 317 c.p.)",
+      "Rifiuto di atti d'ufficio (art. 328 c.p.)",
+      "Diffamazione aggravata (art. 595 c.p.)"
+    ],
+    "correct": 0,
+    "reference": "Codice Penale, art. 314 (Peculato)",
+    "explanation": "Il peculato consiste nell'appropriazione di denaro o cosa mobile altrui di cui il pubblico ufficiale o incaricato di pubblico servizio abbia il possesso o la disponibilità per ragione del suo ufficio."
+  },
+  {
+    "id": 79,
+    "area": 7,
+    "question": "[Tutela dei minori] Ai sensi della Legge 71/2017 (Disposizioni a tutela dei minori per la prevenzione ed il contrasto del fenomeno del cyberbullismo), quale figura deve essere individuata in ogni istituto scolastico?",
+    "options": [
+      "Un docente con funzioni di referente per le iniziative contro il bullismo e il cyberbullismo",
+      "Un ufficiale di polizia postale distaccato stabilmente in segreteria",
+      "Un avvocato penalista esterno assunto a tempo indeterminato",
+      "Nessuna figura specifica, essendo materia di competenza esclusiva del Comune"
+    ],
+    "correct": 0,
+    "reference": "L. 71/2017, art. 4, comma 3",
+    "explanation": "La L. 71/2017 prevede che ogni istituto individui fra i docenti un referente con il compito di coordinare le iniziative di prevenzione e contrasto del bullismo e del cyberbullismo; inoltre il DS informa tempestivamente le famiglie dei minori coinvolti."
+  },
+  {
+    "id": 80,
+    "area": 7,
+    "question": "[Diritto amministrativo] Ai sensi dell'art. 21-octies della Legge 241/1990, quali sono i tre classici vizi di legittimità che rendono annullabile un provvedimento amministrativo?",
+    "options": [
+      "Violazione di legge, eccesso di potere e incompetenza (relativa)",
+      "Dolo, colpa grave e caso fortuito",
+      "Nullità, inesistenza e revoca",
+      "Mancanza di protocollo, ritardo postale e errore di stampa"
+    ],
+    "correct": 0,
+    "reference": "L. 241/1990, art. 21-octies, comma 1",
+    "explanation": "È annullabile il provvedimento amministrativo adottato in violazione di legge o viziato da eccesso di potere o da incompetenza."
+  },
+  {
+    "id": 15,
+    "area": 8,
+    "question": "Ai sensi del D.I. 129/2018, chi predispone il Programma Annuale e chi lo approva?",
+    "options": [
+      "Lo predispone il DSGA in autonomia e lo approva il Collegio dei Docenti",
+      "Lo predispone il Dirigente Scolastico con la collaborazione del DSGA, lo propone la Giunta Esecutiva e lo approva il Consiglio di Istituto",
+      "Lo predispone il Consiglio di Istituto e lo approvano i Revisori dei Conti",
+      "Lo predispone l'Ufficio Scolastico Regionale e lo ratifica il Dirigente Scolastico"
+    ],
+    "correct": 1,
+    "reference": "D.I. 129/2018, art. 5, commi 1 e 8",
+    "explanation": "Il Programma Annuale è predisposto dal DS con il DSGA, proposto dalla Giunta Esecutiva (con parere dei Revisori) e approvato dal Consiglio di Istituto."
+  },
+  {
+    "id": 16,
+    "area": 8,
+    "question": "Ai sensi del nuovo Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 50), qual è la soglia massima per l'affidamento diretto di servizi e forniture?",
+    "options": [
+      "Inferiore a 40.000 euro",
+      "Inferiore a 140.000 euro",
+      "Inferiore a 221.000 euro",
+      "Inferiore a 10.000 euro"
+    ],
+    "correct": 1,
+    "reference": "D.Lgs. 36/2023, art. 50, c. 1, lett. b)",
+    "explanation": "L'affidamento diretto di servizi e forniture è consentito per importi inferiori a 140.000 euro (per lavori: inferiore a 150.000 euro)."
+  },
+  {
+    "id": 34,
+    "area": 8,
+    "question": "Secondo il D.I. 129/2018 (art. 23), entro quale data il Consiglio di Istituto deve di norma approvare il Conto Consuntivo dell'esercizio finanziario precedente?",
+    "options": [
+      "Entro il 31 gennaio",
+      "Entro il 30 aprile",
+      "Entro il 30 giugno",
+      "Entro il 15 marzo"
+    ],
+    "correct": 1,
+    "reference": "D.I. 129/2018, art. 23, comma 2",
+    "explanation": "Il Conto Consuntivo è predisposto dal DSGA entro il 15 marzo, esaminato dai Revisori e approvato dal Consiglio di Istituto entro il 30 aprile."
+  },
+  {
+    "id": 35,
+    "area": 8,
+    "question": "Nel D.I. 129/2018 (art. 45), per gli affidamenti di lavori, servizi e forniture di importo superiore a 10.000 euro, chi delibera i criteri e i limiti per lo svolgimento dell'attività negoziale da parte del DS?",
+    "options": [
+      "Il Collegio dei Docenti",
+      "Il Consiglio di Istituto",
+      "Il DSGA",
+      "I Revisori dei Conti"
+    ],
+    "correct": 1,
+    "reference": "D.I. 129/2018, art. 45, c. 2, lett. a)",
+    "explanation": "Spetta al Consiglio di Istituto deliberare criteri e limiti per gli affidamenti di importo superiore a 10.000 euro."
+  },
+  {
+    "id": 48,
+    "area": 8,
+    "question": "Nel nuovo Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 15), la figura del RUP (Responsabile Unico del Progetto) viene nominata:",
+    "options": [
+      "Nel primo atto di avvio dell'intervento pubblico da realizzare mediante un contratto",
+      "Solo dopo l'aggiudicazione definitiva della gara",
+      "Esclusivamente dal Ministero dell'Economia e delle Finanze",
+      "Solo per appalti di importo superiore alla soglia comunitaria"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 36/2023, art. 15, comma 1",
+    "explanation": "Nel primo atto di avvio dell'intervento pubblico le stazioni appaltanti nominano un Responsabile Unico del Progetto (RUP) per le fasi di programmazione, progettazione, affidamento e per l'esecuzione."
+  },
+  {
+    "id": 49,
+    "area": 8,
+    "question": "Ai sensi dell'art. 21 del D.I. 129/2018, chi gestisce il fondo economale per le minute spese e chi ne determina la consistenza massima in sede di approvazione del Programma Annuale?",
+    "options": [
+      "Lo gestisce il DSGA; la consistenza massima e l'importo massimo di ogni spesa sono stabiliti dal Consiglio di Istituto",
+      "Lo gestisce il Dirigente Scolastico; l'importo è deciso dal Collegio Docenti",
+      "Lo gestiscono i Revisori dei Conti",
+      "È stato abolito dal D.I. 129/2018"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 21, commi 1 e 2",
+    "explanation": "La consistenza massima del fondo economale per le minute spese e l'importo massimo di ciascuna spesa sono stabiliti dal Consiglio di Istituto; la gestione spetta al DSGA."
+  },
+  {
+    "id": 81,
+    "area": 8,
+    "question": "Ai sensi dell'art. 6 del D.I. 129/2018, cosa accade se il Programma Annuale non viene approvato dal Consiglio di Istituto prima dell'inizio dell'esercizio finanziario?",
+    "options": [
+      "Il Dirigente Scolastico provvede alla gestione provvisoria nel limite di un dodicesimo, per ciascun mese, degli stanziamenti di spesa definitivi del Programma Annuale dell'esercizio precedente",
+      "La scuola sospende immediatamente le lezioni fino all'approvazione",
+      "Il DSGA approva il bilancio in sostituzione del Consiglio di Istituto",
+      "Tutti i fondi vengono restituiti automaticamente al Ministero"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 6 (Gestione provvisoria)",
+    "explanation": "In caso di mancata approvazione entro i termini, il DS garantisce il funzionamento tramite gestione provvisoria (1/12 al mese degli stanziamenti dell'esercizio precedente) per le spese indifferibili e obbligatorie."
+  },
+  {
+    "id": 82,
+    "area": 8,
+    "question": "Nel Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 49), cosa impone il 'principio di rotazione' negli affidamenti sotto soglia?",
+    "options": [
+      "È vietato l'affidamento o l'aggiudicazione di un appalto al contraente uscente nei casi in cui due consecutivi affidamenti abbiano a oggetto una commessa rientrante nello stesso settore merceologico/categoria di opere (salve deroghe motivate o importi < 5.000 €)",
+      "È obbligatorio cambiare ogni anno il Dirigente Scolastico",
+      "Bisogna suddividere artificiosamente ogni appalto in tanti piccoli lotti",
+      "Si deve sempre scegliere il fornitore con sede legale più vicina alla scuola"
+    ],
+    "correct": 0,
+    "reference": "D.Lgs. 36/2023, art. 49, commi 2 e 6",
+    "explanation": "Il principio di rotazione evita rendite di posizione vietando il riaffidamento consecutivo al contraente uscente nello stesso settore (è consentito derogare per affidamenti diretti inferiori a 5.000 euro)."
+  },
+  {
+    "id": 83,
+    "area": 8,
+    "question": "Ai sensi dell'art. 10 del D.I. 129/2018, chi approva le variazioni al Programma Annuale conseguenti a entrate finalizzate (es. finanziamenti PNRR, PON o contributi di enti locali)?",
+    "options": [
+      "Il Dirigente Scolastico con proprio decreto, da trasmettere per conoscenza al Consiglio di Istituto",
+      "Esclusivamente i Revisori dei Conti",
+      "Il Collegio dei Docenti a maggioranza qualificata",
+      "Il Ministero dell'Economia e delle Finanze"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 10, comma 5",
+    "explanation": "Le variazioni del Programma Annuale conseguenti a entrate finalizzate (come progetti PNRR/FSE) sono disposte con decreto del Dirigente Scolastico, da trasmettere per conoscenza al Consiglio di Istituto."
+  },
+  {
+    "id": 84,
+    "area": 8,
+    "question": "Prima di avviare una procedura autonoma di acquisto di beni o servizi, le istituzioni scolastiche (D.I. 129/2018, art. 46) hanno l'obbligo prioritario di verificare la disponibilità di:",
+    "options": [
+      "Convenzioni-quadro Consip attive per quella categoria merceologica",
+      "Offerte promozionali presso negozi al dettaglio locali",
+      "Preventivi telefonici informali",
+      "Cataloghi cartacei di almeno dieci fornitori esteri"
+    ],
+    "correct": 0,
+    "reference": "D.I. 129/2018, art. 46; L. 296/2006, art. 1, c. 449",
+    "explanation": "Le scuole sono tenute ad approvvigionarsi utilizzando prioritariamente le Convenzioni-quadro stipulate da Consip S.p.A.; solo in assenza di convenzioni attive (o idonee) possono ricorrere al MePA o ad altre procedure."
+  },
+  {
+    "id": 17,
+    "area": 9,
+    "question": "[Inglese B2] Choose the correct sentence to complete the formal notice to parents: 'Should the weather conditions deteriorate further, the school trip ___ postponed to next month.'",
+    "options": [
+      "will be",
+      "would have been",
+      "is being",
+      "was"
+    ],
+    "correct": 0,
+    "reference": "Lingua Inglese B2 — First Conditional with Inversion",
+    "explanation": "'Should the weather conditions deteriorate...' equivale a 'If the weather conditions deteriorate...' (First Conditional) e richiede 'will be postponed'."
+  },
+  {
+    "id": 36,
+    "area": 9,
+    "question": "[Sistemi educativi UE] Qual è il quadro di riferimento europeo che descrive le 8 competenze chiave per l'apprendimento permanente, aggiornato il 22 maggio 2018?",
+    "options": [
+      "Il Quadro DigCompEdu",
+      "La Raccomandazione del Consiglio UE sulle competenze chiave per l'apprendimento permanente (2018)",
+      "Il Trattato di Bologna sull'istruzione superiore",
+      "Il Programma PISA dell'OCSE"
+    ],
+    "correct": 1,
+    "reference": "Raccomandazione del Consiglio UE del 22 maggio 2018",
+    "explanation": "La Raccomandazione del 22 maggio 2018 aggiorna le 8 competenze chiave per l'apprendimento permanente (alfabetica funzionale, multilinguistica, STEM, digitale, personale/sociale, cittadinanza, imprenditoriale, culturale)."
+  },
+  {
+    "id": 50,
+    "area": 9,
+    "question": "[Inglese B2] Choose the correct option: 'The headteacher insisted ___ the new safety protocol before the beginning of the term.'",
+    "options": [
+      "on implementing",
+      "to implement",
+      "that implementing",
+      "for implement"
+    ],
+    "correct": 0,
+    "reference": "Lingua Inglese B2 — Verb + Preposition + Gerund (insist on + -ing)",
+    "explanation": "Il verbo 'insist' regge la preposizione 'on' seguita dal gerundio ('insist on doing something'). La forma corretta è quindi 'insisted on implementing'."
+  },
+  {
+    "id": 85,
+    "area": 9,
+    "question": "[Sistemi educativi UE] Quale caratteristica distingue tradizionalmente il modello scolastico dei Paesi nordici (es. Finlandia, Svezia) rispetto al modello tedesco (Germania)?",
+    "options": [
+      "I Paesi nordici adottano una scuola comprensiva unica di lunga durata (fino a 15–16 anni) senza selezione precoce; la Germania prevede invece una differenziazione precoce (intorno ai 10 anni) tra indirizzi diversi (es. Gymnasium, Realschule, Hauptschule)",
+      "In Finlandia l'obbligo scolastico termina a 11 anni",
+      "In Germania non esistono percorsi di istruzione professionale duale",
+      "I sistemi scolastici dell'UE sono tutti identici per legge comunitaria"
+    ],
+    "correct": 0,
+    "reference": "Eurydice — Struttura dei sistemi educativi europei",
+    "explanation": "La comparazione europea distingue il modello comprensivo integrato (Nord Europa) da quello a canalizzazione/selezione precoce (area germanica, nota anche per il forte sistema duale)."
+  },
+  {
+    "id": 86,
+    "area": 9,
+    "question": "[Strategie UE] Cos'è l'EQF (European Qualifications Framework — Quadro Europeo delle Qualifiche)?",
+    "options": [
+      "Un quadro comune di riferimento articolato in 8 livelli che permette di confrontare e rendere trasparenti i titoli di studio e le qualifiche professionali tra i diversi Paesi europei",
+      "Un esame unico europeo obbligatorio per accedere alle scuole superiori",
+      "Un fondo bancario per la costruzione di nuovi edifici scolastici",
+      "Il regolamento europeo sulla protezione dei dati personali"
+    ],
+    "correct": 0,
+    "reference": "Raccomandazione del Consiglio UE sull'EQF (2017)",
+    "explanation": "L'EQF traduce le qualifiche nazionali in 8 livelli basati sui risultati di apprendimento (conoscenze, abilità, autonomia e responsabilità), favorendo la mobilità di studenti e lavoratori in Europa."
+  },
+  {
+    "id": 87,
+    "area": 9,
+    "question": "[Strategie UE] Qual è l'obiettivo principale dello 'Spazio Europeo dell'Istruzione' (European Education Area) promosso dalla Commissione Europea?",
+    "options": [
+      "Migliorare la qualità, l'inclusione, la dimensione verde e digitale dell'istruzione, ridurre l'abbandono scolastico precoce e favorire il riconoscimento reciproco dei diplomi e la mobilità (es. Erasmus+)",
+      "Abolire le lingue nazionali nelle scuole primarie degli Stati membri",
+      "Sostituire i Ministeri dell'Istruzione nazionali con un unico Ministero a Bruxelles",
+      "Introdurre un unico manuale scolastico obbligatorio per tutta l'UE"
+    ],
+    "correct": 0,
+    "reference": "Comunicazione Commissione UE — Realizzare lo Spazio Europeo dell'Istruzione",
+    "explanation": "Nel rispetto del principio di sussidiarietà (art. 165 TFUE), l'UE sostiene e integra l'azione degli Stati membri puntando su qualità, inclusione, transizione verde/digitale, mobilità e riduzione della dispersione."
+  },
+  {
+    "id": 88,
+    "area": 9,
+    "question": "[Strategie UE] Quale quadro europeo elaborato dal Joint Research Centre (JRC) della Commissione Europea definisce le competenze digitali specifiche dei docenti e degli educatori?",
+    "options": [
+      "DigCompEdu (European Framework for the Digital Competence of Educators)",
+      "CEFR (Common European Framework of Reference for Languages)",
+      "GDPR (General Data Protection Regulation)",
+      "PISA (Programme for International Student Assessment)"
+    ],
+    "correct": 0,
+    "reference": "Commissione Europea — JRC DigCompEdu",
+    "explanation": "DigCompEdu articola le competenze digitali dei docenti in 6 aree (coinvolgimento professionale, risorse digitali, insegnamento e apprendimento, valutazione, valorizzazione degli studenti, sviluppo competenze digitali degli studenti)."
+  },
+  {
+    "id": 89,
+    "area": 9,
+    "question": "[Inglese B2 — European Education] Choose the best option to complete the sentence: 'By the end of the Erasmus+ mobility project, the participating teachers ___ new inclusive methodologies across five partner schools.'",
+    "options": [
+      "will have shared",
+      "are sharing",
+      "have been shared",
+      "would share"
+    ],
+    "correct": 0,
+    "reference": "Lingua Inglese B2 — Future Perfect (By + future time reference)",
+    "explanation": "L'espressione 'By the end of...' riferita a un traguardo futuro richiede il Future Perfect ('will have shared') per indicare un'azione che sarà completata entro quel momento."
+  },
+  {
+    "id": 90,
+    "area": 9,
+    "question": "[Inglese B2 — School Governance] Read the sentence and choose the correct word: 'The school board approved the budget, ___ the fact that regional funds had been slightly reduced.'",
+    "options": [
+      "despite",
+      "although",
+      "whereas",
+      "however"
+    ],
+    "correct": 0,
+    "reference": "Lingua Inglese B2 — Concessive linkers (despite + noun phrase / the fact that)",
+    "explanation": "'Despite' (o 'in spite of') è seguito da un sostantivo o da 'the fact that', mentre 'although' e 'whereas' richiedono direttamente soggetto + verbo."
+  }
+];
 
     const FLASHCARDS = [
       { cat: "cicli", tag: "Cicli di istruzione", front: "Differenza tra Obbligo di istruzione e Diritto-dovere di istruzione e formazione?", back: "Obbligo di istruzione: 10 anni (6–16 anni, L. 296/2006). Diritto-dovere: fino a 18 anni o al conseguimento di una qualifica professionale (L. 53/2003, D.Lgs. 76/2005).", ref: "L. 296/2006 · D.Lgs. 76/2005" },
@@ -1313,7 +2243,7 @@
       a.href = url;
       a.download = scope === 'wrong'
         ? 'ripasso_errori_dirigente_scolastico_notebooklm.md'
-        : 'dispensa_50_quesiti_dirigente_scolastico_notebooklm.md';
+        : 'dispensa_90_quesiti_dirigente_scolastico_notebooklm.md';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
