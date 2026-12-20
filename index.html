@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (50 Quesiti)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #f1f5f9;
+      --link: #2563eb;
+      --success: #16a34a;
+      --error: #dc2626;
+      --warning: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --accent: #334155;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --error: #ef4444;
+        --warning: #f59e0b;
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .option-btn {
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="app" class="max-w-4xl mx-auto px-4 py-6 sm:px-6 sm:py-8 space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="header-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+            50 Quesiti · 9 Aree
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">Allenamento & Esame Ufficiale 75 min</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1.5">
+          Simulatore Preselettiva Dirigente Scolastico
+        </h1>
+      </div>
+
+      <!-- Top Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] p-1 rounded-lg text-xs">
+        <button id="tab-sim" onclick="switchMode('sim')" class="px-3 py-1.5 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Simulatore
+        </button>
+        <button id="tab-cards" onclick="switchMode('cards')" class="px-3 py-1.5 rounded-md font-medium hover:bg-[var(--accent)]">
+          Flashcard
+        </button>
+        <button id="tab-maps" onclick="switchMode('maps')" class="px-3 py-1.5 rounded-md font-medium hover:bg-[var(--accent)]">
+          Mappe & NotebookLM
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== VIEW 1: SETUP ==================== -->
+    <section id="view-setup" class="space-y-5 fade-in">
+      <!-- Mode Selector -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          type="button"
+          id="mode-card-training"
+          onclick="setSimMode('training')"
+          class="text-left p-4 rounded-xl border-2 border-[var(--primary)] bg-[var(--card)] space-y-1 transition-all"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold">Modalità Allenamento</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">Feedback immediato</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Scegli le aree e il numero di quesiti. Spiegazione normativa subito dopo ogni risposta e cronometro libero.
+          </p>
+        </button>
+
+        <button
+          type="button"
+          id="mode-card-exam"
+          onclick="setSimMode('exam')"
+          class="text-left p-4 rounded-xl border-2 border-[var(--border)] bg-[var(--card)] opacity-80 hover:opacity-100 space-y-1 transition-all"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold">Modalità Esame Ufficiale</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--foreground)]">50 quesiti · 75 min</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Timer decrescente da 75:00, nessun feedback fino alla consegna, risposte modificabili prima dell'invio finale.
+          </p>
+        </button>
+      </div>
+
+      <!-- Config Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div id="training-config" class="space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold">Seleziona le aree tematiche</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                Banca dati completa da 50 quesiti sulle 9 aree ufficiali (inclusi Cicli di istruzione, Filiera 4+2, RUP, GDPR, Inglese B2).
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="selectAllAreas(true)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--accent)]">
+                Tutte
+              </button>
+              <button onclick="selectAllAreas(false)" class="text-xs px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--accent)]">
+                Nessuna
+              </button>
+            </div>
+          </div>
+
+          <div id="areas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div id="exam-config" class="hidden space-y-2 text-xs text-[var(--muted-foreground)]">
+          <h2 class="text-base font-semibold text-[var(--foreground)]">Regole della Prova Preselettiva Ufficiale</h2>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>50 quesiti</strong> estratti in ordine casuale su tutte le 9 aree tematiche.</li>
+            <li><strong>75 minuti</strong> di tempo massimo con consegna automatica allo scadere del timer.</li>
+            <li><strong>Punteggio</strong>: +1 punto per ogni risposta esatta, 0 punti per risposte errate o non date (max 50 punti).</li>
+            <li>Puoi navigare liberamente tra i quesiti e modificare le risposte prima di cliccare su <em>Consegna prova</em>.</li>
+          </ul>
+        </div>
+
+        <!-- Options row -->
+        <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
+          <div id="training-options" class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              <span>Numero quesiti:</span>
+              <select id="select-count" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5 text-xs font-medium">
+                <option value="10">10 quesiti (rapido)</option>
+                <option value="20" selected>20 quesiti (allenamento)</option>
+                <option value="35">35 quesiti (intenso)</option>
+                <option value="50">Tutti i 50 quesiti</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
+              <input id="chk-shuffle" type="checkbox" checked class="accent-[var(--primary)] w-3.5 h-3.5" />
+              <span>Mescola ordine</span>
+            </label>
+          </div>
+
+          <button
+            id="btn-start"
+            onclick="startQuiz()"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity disabled:opacity-40 ml-auto"
+          >
+            Avvia allenamento →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden space-y-4 fade-in">
+      <!-- Top status bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-3">
+            <span id="quiz-progress-text" class="font-semibold">Quesito 1 di 50</span>
+            <span id="quiz-score-badge" class="px-2 py-0.5 rounded-md bg-[var(--accent)] font-mono tabular-nums">
+              Corrette: 0/0
+            </span>
+          </div>
+          <div class="flex items-center gap-3 font-mono tabular-nums">
+            <span id="timer-wrapper" class="px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)]">
+              ⏱ <span id="quiz-timer">00:00</span>
+            </span>
+            <button id="btn-finish-top" onclick="confirmFinish()" class="text-xs font-sans font-semibold text-[var(--link)] hover:underline">
+              Termina ora
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--accent)] overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 2%"></div>
+        </div>
+        <div id="quiz-nav-dots" class="flex flex-wrap gap-1 pt-1"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="q-area-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--accent)] text-[var(--foreground)]"></span>
+          <span class="text-xs text-[var(--muted-foreground)]">Tasti rapidi: A, B, C, D · Invio per avanti</span>
+        </div>
+
+        <h2 id="q-text" class="text-base sm:text-lg font-semibold leading-relaxed"></h2>
+
+        <div id="q-options" class="space-y-2.5"></div>
+
+        <!-- Immediate Feedback Box (Training mode only) -->
+        <div id="q-feedback" class="hidden rounded-xl p-4 border space-y-2 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="fb-title" class="text-sm font-bold"></span>
+            <span id="fb-ref" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]"></span>
+          </div>
+          <p id="fb-explanation" class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)]"></p>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
+          <button
+            id="btn-prev"
+            onclick="prevQuestion()"
+            class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--accent)] disabled:opacity-40"
+          >
+            ← Precedente
+          </button>
+          <button
+            id="btn-next"
+            onclick="nextQuestion()"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
+          >
+            Prossimo quesito →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUMMARY ==================== -->
+    <section id="view-summary" class="hidden space-y-5 fade-in">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 id="sum-title" class="text-lg font-bold">Riepilogo sessione</h2>
+            <p id="sum-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="btn-export-wrong"
+              onclick="exportForNotebookLM('wrong')"
+              class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--accent)]"
+            >
+              Esporta errori per NotebookLM (.md)
+            </button>
+            <button
+              id="btn-retry-wrong"
+              onclick="retryWrong()"
+              class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--warning)] text-[var(--foreground)] hover:bg-[var(--accent)]"
+            >
+              Ripeti solo gli errori
+            </button>
+            <button
+              onclick="goHome()"
+              class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
+            >
+              Nuova sessione
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Punteggio / Esatte</div>
+            <div id="sum-correct" class="text-2xl font-bold font-mono tabular-nums mt-1 text-[var(--success)]">0</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Errate / Saltate</div>
+            <div id="sum-wrong" class="text-2xl font-bold font-mono tabular-nums mt-1 text-[var(--error)]">0</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Accuratezza</div>
+            <div id="sum-accuracy" class="text-2xl font-bold font-mono tabular-nums mt-1">0%</div>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5">
+            <div class="text-xs text-[var(--muted-foreground)]">Tempo medio</div>
+            <div id="sum-avg-time" class="text-2xl font-bold font-mono tabular-nums mt-1">0s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breakdown by area -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-semibold">Rendimento per area tematica</h3>
+        <div id="sum-areas" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Detailed review -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">Revisione quesiti</h3>
+          <div class="flex gap-1.5 text-xs">
+            <button id="filter-all" onclick="renderReview('all')" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">
+              Tutti
+            </button>
+            <button id="filter-wrong" onclick="renderReview('wrong')" class="px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--accent)]">
+              Solo errori
+            </button>
+          </div>
+        </div>
+        <div id="sum-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLASHCARDS ==================== -->
+    <section id="view-cards" class="hidden space-y-5 fade-in">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold">Flashcard di ripasso rapido</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+              Clicca sulla scheda per girarla e verificare la norma.
+            </p>
+          </div>
+          <select id="fc-area-filter" onchange="filterFlashcards()" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5 text-xs font-medium">
+            <option value="all">Tutte le aree (16 flashcard)</option>
+            <option value="cicli">Focus: Cicli di istruzione</option>
+            <option value="contabilita">Contabilità & Appalti</option>
+            <option value="gestione">Organi, Sicurezza & Personale</option>
+            <option value="inclusione">Inclusione & Valutazione</option>
+          </select>
+        </div>
+
+        <div
+          id="fc-card"
+          onclick="flipFlashcard()"
+          class="cursor-pointer select-none min-h-[220px] rounded-xl border-2 border-[var(--border)] bg-[var(--background)] p-6 flex flex-col justify-between hover:border-[var(--primary)] transition-colors"
+        >
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="fc-tag" class="px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--foreground)] font-medium"></span>
+            <span id="fc-side-label" class="font-mono uppercase tracking-wider">Domanda · Clicca per girare</span>
+          </div>
+          <div id="fc-content" class="py-6 text-center text-base sm:text-lg font-semibold leading-relaxed"></div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span id="fc-counter" class="font-mono tabular-nums">1 / 16</span>
+            <span id="fc-ref" class="font-mono"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <button onclick="prevFlashcard()" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--accent)]">
+            ← Precedente
+          </button>
+          <button onclick="flipFlashcard()" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--accent)]">
+            Gira scheda
+          </button>
+          <button onclick="nextFlashcard()" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+            Successiva →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: MAPS & NOTEBOOKLM ==================== -->
+    <section id="view-maps" class="hidden space-y-5 fade-in">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold">Esporta fonti per Google NotebookLM</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">
+              Scarica la dispensa completa (50 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
+            </p>
+          </div>
+          <button
+            onclick="exportForNotebookLM('all')"
+            class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
+          >
+            ⬇ Scarica dispensa 50 quesiti (.md)
+          </button>
+        </div>
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Prompt consigliato da usare dentro NotebookLM:</div>
+          <p class="font-mono text-[var(--foreground)]">
+            "Crea una mappa concettuale dei cicli di istruzione italiani (inclusa la filiera 4+2) e una serie di 20 flashcard sulle scadenze contabili, gli organi collegiali e le soglie degli appalti scolastici."
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-semibold">Mappa di sintesi: I Cicli di Istruzione in Italia</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            L. 53/2003 · L. 296/2006 · D.P.R. 89/2009 · D.P.R. 88-89/2010 · D.Lgs. 61/2017 · L. 121/2024 (Filiera 4+2)
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+            <div class="inline-block px-2 py-0.5 rounded bg-[var(--accent)] font-semibold">Sistema integrato 0–6 anni</div>
+            <div class="font-bold text-sm">Nido + Scuola dell'Infanzia</div>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong>D.Lgs. 65/2017</strong>: sistema integrato 0–6.</li>
+              <li><strong>Infanzia (3–6 anni)</strong>: non obbligatoria, durata triennale (D.P.R. 89/2009).</li>
+              <li>Orario: <strong>40 ore</strong> (estendibile a 50h o riducibile a 25h).</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[var(--primary)] bg-[var(--background)] p-4 space-y-2">
+            <div class="inline-block px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Primo Ciclo (8 anni · 6–14)</div>
+            <div class="font-bold text-sm">Primaria + Secondaria I Grado</div>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong>Primaria (5 anni)</strong>: 24, 27, fino a 30h o <strong>40h</strong> (tempo pieno). Giudizi sintetici (L. 150/2024).</li>
+              <li><strong>Secondaria I grado (3 anni)</strong>: 30h o 36–40h (tempo prolungato).</li>
+              <li><strong>Esame di Stato I ciclo</strong> (D.Lgs. 62/2017): 3 scritti + colloquio.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+            <div class="inline-block px-2 py-0.5 rounded bg-[var(--accent)] font-semibold">Secondo Ciclo (14–19)</div>
+            <div class="font-bold text-sm">Licei · Tecnici · Professionali · 4+2</div>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong>Licei</strong> (D.P.R. 89/2010): 6 indirizzi, 5 anni.</li>
+              <li><strong>Tecnici</strong> (D.P.R. 88/2010): 2 settori.</li>
+              <li><strong>Professionali</strong> (D.Lgs. 61/2017): 11 indirizzi, PFI.</li>
+              <li><strong>Filiera 4+2</strong> (L. 121/2024): 4 anni istruzione + 2 anni ITS Academy.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <div class="font-bold text-sm text-[var(--primary)]">Obbligo di istruzione (10 anni)</div>
+            <p class="text-[var(--muted-foreground)] mt-1">
+              Dai <strong>6 ai 16 anni</strong> (L. 296/2006; D.M. 139/2007): 8 anni di primo ciclo + primi 2 anni del secondo ciclo (o IeFP).
+            </p>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-[var(--primary)]">Diritto-dovere di istruzione e formazione</div>
+            <p class="text-[var(--muted-foreground)] mt-1">
+              Fino al conseguimento di una qualifica professionale o al <strong>18° anno di età</strong> (L. 53/2003; D.Lgs. 76/2005).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const AREAS = [
+      { id: 1, short: "Area 1 · Normativa e Cicli", full: "Sistema educativo, cicli di istruzione e ordinamenti" },
+      { id: 2, short: "Area 2 · Organizzazioni e sicurezza", full: "Conduzione organizzazioni complesse e D.Lgs. 81/2008" },
+      { id: 3, short: "Area 3 · PTOF, RAV e PDM", full: "Programmazione, gestione e organi collegiali" },
+      { id: 4, short: "Area 4 · Inclusione e didattica", full: "Ambienti di apprendimento, BES, PEI/PDP" },
+      { id: 5, short: "Area 5 · Gestione del personale", full: "Organizzazione del lavoro, CCNL e disciplinare" },
+      { id: 6, short: "Area 6 · Valutazione e SNV", full: "Valutazione apprendimenti, personale e processi" },
+      { id: 7, short: "Area 7 · Diritto civ. e amm.", full: "Diritto amministrativo e responsabilità del DS" },
+      { id: 8, short: "Area 8 · Contabilità e appalti", full: "D.I. 129/2018 e Codice dei Contratti D.Lgs. 36/2023" },
+      { id: 9, short: "Area 9 · UE, Inglese B2 e Digitale", full: "Sistemi UE, Inglese B2, GDPR e Competenze Digitali" }
+    ];
+
+    const QUESTION_BANK = [
+      // ==================== AREA 1 (11 quesiti) ====================
+      {
+        id: 1, area: 1,
+        question: "Ai sensi del D.P.R. 275/1999, quale organo elabora il Piano Triennale dell'Offerta Formativa (PTOF) sulla base degli indirizzi definiti dal Dirigente Scolastico?",
+        options: ["Il Consiglio di Istituto", "Il Collegio dei Docenti", "La Giunta Esecutiva", "Il Comitato per la valutazione dei docenti"],
+        correct: 1, reference: "D.P.R. 275/1999, art. 3 (modif. L. 107/2015)",
+        explanation: "Il PTOF è elaborato dal Collegio dei Docenti sulla base degli indirizzi definiti dal Dirigente Scolastico, ed è poi approvato dal Consiglio di Istituto."
+      },
+      {
+        id: 2, area: 1,
+        question: "Secondo il D.Lgs. 62/2017, nella scuola secondaria di primo grado, quale requisito minimo di frequenza è richiesto per la validità dell'anno scolastico, fatte salve le deroghe deliberate dal Collegio dei Docenti?",
+        options: ["Almeno due terzi del monte ore annuale personalizzato", "Almeno tre quarti del monte ore annuale personalizzato", "Almeno l'80% dei giorni di lezione effettivi", "Almeno 160 giorni di presenza certificata"],
+        correct: 1, reference: "D.Lgs. 62/2017, art. 5, comma 1",
+        explanation: "Nella scuola secondaria di primo grado è richiesta la frequenza di almeno tre quarti del monte ore annuale personalizzato."
+      },
+      {
+        id: 19, area: 1,
+        question: "[Cicli di istruzione] Ai sensi della Legge 296/2006 (art. 1, c. 622) e del D.M. 139/2007, qual è la durata dell'obbligo di istruzione in Italia?",
+        options: ["8 anni, corrispondenti all'intero primo ciclo di istruzione", "10 anni, nella fascia di età compresa tra i 6 e i 16 anni", "12 anni, fino al compimento del 18° anno di età", "13 anni, comprensivi della scuola dell'infanzia"],
+        correct: 1, reference: "L. 296/2006, art. 1, c. 622; D.M. 139/2007",
+        explanation: "L'obbligo di istruzione ha durata di 10 anni (6–16 anni). Il diritto-dovere di istruzione e formazione (D.Lgs. 76/2005) si estende invece fino a 18 anni o al conseguimento di una qualifica."
+      },
+      {
+        id: 20, area: 1,
+        question: "[Cicli di istruzione] Secondo il D.P.R. 89/2009, come è articolato il Primo Ciclo di istruzione in Italia?",
+        options: ["Scuola dell'infanzia (3 anni) e scuola primaria (5 anni)", "Scuola primaria (5 anni) e scuola secondaria di primo grado (3 anni)", "Scuola primaria (5 anni), secondaria di I grado (3 anni) e biennio superiore (2 anni)", "Esclusivamente dalla scuola primaria di durata quinquennale"],
+        correct: 1, reference: "L. 53/2003, art. 2; D.P.R. 89/2009",
+        explanation: "Il Primo Ciclo ha durata complessiva di 8 anni: scuola primaria (5 anni) + scuola secondaria di I grado (3 anni). La scuola dell'infanzia appartiene al sistema integrato 0–6 (D.Lgs. 65/2017)."
+      },
+      {
+        id: 21, area: 1,
+        question: "[Cicli di istruzione] Ai sensi del D.Lgs. 61/2017 di revisione dei percorsi dell'istruzione professionale, quale strumento personalizzato deve essere redatto dal consiglio di classe per ogni studente entro il 31 gennaio del primo anno?",
+        options: ["Il Piano Educativo Individualizzato (PEI)", "Il Progetto Formativo Individuale (PFI)", "Il Piano Didattico Personalizzato (PDP)", "Il Bilancio delle Competenze Iniziali (BCI)"],
+        correct: 1, reference: "D.Lgs. 61/2017, art. 5, c. 1, lett. a)",
+        explanation: "Per ciascuno studente degli istituti professionali è redatto un Progetto Formativo Individuale (PFI), finalizzato a personalizzare il percorso didattico."
+      },
+      {
+        id: 22, area: 1,
+        question: "[Cicli di istruzione] Secondo il D.P.R. 89/2009, qual è l'orario di funzionamento ordinario della scuola dell'infanzia?",
+        options: ["25 ore settimanali, non estendibili", "40 ore settimanali, con possibilità di estensione fino a 50 ore o riduzione a 25 ore (solo turno antimeridiano)", "30 ore settimanali obbligatorie", "36 ore settimanali con mensa obbligatoria"],
+        correct: 1, reference: "D.P.R. 89/2009, art. 2, comma 5",
+        explanation: "L'orario ordinario della scuola dell'infanzia è di 40 ore settimanali (estendibile fino a 50 ore o riducibile a 25 ore solo al mattino su richiesta delle famiglie)."
+      },
+      {
+        id: 23, area: 1,
+        question: "[Cicli di istruzione] Quale durata minima complessiva hanno i Percorsi per le Competenze Trasversali e per l'Orientamento (PCTO) nel secondo biennio e nell'ultimo anno dei Licei (L. 145/2018)?",
+        options: ["Almeno 210 ore", "Almeno 150 ore", "Almeno 90 ore", "Almeno 400 ore"],
+        correct: 2, reference: "L. 145/2018, art. 1, comma 784",
+        explanation: "Le ore minime di PCTO nel triennio finale sono: almeno 90 ore nei Licei, 150 negli Istituti Tecnici e 210 negli Istituti Professionali."
+      },
+      {
+        id: 24, area: 1,
+        question: "[Cicli di istruzione] Cosa sono i CPIA disciplinati dal D.P.R. 263/2012?",
+        options: ["Centri Provinciali per l'Istruzione degli Adulti, istituzioni scolastiche autonome articolate in reti territoriali di servizio", "Comitati Provinciali per l'Inclusione degli Alunni con disabilità", "Consorzi Pubblici per l'Innovazione dell'Apprendistato", "Centri di Programmazione degli Istituti Agrari"],
+        correct: 0, reference: "D.P.R. 263/2012",
+        explanation: "I CPIA sono istituzioni scolastiche autonome dedicate all'istruzione degli adulti (alfabetizzazione italiano L2, percorsi di primo livello e in rete di secondo livello)."
+      },
+      {
+        id: 37, area: 1,
+        question: "[Cicli di istruzione] Cosa prevede la riforma della filiera tecnologico-professionale '4+2' istituita dalla Legge 121/2024?",
+        options: ["Un percorso quadriennale di istruzione tecnica o professionale collegato a un biennio di specializzazione presso gli ITS Academy", "Quattro anni di scuola primaria seguiti da due anni di scuola media", "Quattro anni di liceo classico più due anni di università", "Un percorso biennale obbligatorio dopo la scuola dell'infanzia"],
+        correct: 0, reference: "L. 121/2024 (Filiera formativa tecnologico-professionale)",
+        explanation: "La Legge 121/2024 istituisce la filiera tecnologico-professionale 4+2, composta da percorsi quadriennali di istruzione tecnica/professionale integrati con i percorsi biennali degli ITS Academy."
+      },
+      {
+        id: 38, area: 1,
+        question: "[Cicli di istruzione] Ai sensi della Legge 92/2019, l'insegnamento trasversale dell'Educazione Civica nel primo e secondo ciclo prevede un orario minimo annuale pari a:",
+        options: ["Non inferiore a 33 ore annue", "Non inferiore a 66 ore annue", "Non inferiore a 18 ore annue", "A discrezione totale del singolo docente senza minimo orario"],
+        correct: 0, reference: "L. 92/2019, art. 2, comma 3",
+        explanation: "L'insegnamento trasversale dell'Educazione Civica ha un orario complessivo annuo non inferiore a 33 ore, da svolgersi nell'ambito del monte ore obbligatorio previsto dagli ordinamenti vigenti."
+      },
+      {
+        id: 39, area: 1,
+        question: "[Cicli di istruzione] Secondo il D.Lgs. 62/2017 (art. 8), da quali prove è costituito l'Esame di Stato conclusivo del primo ciclo di istruzione?",
+        options: ["Due prove scritte (Italiano e Matematica) e un colloquio", "Tre prove scritte (Italiano, competenze logico-matematiche, lingue straniere) e un colloquio", "Unicamente da un colloquio interdisciplinare", "Quattro prove scritte incluse le prove INVALSI"],
+        correct: 1, reference: "D.Lgs. 62/2017, art. 8, comma 3",
+        explanation: "L'Esame di Stato del primo ciclo è costituito da tre prove scritte (italiano, competenze logico-matematiche, lingue straniere) e da un colloquio."
+      },
+
+      // ==================== AREA 2 (5 quesiti) ====================
+      {
+        id: 3, area: 2,
+        question: "Ai sensi dell'art. 17 del D.Lgs. 81/2008, quale tra i seguenti obblighi del Dirigente Scolastico, in qualità di datore di lavoro, NON è delegabile?",
+        options: ["La designazione degli addetti al servizio di prevenzione incendi e primo soccorso", "La valutazione di tutti i rischi con la conseguente elaborazione del DVR e la designazione del RSPP", "L'organizzazione delle prove di evacuazione periodiche", "La verifica della corretta tenuta del registro dei controlli antincendio"],
+        correct: 1, reference: "D.Lgs. 81/2008, art. 17",
+        explanation: "Il datore di lavoro non può delegare la valutazione di tutti i rischi con la conseguente elaborazione del DVR e la designazione del RSPP."
+      },
+      {
+        id: 4, area: 2,
+        question: "Ai sensi dell'art. 25 del D.Lgs. 165/2001, nello svolgimento delle proprie funzioni organizzative e amministrative, il Dirigente Scolastico può avvalersi di docenti da lui individuati ai quali possono essere delegati specifici compiti?",
+        options: ["Sì, ma solo previa elezione da parte del Collegio dei Docenti", "Sì, può avvalersi di docenti da lui individuati ai quali delegare specifici compiti", "No, le funzioni organizzative sono attribuite esclusivamente al DSGA", "Sì, ma esclusivamente per la sostituzione in caso di assenza superiore a 30 giorni"],
+        correct: 1, reference: "D.Lgs. 165/2001, art. 25, comma 5",
+        explanation: "Il dirigente scolastico può avvalersi di docenti da lui individuati, ai quali possono essere delegati specifici compiti."
+      },
+      {
+        id: 25, area: 2,
+        question: "In materia di sicurezza negli edifici scolastici (D.Lgs. 81/2008, art. 18, c. 3), a chi spettano gli obblighi relativi agli interventi strutturali e di manutenzione necessari per assicurare la sicurezza dei locali?",
+        options: ["Al Dirigente Scolastico mediante i fondi del Programma Annuale", "All'Ente locale proprietario (Comune per il I ciclo, Provincia/Città Metropolitana per il II ciclo), restando in capo al DS l'obbligo di richiesta formale", "Al Responsabile del Servizio di Prevenzione e Protezione (RSPP)", "Al Ministero dell'Istruzione e del Merito in via diretta"],
+        correct: 1, reference: "D.Lgs. 81/2008, art. 18, comma 3",
+        explanation: "Gli interventi strutturali e di manutenzione spettano all'Ente locale. Il DS assolve il proprio obbligo richiedendone formalmente l'adempimento e adottando misure organizzative di cautela."
+      },
+      {
+        id: 26, area: 2,
+        question: "Ai sensi dell'art. 35 del D.Lgs. 81/2008, con quale frequenza minima il Dirigente Scolastico (nelle scuole con più di 15 lavoratori) deve indire la riunione periodica di prevenzione e protezione dai rischi?",
+        options: ["Almeno una volta all'anno", "Ogni tre anni, in coincidenza con il PTOF", "Ogni sei mesi obbligatoriamente", "Solo a seguito di un infortunio grave"],
+        correct: 0, reference: "D.Lgs. 81/2008, art. 35, comma 1",
+        explanation: "Nelle unità produttive con più di 15 lavoratori, il datore di lavoro indice almeno una volta all'anno la riunione periodica di prevenzione e protezione."
+      },
+      {
+        id: 40, area: 2,
+        question: "Secondo il D.M. 26 agosto 1992 (Norme di prevenzione incendi per l'edilizia scolastica), quante prove di evacuazione devono essere effettuate almeno nel corso di ciascun anno scolastico?",
+        options: ["Almeno una volta all'anno", "Almeno due volte nel corso dell'anno scolastico", "Almeno una volta al mese", "Solo in caso di cambio di edificio"],
+        correct: 1, reference: "D.M. 26 agosto 1992, punto 12.0",
+        explanation: "La normativa antincendio per l'edilizia scolastica prescrive l'effettuazione di almeno due prove di evacuazione nel corso di ciascun anno scolastico."
+      },
+
+      // ==================== AREA 3 (5 quesiti) ====================
+      {
+        id: 5, area: 3,
+        question: "Nel procedimento di valutazione delle istituzioni scolastiche disciplinato dal D.P.R. 80/2013, quale fase segue immediatamente l'autovalutazione (RAV) e la definizione del Piano di Miglioramento (PDM)?",
+        options: ["La valutazione esterna da parte dei Nuclei di Valutazione Esterna (NEV) e le azioni di miglioramento", "L'approvazione del Conto Consuntivo da parte dei Revisori dei Conti", "La pubblicazione immediata del Bilancio di Previsione", "La ridefinizione dell'organico dell'autonomia da parte dell'USR"],
+        correct: 0, reference: "D.P.R. 80/2013, art. 6",
+        explanation: "Le 4 fasi del SNV sono: 1) Autovalutazione (RAV e PDM); 2) Valutazione esterna (NEV); 3) Azioni di miglioramento; 4) Rendicontazione sociale."
+      },
+      {
+        id: 6, area: 3,
+        question: "Entro quale termine il PTOF può essere rivisto annualmente dalle istituzioni scolastiche ai sensi della Legge 107/2015?",
+        options: ["Entro il 31 dicembre di ciascun anno solare", "Entro il mese di ottobre di ciascun anno scolastico", "Entro il 31 agosto prima dell'inizio delle lezioni", "Non è mai modificabile prima della scadenza del triennio"],
+        correct: 1, reference: "L. 107/2015, art. 1, comma 12",
+        explanation: "Il PTOF è predisposto entro ottobre dell'anno precedente al triennio e può essere rivisto annualmente entro il mese di ottobre."
+      },
+      {
+        id: 27, area: 3,
+        question: "Quale documento conclude il ciclo triennale di valutazione delle istituzioni scolastiche previsto dal D.P.R. 80/2013, comunicando alla comunità e al territorio i risultati raggiunti?",
+        options: ["La Relazione illustrativa al Programma Annuale", "La Rendicontazione Sociale", "Il Piano Annuale delle Attività (PAA)", "Il Regolamento di Istituto"],
+        correct: 1, reference: "D.P.R. 80/2013, art. 6, c. 1, lett. d)",
+        explanation: "La Rendicontazione Sociale conclude il ciclo triennale di valutazione, rendendo trasparenti i risultati conseguiti rispetto alle priorità del RAV."
+      },
+      {
+        id: 28, area: 3,
+        question: "Ai sensi del D.Lgs. 297/1994 (Testo Unico), chi presiede il Consiglio di Istituto?",
+        options: ["Il Dirigente Scolastico", "Uno dei membri eletto tra i rappresentanti dei genitori degli alunni", "Il DSGA con funzioni di presidente e segretario", "Il docente più anziano per servizio"],
+        correct: 1, reference: "D.Lgs. 297/1994, art. 8, comma 6",
+        explanation: "Il Consiglio di Istituto è presieduto da uno dei membri eletto tra i rappresentanti dei genitori degli alunni. Il DS presiede invece la Giunta Esecutiva e il Collegio Docenti."
+      },
+      {
+        id: 41, area: 3,
+        question: "Secondo il CCNL Istruzione e Ricerca, chi predispone il Piano Annuale delle Attività (PAA) dei docenti e chi lo delibera?",
+        options: ["Lo predispone il Dirigente Scolastico e lo delibera il Collegio dei Docenti", "Lo predispone il DSGA e lo approva il Consiglio di Istituto", "Lo predispone la RSU d'istituto e lo ratifica il DS", "Lo predispone il Consiglio di Istituto e lo approva l'USR"],
+        correct: 0, reference: "CCNL Istruzione e Ricerca, art. 43 (già art. 28 CCNL 2007)",
+        explanation: "Il Piano Annuale delle Attività dei docenti è predisposto dal Dirigente Scolastico sulla base delle eventuali proposte degli organi collegiali ed è deliberato dal Collegio dei Docenti."
+      },
+
+      // ==================== AREA 4 (5 quesiti) ====================
+      {
+        id: 7, area: 4,
+        question: "Secondo il D.Lgs. 66/2017 (come modif. dal D.Lgs. 96/2019), quale soggetto elabora e approva il Piano Educativo Individualizzato (PEI) per l'alunno con disabilità certificata?",
+        options: ["Il solo docente di sostegno, previa firma del Dirigente Scolastico", "Il Gruppo di Lavoro Operativo per l'inclusione (GLO)", "Il Gruppo di Lavoro per l'Inclusione (GLI) d'istituto", "L'Unità di Valutazione Multidisciplinare dell'ASL in via esclusiva"],
+        correct: 1, reference: "D.Lgs. 66/2017, art. 7 e art. 9, c. 10",
+        explanation: "Il PEI è elaborato e approvato dal GLO, composto dai docenti della classe, dai genitori, dalle figure professionali specifiche e con il supporto dell'UVM."
+      },
+      {
+        id: 8, area: 4,
+        question: "Ai sensi della Legge 170/2010, per uno studente con diagnosi di Disturbo Specifico di Apprendimento (DSA), la scuola è tenuta a predisporre:",
+        options: ["Un Piano Educativo Individualizzato (PEI) con assegnazione obbligatoria del docente di sostegno", "Un Piano Didattico Personalizzato (PDP) con strumenti compensativi e misure dispensative", "Un semplice verbale di consiglio di classe senza coinvolgimento della famiglia", "Un programma differenziato che esclude il conseguimento del titolo di studio"],
+        correct: 1, reference: "L. 170/2010, art. 5; D.M. 5669/2011",
+        explanation: "Per gli alunni con DSA la scuola redige il Piano Didattico Personalizzato (PDP) con strumenti compensativi e misure dispensative."
+      },
+      {
+        id: 29, area: 4,
+        question: "Ai sensi del D.I. 182/2020 (come modif. dal D.I. 153/2023), entro quale mese dell'anno scolastico deve essere di norma redatto e approvato il PEI definitivo?",
+        options: ["Entro il mese di settembre", "Entro il mese di ottobre", "Entro il mese di dicembre", "Entro il termine del primo quadrimestre"],
+        correct: 1, reference: "D.I. 182/2020, art. 15, comma 1",
+        explanation: "Il PEI è redatto in via definitiva e approvato dal GLO di norma non oltre il mese di ottobre."
+      },
+      {
+        id: 30, area: 4,
+        question: "In base al D.Lgs. 66/2017 (art. 8), quale documento è parte integrante del PTOF e definisce le modalità per l'utilizzo coordinato delle risorse per l'inclusione scolastica d'istituto?",
+        options: ["Il Piano per l'Inclusione (PI)", "Il Profilo di Funzionamento (PF)", "Il Progetto Individuale (ex art. 14 L. 328/2000)", "Il Piano Annuale dei Flussi di Cassa"],
+        correct: 0, reference: "D.Lgs. 66/2017, art. 8",
+        explanation: "Nell'ambito del PTOF ciascuna scuola predispone il Piano per l'Inclusione (PI), supportata dal GLI."
+      },
+      {
+        id: 42, area: 4,
+        question: "Secondo il D.Lgs. 66/2017, quale documento redatto secondo i criteri del modello bio-psico-sociale ICF dell'OMS sostituisce la Diagnosi Funzionale (DF) e il Profilo Dinamico Funzionale (PDF)?",
+        options: ["Il Profilo di Funzionamento", "Il Piano Didattico Personalizzato", "Il Bilancio Sociale di Classe", "La Certificazione delle Competenze"],
+        correct: 0, reference: "D.Lgs. 66/2017, art. 5, comma 3",
+        explanation: "Il Profilo di Funzionamento, redatto dall'Unità di Valutazione Multidisciplinare secondo il modello ICF dell'OMS, ricomprende e sostituisce la Diagnosi Funzionale e il Profilo Dinamico Funzionale."
+      },
+
+      // ==================== AREA 5 (5 quesiti) ====================
+      {
+        id: 9, area: 5,
+        question: "Ai sensi dell'art. 55-bis del D.Lgs. 165/2001, per le infrazioni di minore gravità (fino alla sospensione dal servizio fino a 10 giorni) commesse dal personale ATA, chi è competente per il procedimento disciplinare?",
+        options: ["Esclusivamente l'Ufficio per i Procedimenti Disciplinari (UPD) presso l'USR", "Il Dirigente Scolastico, responsabile della struttura in cui il dipendente lavora", "Il Direttore dei Servizi Generali e Amministrativi (DSGA)", "Il Consiglio di Istituto in seduta riservata"],
+        correct: 1, reference: "D.Lgs. 165/2001, art. 55-bis, c. 1 e 9-quater",
+        explanation: "Per le infrazioni di minore gravità (fino a 10 giorni di sospensione), la competenza è del Dirigente Scolastico."
+      },
+      {
+        id: 10, area: 5,
+        question: "Nell'ambito delle relazioni sindacali di istituto (CCNL Istruzione e Ricerca), quale delle seguenti materie è oggetto di contrattazione integrativa a livello di singola istituzione scolastica?",
+        options: ["L'assegnazione dei docenti alle classi e alle sezioni", "I criteri per la ripartizione delle risorse del Fondo per il Miglioramento dell'Offerta Formativa (FMOF)", "La definizione dell'orario delle lezioni curricolari", "La nomina dei collaboratori del Dirigente Scolastico"],
+        correct: 1, reference: "CCNL Istruzione e Ricerca 2019-2021, art. 30",
+        explanation: "I criteri per la ripartizione del FMOF e l'attribuzione dei compensi accessori sono oggetto di contrattazione integrativa d'istituto."
+      },
+      {
+        id: 31, area: 5,
+        question: "Ai sensi dell'art. 55-bis, c. 4 del D.Lgs. 165/2001, entro quanti giorni dalla notizia dell'infrazione deve essere contestato per iscritto l'addebito al dipendente?",
+        options: ["Entro 5 giorni lavorativi", "Con immediatezza e comunque non oltre 30 giorni", "Entro 60 giorni solari", "Entro 120 giorni dalla segnalazione"],
+        correct: 1, reference: "D.Lgs. 165/2001, art. 55-bis, comma 4",
+        explanation: "La contestazione scritta va effettuata con immediatezza e comunque non oltre 30 giorni. Il procedimento si conclude entro 120 giorni dalla contestazione."
+      },
+      {
+        id: 43, area: 5,
+        question: "Il Codice di comportamento dei dipendenti pubblici (D.P.R. 62/2013, aggiornato dal D.P.R. 81/2023) fissa un limite massimo di valore orientativo per i regali o altre utilità di modico valore che il dipendente può accettare. A quanto ammonta?",
+        options: ["Non superiore a 150 euro, anche sotto forma di sconto", "Non superiore a 500 euro annui", "Non superiore a 50 euro", "È consentito qualsiasi regalo purché dichiarato al DSGA"],
+        correct: 0, reference: "D.P.R. 62/2013, art. 4, comma 5",
+        explanation: "Per regali o altre utilità di modico valore si intendono quelle di valore non superiore, in via orientativa, a 150 euro, anche sotto forma di sconto."
+      },
+      {
+        id: 44, area: 5,
+        question: "Quale atto definisce le direttive di massima del Dirigente Scolastico nei confronti del Direttore dei Servizi Generali e Amministrativi (DSGA) per l'organizzazione dei servizi amministrativi e generali?",
+        options: ["La Direttiva di massima del Dirigente Scolastico, sulla cui base il DSGA predispone il Piano delle attività del personale ATA", "La delibera del Collegio dei Docenti di inizio anno", "Il verbale della Giunta Esecutiva", "La contrattazione nazionale ARAN"],
+        correct: 0, reference: "D.Lgs. 165/2001, art. 25, c. 5; CCNL Istruzione e Ricerca",
+        explanation: "Il Dirigente Scolastico impartisce le direttive di massima al DSGA, il quale, nell'ambito dell'autonomia operativa assegnata, predispone la proposta di Piano delle attività del personale ATA che il DS poi adotta."
+      },
+
+      // ==================== AREA 6 (4 quesiti) ====================
+      {
+        id: 11, area: 6,
+        question: "Ai sensi della Legge 107/2015 (art. 1, c. 129), in quale composizione opera il Comitato per la valutazione dei docenti quando esprime il parere sul superamento del periodo di formazione e di prova?",
+        options: ["In composizione plenaria, inclusi i rappresentanti dei genitori/studenti e il componente esterno", "In composizione ristretta: Dirigente Scolastico, tre docenti dell'istituzione scolastica ed è integrato dal docente tutor", "Esclusivamente il Dirigente Scolastico e il docente tutor", "Il Collegio dei Docenti integrato dal Dirigente Scolastico"],
+        correct: 1, reference: "D.Lgs. 297/1994, art. 11 (sost. L. 107/2015)",
+        explanation: "Per il periodo di prova, il Comitato opera in forma ristretta: DS, 3 docenti dell'istituto + docente tutor."
+      },
+      {
+        id: 12, area: 6,
+        question: "Quale ente nazionale ha il compito di effettuare rilevazioni periodiche e sistematiche sugli apprendimenti degli studenti (prove nazionali) e supportare il Sistema Nazionale di Valutazione?",
+        options: ["ANVUR", "INVALSI", "INDIRE", "CSPI"],
+        correct: 1, reference: "D.P.R. 80/2013, art. 2 e 3",
+        explanation: "L'INVALSI coordina il SNV ed effettua le rilevazioni nazionali sugli apprendimenti. INDIRE supporta i processi di miglioramento e innovazione."
+      },
+      {
+        id: 32, area: 6,
+        question: "Ai sensi del D.Lgs. 62/2017 (art. 13), la partecipazione alle prove nazionali INVALSI nell'ultimo anno della scuola secondaria di secondo grado costituisce:",
+        options: ["Un requisito di ammissione all'Esame di Stato, ma il relativo esito non concorre alla determinazione del voto finale", "Un elemento facoltativo a discrezione dello studente", "Una prova il cui punteggio vale il 20% del voto finale dell'Esame di Stato", "Una verifica sostituibile dal colloquio orale"],
+        correct: 0, reference: "D.Lgs. 62/2017, art. 13, c. 2, lett. b)",
+        explanation: "La partecipazione alle prove INVALSI è requisito di ammissione all'Esame di Stato del II ciclo, ma l'esito non incide sul voto finale."
+      },
+      {
+        id: 45, area: 6,
+        question: "Con la Legge 150/2024, come viene espressa la valutazione periodica e finale degli apprendimenti nella scuola primaria?",
+        options: ["Attraverso giudizi sintetici (da Ottimo a Non sufficiente) correlati alla descrizione dei livelli di apprendimento raggiunti", "Esclusivamente tramite voti numerici in decimi senza alcuna descrizione", "Unicamente mediante un giudizio globale di ammissione/non ammissione", "Attraverso lettere dalla A alla F secondo il modello anglosassone"],
+        correct: 0, reference: "L. 150/2024, art. 1 (modif. D.Lgs. 62/2017)",
+        explanation: "La Legge 150/2024 ha reintrodotto nella scuola primaria i giudizi sintetici (Ottimo, Distinto, Buono, Discreto, Sufficiente, Non sufficiente) correlati alla descrizione dei livelli di apprendimento."
+      },
+
+      // ==================== AREA 7 (5 quesiti) ====================
+      {
+        id: 13, area: 7,
+        question: "Ai sensi della Legge 241/1990, il diritto di accesso documentale (art. 22) può essere esercitato da:",
+        options: ["Chiunque, senza alcuna limitazione soggettiva e senza necessità di motivazione", "Tutti i soggetti privati che abbiano un interesse diretto, concreto e attuale, corrispondente a una situazione giuridicamente tutelata e collegata al documento", "Esclusivamente dai dipendenti pubblici in servizio presso la stessa amministrazione", "Solo previa autorizzazione del Giudice Amministrativo (TAR)"],
+        correct: 1, reference: "L. 241/1990, art. 22, c. 1, lett. b)",
+        explanation: "L'accesso documentale ex L. 241/1990 richiede un interesse diretto, concreto e attuale, corrispondente a una situazione giuridicamente tutelata."
+      },
+      {
+        id: 14, area: 7,
+        question: "Quale giudice è competente a giudicare in materia di responsabilità amministrativo-contabile (danno erariale) del Dirigente Scolastico?",
+        options: ["Il Tribunale Amministrativo Regionale (TAR)", "La Corte dei Conti", "Il Giudice del Lavoro presso il Tribunale Ordinario", "Il Consiglio di Stato"],
+        correct: 1, reference: "Costituzione, art. 103; D.Lgs. 174/2016",
+        explanation: "La giurisdizione in materia di contabilità pubblica e danno erariale spetta alla Corte dei Conti."
+      },
+      {
+        id: 33, area: 7,
+        question: "Ai sensi dell'art. 2 della Legge 241/1990, qual è il termine generale entro cui le pubbliche amministrazioni devono concludere un procedimento amministrativo, salvo diverso termine previsto da legge o regolamento?",
+        options: ["15 giorni", "30 giorni", "60 giorni", "90 giorni"],
+        correct: 1, reference: "L. 241/1990, art. 2, comma 2",
+        explanation: "In assenza di un termine diverso, i procedimenti amministrativi delle amministrazioni statali devono concludersi entro 30 giorni."
+      },
+      {
+        id: 46, area: 7,
+        question: "In materia di responsabilità civile per danni causati dagli alunni durante il tempo in cui sono sottoposti alla vigilanza del personale scolastico (art. 61 L. 312/1980), nei confronti del danneggiato risponde in via diretta:",
+        options: ["Il Ministero dell'Istruzione e del Merito (che può poi esercitare azione di rivalsa in caso di dolo o colpa grave)", "Esclusivamente il singolo docente con il proprio patrimonio personale", "Il Consiglio di Istituto in solido", "Il Comune proprietario dell'edificio"],
+        correct: 0, reference: "L. 312/1980, art. 61; art. 2048 c.c.",
+        explanation: "L'art. 61 della L. 312/1980 prevede la sostituzione dell'Amministrazione (MIM) nella legittimazione passiva rispetto al danneggiato, limitando la responsabilità patrimoniale del personale scolastico ai soli casi di dolo o colpa grave."
+      },
+      {
+        id: 47, area: 7,
+        question: "A differenza dell'accesso documentale (L. 241/1990), l'accesso civico generalizzato (FOIA, art. 5, c. 2 D.Lgs. 33/2013):",
+        options: ["Può essere esercitato da chiunque senza necessità di motivazione né di dimostrare un interesse diretto, fatti salvi i limiti di legge", "È riservato esclusivamente ai giornalisti iscritti all'albo", "Richiede sempre il pagamento di una marca da bollo da 16 euro", "Riguarda solo i documenti già pubblicati in Amministrazione Trasparente"],
+        correct: 0, reference: "D.Lgs. 33/2013, art. 5, comma 2",
+        explanation: "L'accesso civico generalizzato (FOIA) consente a chiunque di accedere a dati e documenti detenuti dalla PA ulteriori rispetto a quelli oggetto di pubblicazione obbligatoria, senza necessità di motivazione, nel rispetto dei limiti relativi a interessi pubblici e privati."
+      },
+
+      // ==================== AREA 8 (6 quesiti) ====================
+      {
+        id: 15, area: 8,
+        question: "Ai sensi del D.I. 129/2018, chi predispone il Programma Annuale e chi lo approva?",
+        options: ["Lo predispone il DSGA in autonomia e lo approva il Collegio dei Docenti", "Lo predispone il Dirigente Scolastico con la collaborazione del DSGA, lo propone la Giunta Esecutiva e lo approva il Consiglio di Istituto", "Lo predispone il Consiglio di Istituto e lo approvano i Revisori dei Conti", "Lo predispone l'Ufficio Scolastico Regionale e lo ratifica il Dirigente Scolastico"],
+        correct: 1, reference: "D.I. 129/2018, art. 5, commi 1 e 8",
+        explanation: "Il Programma Annuale è predisposto dal DS con il DSGA, proposto dalla Giunta Esecutiva (con parere dei Revisori) e approvato dal Consiglio di Istituto."
+      },
+      {
+        id: 16, area: 8,
+        question: "Ai sensi del nuovo Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 50), qual è la soglia massima per l'affidamento diretto di servizi e forniture?",
+        options: ["Inferiore a 40.000 euro", "Inferiore a 140.000 euro", "Inferiore a 221.000 euro", "Inferiore a 10.000 euro"],
+        correct: 1, reference: "D.Lgs. 36/2023, art. 50, c. 1, lett. b)",
+        explanation: "L'affidamento diretto di servizi e forniture è consentito per importi inferiori a 140.000 euro (per lavori: inferiore a 150.000 euro)."
+      },
+      {
+        id: 34, area: 8,
+        question: "Secondo il D.I. 129/2018 (art. 23), entro quale data il Consiglio di Istituto deve di norma approvare il Conto Consuntivo dell'esercizio finanziario precedente?",
+        options: ["Entro il 31 gennaio", "Entro il 30 aprile", "Entro il 30 giugno", "Entro il 15 marzo"],
+        correct: 1, reference: "D.I. 129/2018, art. 23, comma 2",
+        explanation: "Il Conto Consuntivo è predisposto dal DSGA entro il 15 marzo, esaminato dai Revisori e approvato dal Consiglio di Istituto entro il 30 aprile."
+      },
+      {
+        id: 35, area: 8,
+        question: "Nel D.I. 129/2018 (art. 45), per gli affidamenti di lavori, servizi e forniture di importo superiore a 10.000 euro, chi delibera i criteri e i limiti per lo svolgimento dell'attività negoziale da parte del DS?",
+        options: ["Il Collegio dei Docenti", "Il Consiglio di Istituto", "Il DSGA", "I Revisori dei Conti"],
+        correct: 1, reference: "D.I. 129/2018, art. 45, c. 2, lett. a)",
+        explanation: "Spetta al Consiglio di Istituto deliberare criteri e limiti per gli affidamenti di importo superiore a 10.000 euro."
+      },
+      {
+        id: 48, area: 8,
+        question: "Nel nuovo Codice dei Contratti Pubblici (D.Lgs. 36/2023, art. 15), la figura del RUP (Responsabile Unico del Progetto) viene nominata:",
+        options: ["Nel primo atto di avvio dell'intervento pubblico da realizzare mediante un contratto", "Solo dopo l'aggiudicazione definitiva della gara", "Esclusivamente dal Ministero dell'Economia e delle Finanze", "Solo per appalti di importo superiore alla soglia comunitaria"],
+        correct: 0, reference: "D.Lgs. 36/2023, art. 15, comma 1",
+        explanation: "Nel primo atto di avvio dell'intervento pubblico le stazioni appaltanti nominano un Responsabile Unico del Progetto (RUP) per le fasi di programmazione, progettazione, affidamento e per l'esecuzione."
+      },
+      {
+        id: 49, area: 8,
+        question: "Ai sensi dell'art. 21 del D.I. 129/2018, chi gestisce il fondo economale per le minute spese e chi ne determina la consistenza massima in sede di approvazione del Programma Annuale?",
+        options: ["Lo gestisce il DSGA; la consistenza massima e l'importo massimo di ogni spesa sono stabiliti dal Consiglio di Istituto", "Lo gestisce il Dirigente Scolastico; l'importo è deciso dal Collegio Docenti", "Lo gestiscono i Revisori dei Conti", "È stato abolito dal D.I. 129/2018"],
+        correct: 0, reference: "D.I. 129/2018, art. 21, commi 1 e 2",
+        explanation: "La consistenza massima del fondo economale per le minute spese e l'importo massimo di ciascuna spesa sono stabiliti dal Consiglio di Istituto; la gestione spetta al DSGA."
+      },
+
+      // ==================== AREA 9 (4 quesiti) ====================
+      {
+        id: 17, area: 9,
+        question: "[Inglese B2] Choose the correct sentence to complete the formal notice to parents: 'Should the weather conditions deteriorate further, the school trip ___ postponed to next month.'",
+        options: ["will be", "would have been", "is being", "was"],
+        correct: 0, reference: "Lingua Inglese B2 — First Conditional with Inversion",
+        explanation: "'Should the weather conditions deteriorate...' equivale a 'If the weather conditions deteriorate...' (First Conditional) e richiede 'will be postponed'."
+      },
+      {
+        id: 18, area: 9,
+        question: "[Competenze Digitali & Privacy] In base al GDPR (UE 2016/679), in caso di violazione dei dati personali (data breach) che presenti un rischio per i diritti degli interessati, entro quanto tempo il Titolare deve notificarla al Garante?",
+        options: ["Entro 72 ore dal momento in cui ne è venuto a conoscenza", "Entro 15 giorni lavorativi dalla scoperta", "Entro 24 ore, esclusivamente tramite posta raccomandata", "Solo in occasione della relazione annuale del DPO"],
+        correct: 0, reference: "Regolamento UE 2016/679 (GDPR), art. 33",
+        explanation: "In caso di data breach il Titolare notifica la violazione al Garante Privacy senza ingiustificato ritardo e, ove possibile, entro 72 ore."
+      },
+      {
+        id: 36, area: 9,
+        question: "[Sistemi educativi UE] Qual è il quadro di riferimento europeo che descrive le 8 competenze chiave per l'apprendimento permanente, aggiornato il 22 maggio 2018?",
+        options: ["Il Quadro DigCompEdu", "La Raccomandazione del Consiglio UE sulle competenze chiave per l'apprendimento permanente (2018)", "Il Trattato di Bologna sull'istruzione superiore", "Il Programma PISA dell'OCSE"],
+        correct: 1, reference: "Raccomandazione del Consiglio UE del 22 maggio 2018",
+        explanation: "La Raccomandazione del 22 maggio 2018 aggiorna le 8 competenze chiave per l'apprendimento permanente (alfabetica funzionale, multilinguistica, STEM, digitale, personale/sociale, cittadinanza, imprenditoriale, culturale)."
+      },
+      {
+        id: 50, area: 9,
+        question: "[Inglese B2] Choose the correct option: 'The headteacher insisted ___ the new safety protocol before the beginning of the term.'",
+        options: ["on implementing", "to implement", "that implementing", "for implement"],
+        correct: 0, reference: "Lingua Inglese B2 — Verb + Preposition + Gerund (insist on + -ing)",
+        explanation: "Il verbo 'insist' regge la preposizione 'on' seguita dal gerundio ('insist on doing something'). La forma corretta è quindi 'insisted on implementing'."
+      }
+    ];
+
+    const FLASHCARDS = [
+      { cat: "cicli", tag: "Cicli di istruzione", front: "Differenza tra Obbligo di istruzione e Diritto-dovere di istruzione e formazione?", back: "Obbligo di istruzione: 10 anni (6–16 anni, L. 296/2006). Diritto-dovere: fino a 18 anni o al conseguimento di una qualifica professionale (L. 53/2003, D.Lgs. 76/2005).", ref: "L. 296/2006 · D.Lgs. 76/2005" },
+      { cat: "cicli", tag: "Cicli di istruzione", front: "Come è composto il Primo Ciclo di istruzione e quanto dura?", back: "Dura 8 anni: Scuola Primaria (5 anni) + Scuola Secondaria di I grado (3 anni). Si conclude con l'Esame di Stato del I ciclo (3 scritti + colloquio).", ref: "D.P.R. 89/2009 · D.Lgs. 62/2017" },
+      { cat: "cicli", tag: "Cicli di istruzione", front: "Cos'è la filiera tecnologico-professionale '4+2' (L. 121/2024)?", back: "Percorso quadriennale di istruzione tecnica o professionale integrato con il biennio di specializzazione degli ITS Academy.", ref: "L. 121/2024" },
+      { cat: "cicli", tag: "Cicli di istruzione", front: "Quali sono i decreti di riordino del Secondo Ciclo (Licei, Tecnici, Professionali)?", back: "Licei: D.P.R. 89/2010 (6 indirizzi). Tecnici: D.P.R. 88/2010 (2 settori). Professionali: D.Lgs. 61/2017 (11 indirizzi + PFI obbligatorio).", ref: "D.P.R. 88-89/2010 · D.Lgs. 61/2017" },
+      { cat: "cicli", tag: "Cicli di istruzione", front: "Quante ore minime di PCTO sono previste nel triennio finale?", back: "Licei: almeno 90 ore · Istituti Tecnici: almeno 150 ore · Istituti Professionali: almeno 210 ore.", ref: "L. 145/2018, art. 1, c. 784" },
+      { cat: "cicli", tag: "Cicli di istruzione", front: "Qual è l'orario settimanale della Scuola dell'Infanzia e della Primaria?", back: "Infanzia: 40h (estendibile a 50h o riducibile a 25h). Primaria: 24h, 27h, fino a 30h oppure 40h (tempo pieno).", ref: "D.P.R. 89/2009" },
+      { cat: "contabilita", tag: "Contabilità", front: "Chi predispone, chi propone e chi approva il Programma Annuale?", back: "Predisposto dal DS con il DSGA → proposto dalla Giunta Esecutiva (con parere dei Revisori) → approvato dal Consiglio di Istituto.", ref: "D.I. 129/2018, art. 5" },
+      { cat: "contabilita", tag: "Contabilità", front: "Quali sono le scadenze chiave del Conto Consuntivo?", back: "Predisposto dal DSGA entro il 15 marzo → parere dei Revisori → approvato dal Consiglio di Istituto entro il 30 aprile.", ref: "D.I. 129/2018, art. 23" },
+      { cat: "contabilita", tag: "Appalti", front: "Soglia per affidamento diretto servizi/forniture e ruolo del RUP?", back: "Servizi e forniture: inferiore a 140.000 euro (lavori < 150.000). Il RUP è nominato nel primo atto di avvio dell'intervento (art. 15 D.Lgs. 36/2023).", ref: "D.Lgs. 36/2023, artt. 15 e 50" },
+      { cat: "contabilita", tag: "Contabilità", front: "Chi gestisce il fondo economale per le minute spese?", back: "Lo gestisce il DSGA; la consistenza massima e l'importo massimo di ogni spesa sono deliberati dal Consiglio di Istituto.", ref: "D.I. 129/2018, art. 21" },
+      { cat: "gestione", tag: "Sicurezza", front: "Quali sono i 2 obblighi NON delegabili del DS come datore di lavoro?", back: "1) Valutazione di tutti i rischi ed elaborazione del DVR. 2) Designazione del RSPP.", ref: "D.Lgs. 81/2008, art. 17" },
+      { cat: "gestione", tag: "Organi collegiali", front: "Chi presiede Consiglio di Istituto, Giunta Esecutiva e Collegio Docenti?", back: "Consiglio di Istituto: un genitore eletto. Giunta Esecutiva: DS (DSGA segretario). Collegio Docenti: DS.", ref: "D.Lgs. 297/1994" },
+      { cat: "gestione", tag: "Personale", front: "Termini del procedimento disciplinare (contestazione e conclusione)?", back: "Contestazione scritta: entro 30 giorni dalla conoscenza del fatto. Conclusione: entro 120 giorni dalla contestazione.", ref: "D.Lgs. 165/2001, art. 55-bis" },
+      { cat: "inclusione", tag: "Inclusione", front: "Differenza tra GLO, GLI e Profilo di Funzionamento?", back: "GLO: singolo alunno, elabora/approva il PEI. GLI: livello d'istituto, supporta il PI. Profilo di Funzionamento (ICF): sostituisce DF e PDF.", ref: "D.Lgs. 66/2017" },
+      { cat: "inclusione", tag: "Valutazione", front: "Quali sono le 4 fasi del Sistema Nazionale di Valutazione (SNV)?", back: "1) Autovalutazione (RAV e PDM) · 2) Valutazione esterna (NEV) · 3) Azioni di miglioramento · 4) Rendicontazione sociale.", ref: "D.P.R. 80/2013, art. 6" },
+      { cat: "inclusione", tag: "Privacy", front: "Entro quanto tempo va notificato un Data Breach al Garante Privacy?", back: "Senza ingiustificato ritardo e, ove possibile, entro 72 ore dal momento in cui il Titolare ne è venuto a conoscenza.", ref: "GDPR (UE 2016/679), art. 33" }
+    ];
+
+    // State
+    let simMode = 'training'; // 'training' | 'exam'
+    let selectedAreas = new Set(AREAS.map(a => a.id));
+    let sessionQuestions = [];
+    let currentIndex = 0;
+    let answers = {};
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let remainingSeconds = 75 * 60;
+    let reviewFilter = 'all';
+
+    // Flashcards state
+    let filteredCards = [...FLASHCARDS];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function init() {
+      renderAreasGrid();
+      updateStartButton();
+      renderFlashcard();
+      document.addEventListener('keydown', handleKeydown);
+    }
+
+    function setSimMode(mode) {
+      simMode = mode;
+      const isExam = mode === 'exam';
+
+      document.getElementById('mode-card-training').className = !isExam
+        ? 'text-left p-4 rounded-xl border-2 border-[var(--primary)] bg-[var(--card)] space-y-1 transition-all'
+        : 'text-left p-4 rounded-xl border-2 border-[var(--border)] bg-[var(--card)] opacity-75 hover:opacity-100 space-y-1 transition-all';
+
+      document.getElementById('mode-card-exam').className = isExam
+        ? 'text-left p-4 rounded-xl border-2 border-[var(--primary)] bg-[var(--card)] space-y-1 transition-all'
+        : 'text-left p-4 rounded-xl border-2 border-[var(--border)] bg-[var(--card)] opacity-75 hover:opacity-100 space-y-1 transition-all';
+
+      document.getElementById('training-config').classList.toggle('hidden', isExam);
+      document.getElementById('training-options').classList.toggle('hidden', isExam);
+      document.getElementById('exam-config').classList.toggle('hidden', !isExam);
+
+      updateStartButton();
+    }
+
+    function switchMode(mode) {
+      stopTimer();
+      ['tab-sim', 'tab-cards', 'tab-maps'].forEach(id => {
+        const active = id === `tab-${mode}`;
+        document.getElementById(id).className = active
+          ? 'px-3 py-1.5 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-3 py-1.5 rounded-md font-medium hover:bg-[var(--accent)]';
+      });
+      if (mode === 'sim') showView('view-setup');
+      else if (mode === 'cards') showView('view-cards');
+      else if (mode === 'maps') showView('view-maps');
+    }
+
+    function showView(viewId) {
+      ['view-setup', 'view-quiz', 'view-summary', 'view-cards', 'view-maps'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+    }
+
+    function renderAreasGrid() {
+      const grid = document.getElementById('areas-grid');
+      grid.innerHTML = AREAS.map(area => {
+        const active = selectedAreas.has(area.id);
+        const count = QUESTION_BANK.filter(q => q.area === area.id).length;
+        return `
+          <button
+            type="button"
+            onclick="toggleArea(${area.id})"
+            class="text-left p-3 rounded-lg border transition-colors ${
+              active
+                ? 'border-[var(--primary)] bg-[var(--accent)]'
+                : 'border-[var(--border)] bg-[var(--background)] opacity-60 hover:opacity-90'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">${area.short}</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">${count}q</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-1">${area.full}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleArea(id) {
+      if (selectedAreas.has(id)) selectedAreas.delete(id);
+      else selectedAreas.add(id);
+      renderAreasGrid();
+      updateStartButton();
+    }
+
+    function selectAllAreas(selectAll) {
+      selectedAreas = selectAll ? new Set(AREAS.map(a => a.id)) : new Set();
+      renderAreasGrid();
+      updateStartButton();
+    }
+
+    function updateStartButton() {
+      const btn = document.getElementById('btn-start');
+      if (simMode === 'exam') {
+        btn.disabled = false;
+        btn.textContent = 'Avvia Esame Ufficiale (50 quesiti · 75 min) →';
+        return;
+      }
+      const available = QUESTION_BANK.filter(q => selectedAreas.has(q.area)).length;
+      btn.disabled = available === 0;
+      btn.textContent = available === 0
+        ? 'Seleziona almeno un\'area'
+        : `Avvia allenamento (${available} disp.) →`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(customQuestions = null, forceTraining = false) {
+      if (forceTraining) simMode = 'training';
+
+      if (customQuestions) {
+        sessionQuestions = customQuestions;
+      } else if (simMode === 'exam') {
+        sessionQuestions = shuffle(QUESTION_BANK).slice(0, 50);
+      } else {
+        let pool = QUESTION_BANK.filter(q => selectedAreas.has(q.area));
+        if (document.getElementById('chk-shuffle').checked) pool = shuffle(pool);
+        const maxCount = parseInt(document.getElementById('select-count').value, 10);
+        sessionQuestions = pool.slice(0, Math.min(maxCount, pool.length));
+      }
+      if (sessionQuestions.length === 0) return;
+
+      currentIndex = 0;
+      answers = {};
+      elapsedSeconds = 0;
+      remainingSeconds = 75 * 60;
+      startTimer();
+      showView('view-quiz');
+      renderQuestion();
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        if (simMode === 'exam') {
+          remainingSeconds--;
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            updateTimerDisplay();
+            finishQuiz();
+            return;
+          }
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const secsTotal = simMode === 'exam' ? remainingSeconds : elapsedSeconds;
+      const mins = String(Math.floor(secsTotal / 60)).padStart(2, '0');
+      const secs = String(secsTotal % 60).padStart(2, '0');
+      const el = document.getElementById('quiz-timer');
+      el.textContent = `${mins}:${secs}`;
+      const wrap = document.getElementById('timer-wrapper');
+      if (simMode === 'exam' && remainingSeconds <= 300) {
+        wrap.className = 'px-2 py-0.5 rounded-md border border-[var(--error)] bg-[var(--error)]/15 text-[var(--error)] font-bold';
+      } else {
+        wrap.className = 'px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]';
+      }
+    }
+
+    function goHome() {
+      switchMode('sim');
+    }
+
+    function renderQuestion() {
+      const q = sessionQuestions[currentIndex];
+      const total = sessionQuestions.length;
+      const areaObj = AREAS.find(a => a.id === q.area);
+      const userAnswer = answers[q.id];
+      const answered = userAnswer !== undefined;
+      const isExam = simMode === 'exam';
+
+      document.getElementById('quiz-progress-text').textContent = `Quesito ${currentIndex + 1} di ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById('btn-finish-top').textContent = isExam ? 'Consegna prova' : 'Termina ora';
+
+      const answeredCount = Object.keys(answers).length;
+      if (isExam) {
+        document.getElementById('quiz-score-badge').textContent = `Risposte date: ${answeredCount}/${total}`;
+      } else {
+        const correctCount = sessionQuestions.filter(item => answers[item.id] === item.correct).length;
+        document.getElementById('quiz-score-badge').textContent = `Corrette: ${correctCount}/${answeredCount}`;
+      }
+
+      const dotsEl = document.getElementById('quiz-nav-dots');
+      dotsEl.innerHTML = sessionQuestions.map((item, idx) => {
+        const ans = answers[item.id];
+        let cls = 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]';
+        if (ans !== undefined) {
+          if (isExam) {
+            cls = 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]';
+          } else {
+            cls = ans === item.correct
+              ? 'border-[var(--success)] bg-[var(--success)] text-white'
+              : 'border-[var(--error)] bg-[var(--error)] text-white';
+          }
+        }
+        const ring = idx === currentIndex ? 'ring-2 ring-[var(--primary)] ring-offset-1 ring-offset-[var(--card)]' : '';
+        return `<button onclick="jumpTo(${idx})" class="w-6 h-6 rounded border text-xs font-mono font-semibold flex items-center justify-center transition-all ${cls} ${ring}">${idx + 1}</button>`;
+      }).join('');
+
+      document.getElementById('q-area-badge').textContent = areaObj ? areaObj.short : `Area ${q.area}`;
+      document.getElementById('q-text').textContent = q.question;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsEl = document.getElementById('q-options');
+      optionsEl.innerHTML = q.options.map((opt, idx) => {
+        let style = 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]';
+        let badgeStyle = 'bg-[var(--accent)] text-[var(--foreground)]';
+
+        if (isExam) {
+          if (idx === userAnswer) {
+            style = 'border-[var(--primary)] bg-[var(--primary)]/15';
+            badgeStyle = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
+          }
+        } else if (answered) {
+          if (idx === q.correct) {
+            style = 'border-[var(--success)] bg-[var(--success)]/15';
+            badgeStyle = 'bg-[var(--success)] text-white';
+          } else if (idx === userAnswer && userAnswer !== q.correct) {
+            style = 'border-[var(--error)] bg-[var(--error)]/15';
+            badgeStyle = 'bg-[var(--error)] text-white';
+          } else {
+            style = 'border-[var(--border)] bg-[var(--background)] opacity-55';
+          }
+        }
+
+        const disableAttr = (!isExam && answered) ? 'disabled' : '';
+        return `
+          <button type="button" onclick="selectOption(${idx})" ${disableAttr} class="option-btn w-full text-left p-3.5 rounded-xl border flex items-start gap-3 ${style}">
+            <span class="shrink-0 w-6 h-6 rounded-md text-xs font-mono font-bold flex items-center justify-center ${badgeStyle}">${letters[idx]}</span>
+            <span class="text-sm leading-snug pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const fbBox = document.getElementById('q-feedback');
+      if (!isExam && answered) {
+        const isCorrect = userAnswer === q.correct;
+        fbBox.classList.remove('hidden');
+        fbBox.className = `rounded-xl p-4 border space-y-2 fade-in ${
+          isCorrect ? 'border-[var(--success)] bg-[var(--success)]/10' : 'border-[var(--error)] bg-[var(--error)]/10'
+        }`;
+        document.getElementById('fb-title').textContent = isCorrect
+          ? '✓ Risposta corretta!'
+          : `✗ Risposta errata — La risposta corretta è la ${letters[q.correct]}`;
+        document.getElementById('fb-ref').textContent = q.reference;
+        document.getElementById('fb-explanation').textContent = q.explanation;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      document.getElementById('btn-next').textContent =
+        currentIndex === total - 1
+          ? (isExam ? 'Consegna prova →' : 'Concludi e vedi riepilogo →')
+          : 'Prossimo quesito →';
+    }
+
+    function selectOption(optionIndex) {
+      const q = sessionQuestions[currentIndex];
+      if (simMode === 'training' && answers[q.id] !== undefined) return;
+      answers[q.id] = optionIndex;
+      renderQuestion();
+    }
+
+    function jumpTo(idx) { currentIndex = idx; renderQuestion(); }
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+    function nextQuestion() {
+      if (currentIndex < sessionQuestions.length - 1) { currentIndex++; renderQuestion(); }
+      else confirmFinish();
+    }
+
+    function confirmFinish() {
+      finishQuiz();
+    }
+
+    function handleKeydown(e) {
+      if (!document.getElementById('view-quiz').classList.contains('hidden')) {
+        const key = e.key.toLowerCase();
+        const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+        if (key in map) selectOption(map[key]);
+        else if (key === 'enter') {
+          if (simMode === 'exam' || answers[sessionQuestions[currentIndex].id] !== undefined) nextQuestion();
+        }
+      }
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      const total = sessionQuestions.length;
+      const correct = sessionQuestions.filter(q => answers[q.id] === q.correct).length;
+      const wrong = total - correct;
+      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const avgSec = total > 0 ? Math.round(elapsedSeconds / total) : 0;
+
+      document.getElementById('sum-title').textContent =
+        simMode === 'exam' ? 'Esito Prova Preselettiva Ufficiale' : 'Riepilogo sessione di allenamento';
+      document.getElementById('sum-subtitle').textContent =
+        `Hai completato ${total} quesiti in ${Math.floor(elapsedSeconds / 60)}m ${elapsedSeconds % 60}s.`;
+      document.getElementById('sum-correct').textContent = `${correct}/${total}`;
+      document.getElementById('sum-wrong').textContent = wrong;
+      document.getElementById('sum-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('sum-avg-time').textContent = `${avgSec}s`;
+
+      document.getElementById('btn-retry-wrong').classList.toggle('hidden', wrong === 0);
+      document.getElementById('btn-export-wrong').classList.toggle('hidden', wrong === 0);
+
+      const areasContainer = document.getElementById('sum-areas');
+      const presentAreas = [...new Set(sessionQuestions.map(q => q.area))].sort((a, b) => a - b);
+      areasContainer.innerHTML = presentAreas.map(areaId => {
+        const areaObj = AREAS.find(a => a.id === areaId);
+        const qs = sessionQuestions.filter(q => q.area === areaId);
+        const ok = qs.filter(q => answers[q.id] === q.correct).length;
+        const pct = Math.round((ok / qs.length) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">${areaObj.short}</span>
+              <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${ok}/${qs.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--accent)] overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width: ${pct}%; background-color: ${pct >= 70 ? 'var(--success)' : pct >= 50 ? 'var(--warning)' : 'var(--error)'}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderReview('all');
+      showView('view-summary');
+    }
+
+    function renderReview(filter) {
+      reviewFilter = filter;
+      document.getElementById('filter-all').className = filter === 'all'
+        ? 'px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium'
+        : 'px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--accent)]';
+      document.getElementById('filter-wrong').className = filter === 'wrong'
+        ? 'px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium'
+        : 'px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--accent)]';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const list = sessionQuestions.filter(q => filter === 'all' ? true : answers[q.id] !== q.correct);
+      const container = document.getElementById('sum-review-list');
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] py-2">Nessun errore da mostrare: ottimo lavoro!</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => {
+        const userAns = answers[q.id];
+        const isCorrect = userAns === q.correct;
+        const areaObj = AREAS.find(a => a.id === q.area);
+        return `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-[var(--muted-foreground)]">${areaObj.short}</span>
+              <span class="font-semibold ${isCorrect ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                ${isCorrect ? '✓ Corretta' : userAns === undefined ? '— Saltata' : '✗ Errata'}
+              </span>
+            </div>
+            <p class="text-sm font-medium">${q.question}</p>
+            <div class="text-xs space-y-1">
+              ${!isCorrect && userAns !== undefined ? `<div class="text-[var(--error)]">Tua risposta: <strong>${letters[userAns]}.</strong> ${q.options[userAns]}</div>` : ''}
+              <div class="text-[var(--success)]">Risposta corretta: <strong>${letters[q.correct]}.</strong> ${q.options[q.correct]}</div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+              <span class="font-mono font-semibold text-[var(--foreground)]">${q.reference}:</span> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retryWrong() {
+      const wrongQs = sessionQuestions.filter(q => answers[q.id] !== q.correct);
+      if (wrongQs.length > 0) startQuiz(wrongQs, true);
+    }
+
+    // ==================== FLASHCARDS ====================
+    function filterFlashcards() {
+      const val = document.getElementById('fc-area-filter').value;
+      filteredCards = val === 'all' ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.cat === val);
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (filteredCards.length === 0) return;
+      const card = filteredCards[fcIndex];
+      document.getElementById('fc-tag').textContent = card.tag;
+      document.getElementById('fc-side-label').textContent = fcFlipped ? 'Risposta · Clicca per tornare' : 'Domanda · Clicca per girare';
+      document.getElementById('fc-content').textContent = fcFlipped ? card.back : card.front;
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${filteredCards.length}`;
+      document.getElementById('fc-ref').textContent = fcFlipped ? card.ref : '';
+    }
+
+    function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+    function prevFlashcard() { fcIndex = (fcIndex - 1 + filteredCards.length) % filteredCards.length; fcFlipped = false; renderFlashcard(); }
+    function nextFlashcard() { fcIndex = (fcIndex + 1) % filteredCards.length; fcFlipped = false; renderFlashcard(); }
+
+    // ==================== NOTEBOOKLM EXPORT ====================
+    function exportForNotebookLM(scope) {
+      const items = scope === 'wrong'
+        ? sessionQuestions.filter(q => answers[q.id] !== q.correct)
+        : QUESTION_BANK;
+
+      let md = `# Dispensa di Ripasso — Concorso Dirigente Scolastico\n`;
+      md += scope === 'wrong'
+        ? `_Esportazione mirata sui quesiti da ripassare (${items.length} argomenti)_\n\n`
+        : `_Banca dati completa (${items.length} quesiti commentati sulle 9 aree ufficiali)_\n\n`;
+
+      items.forEach((q, idx) => {
+        const areaObj = AREAS.find(a => a.id === q.area);
+        md += `## ${idx + 1}. ${areaObj ? areaObj.short : 'Area ' + q.area}\n`;
+        md += `**Quesito:** ${q.question}\n\n`;
+        md += `**Risposta corretta:** ${q.options[q.correct]}\n\n`;
+        md += `**Riferimento normativo:** ${q.reference}\n\n`;
+        md += `**Spiegazione:** ${q.explanation}\n\n---\n\n`;
+      });
+
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = scope === 'wrong'
+        ? 'ripasso_errori_dirigente_scolastico_notebooklm.md'
+        : 'dispensa_50_quesiti_dirigente_scolastico_notebooklm.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    init();
+  </script>
+</body>
+</html>
