@@ -169,8 +169,12 @@
             </label>
             <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
               <input id="chk-shuffle" type="checkbox" checked class="accent-[var(--primary)] w-3.5 h-3.5" />
-              <span>Mescola ordine</span>
+              <span>Mescola ordine e opzioni</span>
             </label>
+            <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              <span id="unseen-badge" class="px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--foreground)] font-mono"></span>
+              <button type="button" onclick="resetSeenHistory()" class="underline hover:text-[var(--foreground)]" title="Ricomincia il ciclo di tutti i 90 quesiti">Azzera visti</button>
+            </div>
           </div>
 
           <button
@@ -1789,6 +1793,70 @@
       { cat: "inclusione", tag: "Privacy", front: "Entro quanto tempo va notificato un Data Breach al Garante Privacy?", back: "Senza ingiustificato ritardo e, ove possibile, entro 72 ore dal momento in cui il Titolare ne è venuto a conoscenza.", ref: "GDPR (UE 2016/679), art. 33" }
     ];
 
+    // Persistent seen-questions memory (avoids repeats across sessions)
+    const SEEN_STORAGE_KEY = 'ds_sim_seen_ids_v1';
+    function getSeenIds() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || '[]'));
+      } catch {
+        return new Set();
+      }
+    }
+    function saveSeenIds(set) {
+      try {
+        localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify([...set]));
+      } catch {}
+    }
+    function markQuestionsSeen(qs) {
+      const seen = getSeenIds();
+      qs.forEach(q => seen.add(q.id));
+      saveSeenIds(seen);
+      updateUnseenBadge();
+    }
+    function resetSeenHistory() {
+      saveSeenIds(new Set());
+      updateUnseenBadge();
+    }
+    function updateUnseenBadge() {
+      const el = document.getElementById('unseen-badge');
+      if (!el) return;
+      const seen = getSeenIds();
+      const unseenCount = QUESTION_BANK.filter(q => !seen.has(q.id)).length;
+      el.textContent = `Nuovi non visti: ${unseenCount}/${QUESTION_BANK.length}`;
+    }
+    function shuffleQuestionOptions(q) {
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+      const mixed = shuffle(indexed);
+      return {
+        ...q,
+        options: mixed.map(item => item.text),
+        correct: mixed.findIndex(item => item.isCorrect)
+      };
+    }
+    function pickFreshQuestions(pool, count, shouldShuffle) {
+      const seen = getSeenIds();
+      let unseen = pool.filter(q => !seen.has(q.id));
+      let alreadySeen = pool.filter(q => seen.has(q.id));
+
+      if (shouldShuffle) {
+        unseen = shuffle(unseen);
+        alreadySeen = shuffle(alreadySeen);
+      }
+
+      let picked = unseen.slice(0, count);
+      if (picked.length < count) {
+        // If we exhausted unseen questions, reset seen for this pool and top up from remaining
+        const needed = count - picked.length;
+        picked = picked.concat(alreadySeen.slice(0, needed));
+        if (unseen.length === 0) {
+          // Full cycle completed: reset seen so next session starts fresh
+          const remainingSeen = new Set([...seen].filter(id => !pool.some(p => p.id === id)));
+          saveSeenIds(remainingSeen);
+        }
+      }
+      return shouldShuffle ? picked.map(shuffleQuestionOptions) : picked.map(q => ({ ...q }));
+    }
+
     // State
     let simMode = 'training'; // 'training' | 'exam'
     let selectedAreas = new Set(AREAS.map(a => a.id));
@@ -1809,6 +1877,7 @@
       renderAreasGrid();
       updateStartButton();
       renderFlashcard();
+      updateUnseenBadge();
       document.addEventListener('keydown', handleKeydown);
     }
 
@@ -1915,14 +1984,16 @@
       if (forceTraining) simMode = 'training';
 
       if (customQuestions) {
-        sessionQuestions = customQuestions;
+        sessionQuestions = customQuestions.map(shuffleQuestionOptions);
       } else if (simMode === 'exam') {
-        sessionQuestions = shuffle(QUESTION_BANK).slice(0, 50);
+        sessionQuestions = pickFreshQuestions(QUESTION_BANK, 50, true);
+        markQuestionsSeen(sessionQuestions);
       } else {
-        let pool = QUESTION_BANK.filter(q => selectedAreas.has(q.area));
-        if (document.getElementById('chk-shuffle').checked) pool = shuffle(pool);
+        const pool = QUESTION_BANK.filter(q => selectedAreas.has(q.area));
+        const shouldShuffle = document.getElementById('chk-shuffle').checked;
         const maxCount = parseInt(document.getElementById('select-count').value, 10);
-        sessionQuestions = pool.slice(0, Math.min(maxCount, pool.length));
+        sessionQuestions = pickFreshQuestions(pool, Math.min(maxCount, pool.length), shouldShuffle);
+        markQuestionsSeen(sessionQuestions);
       }
       if (sessionQuestions.length === 0) return;
 
@@ -1975,6 +2046,7 @@
     }
 
     function goHome() {
+      updateUnseenBadge();
       switchMode('sim');
     }
 
