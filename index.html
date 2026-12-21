@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (180 Quesiti)</title>
+  <title>Simulatore Preselettiva — Concorso Dirigente Scolastico (360 Quesiti)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -63,7 +63,7 @@
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="header-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
-            180 Quesiti · 9 Aree
+            360 Quesiti · 9 Aree
           </span>
           <span class="text-xs text-[var(--muted-foreground)]">Allenamento & Esame Ufficiale 75 min</span>
         </div>
@@ -128,7 +128,7 @@
             <div>
               <h2 class="text-base font-semibold">Seleziona le aree tematiche</h2>
               <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-                Banca dati completa da 180 quesiti (20 per ciascuna delle 9 aree) (inclusi 30 quesiti Avanzati su Metodologie, Norme puntuali e Sistemi UE) su tutti i 9 nuclei tematici ufficiali (inclusi Cicli di studio, Leadership, PTOF/RAV, Inclusione/BES, Personale, SNV, Diritto Penale/Sicurezza/GDPR, Contabilità e Sistemi UE/Inglese B2).
+                Banca dati da 360 quesiti (180 aggiornati + 180 ufficiali MIUR filtrati su Cicli, Metodologie e Sistemi UE) (inclusi 30 quesiti Avanzati su Metodologie, Norme puntuali e Sistemi UE) su tutti i 9 nuclei tematici ufficiali (inclusi Cicli di studio, Leadership, PTOF/RAV, Inclusione/BES, Personale, SNV, Diritto Penale/Sicurezza/GDPR, Contabilità e Sistemi UE/Inglese B2).
               </p>
             </div>
             <div class="flex gap-2">
@@ -165,7 +165,8 @@
                 <option value="35">35 quesiti (intenso)</option>
                 <option value="50">50 quesiti (prova intera)</option>
                 <option value="120">120 quesiti</option>
-                <option value="180">Tutti i 180 quesiti</option>
+                <option value="180">180 quesiti</option>
+                <option value="360">Tutti i 360 quesiti</option>
               </select>
             </label>
             <label class="flex items-center gap-2 text-xs cursor-pointer select-none">
@@ -385,14 +386,14 @@
           <div>
             <h2 class="text-base font-semibold">Esporta fonti per Google NotebookLM</h2>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Scarica la dispensa completa (180 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
+              Scarica la dispensa completa (360 quesiti commentati) in Markdown da caricare su <strong>notebooklm.google.com</strong> per generare <strong>Mappe Mentali</strong>, <strong>Flashcard</strong> e <strong>Audio Overview</strong>.
             </p>
           </div>
           <button
             onclick="exportForNotebookLM('all')"
             class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
           >
-            ⬇ Scarica dispensa 180 quesiti (.md)
+            ⬇ Scarica dispensa 360 quesiti (.md)
           </button>
         </div>
         <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)] space-y-1">
@@ -792,6 +793,846 @@
     "correct": 0,
     "reference": "D.P.R. 89/2009, art. 4, comma 3",
     "explanation": "Nella scuola primaria i modelli orari previsti dal D.P.R. 89/2009 sono: 24 ore, 27 ore, fino a 30 ore e 40 ore (tempo pieno)."
+  },
+  {
+    "id": 181,
+    "area": 1,
+    "question": "[MIUR 1.1] Ai sensi dell’art. 2, comma 1, del D.P.R. n. 89/2009, la scuola dell’infanzia accoglie bambini di età compresa:",
+    "options": [
+      "tra i tre e i cinque anni compiuti entro il 31 dicembre dell’anno scolastico di riferimento",
+      "tra i tre e i sei anni compiuti entro il 31 dicembre dell’anno scolastico di riferimento",
+      "tra i tre e i cinque anni compiuti entro il 30 aprile dell’anno scolastico di riferimento",
+      "tra i tre e i cinque anni compiuti entro il 31 agosto dell’anno scolastico di riferimento"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.1",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.1), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «tra i tre e i cinque anni compiuti entro il 31 dicembre dell’anno scolastico di riferimento»."
+  },
+  {
+    "id": 182,
+    "area": 1,
+    "question": "[MIUR 1.7] A norma dell’articolo 7, comma 2, del D.P.R. n. 89/2010, l’iscrizione a quale percorso liceale è subordinata al superamento di una prova preordinata alla verifica del possesso di specifiche competenze?",
+    "options": [
+      "Liceo musicale e coreutico",
+      "Liceo artistico",
+      "Liceo linguistico",
+      "Liceo scientifico a indirizzo sportivo"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.7",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.7), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Liceo musicale e coreutico»."
+  },
+  {
+    "id": 183,
+    "area": 1,
+    "question": "[MIUR 1.13] Il numero dei Dipartimenti in cui si articola il Ministero dell’istruzione, dell’università e della ricerca, a livello centrale, secondo l’art. 2, comma 1, del D.P.C.M. n. 98 dell'11 febbraio 2014, è:",
+    "options": [
+      "tre",
+      "quattro",
+      "due",
+      "otto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.13",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.13), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «tre»."
+  },
+  {
+    "id": 184,
+    "area": 1,
+    "question": "[MIUR 1.19] Quante ore sono destinate all’asse matematico, nel quadro orario dei percorsi di istruzione degli adulti di primo livello relativi al primo periodo didattico, ai sensi delle Linee Guida adottate con D.I. 12 marzo 2015 (Allegato A.3, tabella 1)?",
+    "options": [
+      "66",
+      "99",
+      "198",
+      "165"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.19",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.19), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «66»."
+  },
+  {
+    "id": 185,
+    "area": 1,
+    "question": "[MIUR 1.25] Ai sensi dell'art. 21, comma 7, della legge 15 marzo 1997, n. 59, le istituzioni scolastiche dotate di personalità giuridica e autonomia:",
+    "options": [
+      "hanno autonomia organizzativa e didattica, nel rispetto degli obiettivi del sistema nazionale di istruzione e degli standard di livello nazionale",
+      "hanno autonomia organizzativa e didattica e definiscono in modo autonomo gli obiettivi generali e gli standard del sistema di istruzione",
+      "hanno un grado differenziato di autonomia didattica e organizzativa in base ai propri requisiti dimensionali",
+      "hanno un grado diverso di autonomia didattica e organizzativa in base agli obiettivi e agli standard di livello regionale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.25",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.25), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «hanno autonomia organizzativa e didattica, nel rispetto degli obiettivi del sistema nazionale di istruzione e degli standard di livello nazionale»."
+  },
+  {
+    "id": 186,
+    "area": 1,
+    "question": "[MIUR 1.31] Ai sensi dell'art. 283, comma 1, del D.lgs. n. 297/1994, a quali soggetti possono essere assegnati direttamente i fondi per la realizzazione di attività di aggiornamento destinate al personale?",
+    "options": [
+      "Alle istituzioni scolastiche di ogni ordine e grado",
+      "Ai provveditorati agli studi",
+      "Agli IRRSAE",
+      "Alla Biblioteca di Documentazione Pedagogica"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.31",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.31), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Alle istituzioni scolastiche di ogni ordine e grado»."
+  },
+  {
+    "id": 187,
+    "area": 1,
+    "question": "[MIUR 1.39] Ai sensi dell’art. 8, c. 6, del D.lgs. 16 aprile 1994, n. 297, il consiglio di circolo o d’istituto è presieduto:",
+    "options": [
+      "da uno dei membri, eletto tra i rappresentanti dei genitori degli alunni",
+      "dal dirigente scolastico o da un docente delegato",
+      "da un rappresentante del personale amministrativo, tecnico e ausiliario",
+      "da uno dei membri, eletto tra i rappresentanti dei docenti"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.39",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.39), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «da uno dei membri, eletto tra i rappresentanti dei genitori degli alunni»."
+  },
+  {
+    "id": 188,
+    "area": 1,
+    "question": "[MIUR 1.48] Ai sensi dell’art. 9, comma 2, del D.P.R. n. 81/2009, le sezioni di scuola dell’infanzia sono costituite, di norma, salvo il disposto di cui all’articolo 5, commi 2 e 3, con un numero di bambini:",
+    "options": [
+      "non inferiore a 18 e non superiore a 26",
+      "non inferiore a 15 e non superiore a 26",
+      "non inferiore a 18 e non superiore a 27",
+      "non inferiore a 15 e non superiore a 27"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.48",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.48), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «non inferiore a 18 e non superiore a 26»."
+  },
+  {
+    "id": 189,
+    "area": 1,
+    "question": "[MIUR 1.54] Ai sensi dell’art. 1, comma 4, del D.lgs. n. 65/2017, quale organo indirizza, coordina e promuove il Sistema integrato di educazione e di istruzione su tutto il territorio nazionale?",
+    "options": [
+      "Il Ministero dell’istruzione, dell’università e della ricerca, nel rispetto delle funzioni e dei compiti delle Regioni, delle Province autonome di Trento e di Bolzano e degli Enti locali",
+      "Il Ministero dell’istruzione, dell’università e della ricerca, nel rispetto delle funzioni e dei compiti delle Province autonome di Trento e di Bolzano",
+      "Il Ministero dell’istruzione, dell’università e della ricerca, di concerto con il Ministero dell’economia e delle finanze e con il Ministero dell’interno",
+      "Il Ministero dell’istruzione, dell’università e della ricerca, di concerto con il Ministero dello sviluppo economico e con il Ministero del lavoro e delle politiche sociali"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.54",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.54), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Il Ministero dell’istruzione, dell’università e della ricerca, nel rispetto delle funzioni e dei compiti delle Regioni, delle Province autonome di Trento e di Bolzano e degli Enti locali»."
+  },
+  {
+    "id": 190,
+    "area": 1,
+    "question": "[MIUR 1.60] Ai sensi dell’art. 3, comma 2, del D.lgs. n. 65/2017, quali soggetti programmano la costituzione di Poli per l’infanzia definendone le modalità di gestione?",
+    "options": [
+      "Le Regioni",
+      "Gli Uffici scolastici regionali",
+      "Gli Enti locali",
+      "I Comuni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.60",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.60), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Le Regioni»."
+  },
+  {
+    "id": 191,
+    "area": 1,
+    "question": "[MIUR 1.66] Ai sensi dell’art. 7, comma 1, lettera h), del D.lgs. n. 65/2017, gli Enti locali:",
+    "options": [
+      "facilitano iniziative ed esperienze di continuità del Sistema integrato di educazione e di istruzione con il primo ciclo di istruzione",
+      "definiscono i criteri di monitoraggio e di valutazione dell’offerta educativa e didattica del Sistema integrato di educazione e di istruzione",
+      "promuovono i coordinamenti pedagogici territoriali del Sistema integrato di educazione e di istruzione",
+      "definiscono gli standard strutturali, organizzativi e qualitativi dei Servizi educativi per l’infanzia nel proprio territorio"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.66",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.66), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «facilitano iniziative ed esperienze di continuità del Sistema integrato di educazione e di istruzione con il primo ciclo di istruzione»."
+  },
+  {
+    "id": 192,
+    "area": 1,
+    "question": "[MIUR 1.73] Ai sensi dell’art. 12, comma 2, lettera b), del D.lgs. n. 65/2017, il Fondo nazionale per il Sistema integrato di educazione e di istruzione finanzia:",
+    "options": [
+      "quota parte delle spese di gestione dei servizi educativi per l’infanzia e delle scuole dell’infanzia, in considerazione dei loro costi e della loro qualificazione",
+      "il progressivo consolidamento, ampliamento, nonché l’accessibilità dei servizi educativi per l’infanzia, anche attraverso un loro riequilibrio territoriale",
+      "la promozione dei coordinamenti pedagogici territoriali del Sistema integrato di educazione e di istruzione, d’intesa con gli Uffici scolastici regionali e le rappresentanze degli Enti locali",
+      "le attività di monitoraggio e di verifica del funzionamento dei servizi educativi per l’infanzia e delle scuole dell’infanzia del territorio nazionale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.73",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.73), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «quota parte delle spese di gestione dei servizi educativi per l’infanzia e delle scuole dell’infanzia, in considerazione dei loro costi e della loro qualificazione»."
+  },
+  {
+    "id": 193,
+    "area": 1,
+    "question": "[MIUR 1.83] Ai sensi dell’art. 1, comma 70, della L. n. 662/1996, possono essere costituiti, ove necessario, istituti comprensivi di scuola materna, elementare e secondaria di primo grado:",
+    "options": [
+      "su tutto il territorio nazionale",
+      "soltanto nelle zone montane",
+      "soltanto nelle piccole isole",
+      "solo nelle zone suburbane delle grandi città"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.83",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.83), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «su tutto il territorio nazionale»."
+  },
+  {
+    "id": 194,
+    "area": 1,
+    "question": "[MIUR 1.93] L’art. 3, comma 2, del D.P.R. n. 89/2010 prevede: “Alla riorganizzazione dei percorsi delle sezioni bilingue, delle sezioni ad opzione internazionale, di liceo classico europeo, di liceo linguistico europeo e ad indirizzo sportivo, si provvede con distinto regolamento”. A norma di tale articolo, il D.P.R. n. 52/2013 contiene:",
+    "options": [
+      "il Regolamento di organizzazione dei percorsi della sezione ad indirizzo sportivo del sistema dei licei",
+      "il Regolamento di organizzazione dei percorsi delle sezioni bilingui del sistema dei licei",
+      "il Regolamento di organizzazione dei percorsi della sezione di liceo classico europeo del sistema dei licei",
+      "il Regolamento di organizzazione dei percorsi delle sezioni ad opzione internazionale del sistema dei licei"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.93",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.93), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «il Regolamento di organizzazione dei percorsi della sezione ad indirizzo sportivo del sistema dei licei»."
+  },
+  {
+    "id": 195,
+    "area": 1,
+    "question": "[MIUR 1.99] Quale delle seguenti coppie di discipline caratterizza i piani di studio di tutti i percorsi liceali di cui agli allegati B, C, D, E, F, G al D.P.R. n. 89/2010?",
+    "options": [
+      "Filosofia e Fisica",
+      "Filosofia e Lingua e letteratura latina",
+      "Lingua e letteratura latina e Fisica",
+      "Storia dell’arte e Scienze motorie e sportive"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.99",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.99), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Filosofia e Fisica»."
+  },
+  {
+    "id": 196,
+    "area": 1,
+    "question": "[MIUR 1.105] Nella Nota introduttiva alle Indicazioni Nazionali per i Licei (adottate con D.M. n. 211 del 7 ottobre 2010) sono indicati i criteri costitutivi cui le Indicazioni stesse sono ancorate. Tra tali criteri figurano quelli sotto elencati, ad eccezione di uno: quale?",
+    "options": [
+      "La necessità di adottare nell’insegnamento di tutte le discipline metodologie didattiche attive e laboratoriali",
+      "L’esplicitazione dei nuclei fondanti e dei contenuti imprescindibili",
+      "La rivendicazione di una unitarietà della conoscenza, senza alcuna separazione tra «nozione» e sua traduzione in abilità, e la conseguente rinuncia ad ogni tassonomia",
+      "La competenza linguistica nell’uso dell’italiano come responsabilità condivisa e obiettivo trasversale comune a tutte le discipline, senza esclusione alcuna"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.105",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.105), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «La necessità di adottare nell’insegnamento di tutte le discipline metodologie didattiche attive e laboratoriali»."
+  },
+  {
+    "id": 197,
+    "area": 1,
+    "question": "[MIUR 1.112] Quali tipologie di istituti prevedono, a norma dell’articolo 4, comma 3, del D.P.R. n. 87/2010 e dell’articolo 4, comma 3, del D.P.R. n. 88/2010, la presenza di un ufficio tecnico?",
+    "options": [
+      "Gli istituti tecnici per il settore tecnologico e gli istituti professionali per il settore industria e artigianato",
+      "Gli istituti tecnici per il settore economico e gli istituti professionali per il settore industria e artigianato",
+      "Gli istituti tecnici per il settore economico e gli istituti professionali per il settore dei servizi",
+      "Gli istituti tecnici per il settore tecnologico e gli istituti professionali per il settore dei servizi"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.112",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.112), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Gli istituti tecnici per il settore tecnologico e gli istituti professionali per il settore industria e artigianato»."
+  },
+  {
+    "id": 198,
+    "area": 1,
+    "question": "[MIUR 1.118] Quanti settori e indirizzi sono complessivamente previsti per gli istituti tecnici, ai sensi dell'art. 3, comma 1 e dell'art. 4, comma 1, del D.P.R. n. 88/2010?",
+    "options": [
+      "2 settori e 11 indirizzi",
+      "3 settori e 11 indirizzi",
+      "2 settori e 6 indirizzi",
+      "3 settori e 6 indirizzi"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.118",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.118), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «2 settori e 11 indirizzi»."
+  },
+  {
+    "id": 199,
+    "area": 1,
+    "question": "[MIUR 1.126] Il D.L. 12 settembre 2013, n. 104, convertito con modificazioni dalla L. 8 novembre 2013, n. 128, ha integrato i quadri orari dei percorsi degli istituti tecnici e professionali (previsti dai D.P.R. n. 87/2010 e n. 88/2010), in una delle due classi del primo biennio, con un'ora di insegnamento di:",
+    "options": [
+      "geografia generale ed economica laddove non sia già previsto l'insegnamento di geografia",
+      "diritto ed economia laddove non sia già previsto l'insegnamento di diritto",
+      "complementi di matematica laddove non sia già previsto l'insegnamento di matematica",
+      "elementi di informatica laddove non sia già previsto l'insegnamento di informatica"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.126",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.126), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «geografia generale ed economica laddove non sia già previsto l'insegnamento di geografia»."
+  },
+  {
+    "id": 200,
+    "area": 1,
+    "question": "[MIUR 1.132] Gli istituti professionali per il settore industria e artigianato, a norma dell’articolo 4, comma 1, del D.P.R. n. 87/2010, prevedono due indirizzi: quali?",
+    "options": [
+      "Produzioni industriali ed artigianali; Manutenzione e assistenza tecnica",
+      "Produzioni industriali ed artigianali; Meccanica, meccatronica ed energia",
+      "Agraria, agroalimentare e agroindustria; Manutenzione e assistenza tecnica",
+      "Trasporti e logistica; Meccanica, meccatronica ed energia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.132",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.132), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Produzioni industriali ed artigianali; Manutenzione e assistenza tecnica»."
+  },
+  {
+    "id": 201,
+    "area": 1,
+    "question": "[MIUR 1.148] Secondo l’art. 8, comma 1, del D.P.C.M. n. 98 dell'11 febbraio 2014, gli Uffici scolastici regionali sono uffici di livello dirigenziale:",
+    "options": [
+      "generale o, in relazione alla popolazione studentesca della relativa Regione, di livello non generale",
+      "generale o, in relazione alle risorse umane e finanziarie, di livello non generale",
+      "generale o, in relazione alle istituzioni scolastiche autonome della relativa Regione, di livello non generale",
+      "non generale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.148",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.148), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «generale o, in relazione alla popolazione studentesca della relativa Regione, di livello non generale»."
+  },
+  {
+    "id": 202,
+    "area": 1,
+    "question": "[MIUR 1.154] Gli Uffici dirigenziali non generali degli Uffici scolastici regionali, secondo l’art. 8, comma 3, del D.P.C.M. n. 98 dell'11 febbraio 2014, svolgono, tra l’altro, la funzione relativa:",
+    "options": [
+      "al monitoraggio dell’edilizia scolastica e della sicurezza degli edifici",
+      "al monitoraggio dell’edilizia scolastica, ma non alla sicurezza degli edifici",
+      "alla sicurezza degli edifici, ma non all’edilizia scolastica",
+      "alla gestione diretta dei fondi per l’edilizia scolastica"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.154",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.154), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «al monitoraggio dell’edilizia scolastica e della sicurezza degli edifici»."
+  },
+  {
+    "id": 203,
+    "area": 1,
+    "question": "[MIUR 1.164] Secondo l’art. 137, comma 1, del D.lgs. n. 112/1998, allo Stato competono anche:",
+    "options": [
+      "le funzioni di valutazione del sistema scolastico",
+      "la sospensione delle lezioni per cause di forza maggiore e la costituzione di reti di scuole",
+      "il piano di utilizzazione degli edifici e di uso delle attrezzature",
+      "le iniziative e le attività di formazione del personale docente"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.164",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.164), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «le funzioni di valutazione del sistema scolastico»."
+  },
+  {
+    "id": 204,
+    "area": 1,
+    "question": "[MIUR 1.170] Ai sensi dell'art. 139, comma 1, lettera a), del D.lgs. n. 112/1998, alle province e ai comuni sono attribuiti i compiti e le funzioni concernenti:",
+    "options": [
+      "l'istituzione, l'aggregazione, la fusione e la soppressione di scuole in attuazione degli strumenti di programmazione",
+      "la sola istituzione di nuovi istituti comprensivi",
+      "l’aggregazione di scuole, con la sola esclusione degli istituti tecnici e professionali",
+      "il diritto allo studio degli alunni con bisogni educativi speciali"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.170",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.170), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «l'istituzione, l'aggregazione, la fusione e la soppressione di scuole in attuazione degli strumenti di programmazione»."
+  },
+  {
+    "id": 205,
+    "area": 1,
+    "question": "[MIUR 1.176] Ai sensi dell’art. 142, comma 2, del D.lgs. n. 112/1998, in ordine alle competenze mantenute in capo allo Stato, la Conferenza Stato-regioni esercita funzioni di parere:",
+    "options": [
+      "obbligatorio e di proposta",
+      "non obbligatorio",
+      "vincolante",
+      "doveroso e di programmazione"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.176",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.176), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «obbligatorio e di proposta»."
+  },
+  {
+    "id": 206,
+    "area": 1,
+    "question": "[MIUR 1.183] Quante sono le competenze da acquisire al termine del secondo periodo didattico del primo livello dei percorsi di istruzione degli adulti, ai sensi delle Linee Guida (4.1.2) adottate con D.I. 12 marzo 2015?",
+    "options": [
+      "16",
+      "22",
+      "10",
+      "20"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.183",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.183), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «16»."
+  },
+  {
+    "id": 207,
+    "area": 1,
+    "question": "[MIUR 1.189] Qual è la durata complessiva delle specifiche unità di apprendimento realizzate secondo le “Linee guida per la progettazione della sessione di formazione civica e di informazione, di cui all’art. 3 del DPR 179/2011”, ai sensi delle Linee Guida (4.2) adottate con D.I. 12 marzo 2015?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.189",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.189), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «10»."
+  },
+  {
+    "id": 208,
+    "area": 1,
+    "question": "[MIUR 1.195] Quale fra i seguenti è uno degli organi delle fondazioni ITS, ai sensi delle Linee Guida di cui al D.P.C.M. 25 gennaio 2008 (Allegato a)?",
+    "options": [
+      "Assemblea di partecipazione",
+      "Consiglio di Istituto",
+      "Tavolo tecnico",
+      "Collegio dei fondatori"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.195",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.195), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Assemblea di partecipazione»."
+  },
+  {
+    "id": 209,
+    "area": 1,
+    "question": "[MIUR 1.201] Come sono progettati i percorsi di istruzione degli adulti, ai sensi dell’articolo 5, comma 1, lett. c), del D.P.R. n. 263 del 29 ottobre 2012?",
+    "options": [
+      "Per unità di apprendimento da erogare anche a distanza",
+      "Per unità di apprendimento da erogare solo in presenza",
+      "Per moduli didattici diversificati in base alla condizione lavorativa degli studenti",
+      "Per moduli didattici diversificati in base all’età degli studenti"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.201",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.201), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Per unità di apprendimento da erogare anche a distanza»."
+  },
+  {
+    "id": 210,
+    "area": 1,
+    "question": "[MIUR 1.207] Da quale Dirigente scolastico è sottoscritto il Patto formativo individuale per gli iscritti ai percorsi di istruzione degli adulti di secondo livello, ai sensi delle Linee Guida (3.2) adottate con D.I. 12 marzo 2015?",
+    "options": [
+      "Dal Dirigente scolastico del CPIA e dal Dirigente scolastico dell’istituzione scolastica presso la quale sono incardinati i percorsi di secondo livello a cui gli adulti sono iscritti",
+      "Solo dal Dirigente scolastico del CPIA",
+      "Solo dal Dirigente scolastico dell’istituzione scolastica presso la quale sono incardinati i percorsi di secondo livello a cui gli adulti sono iscritti",
+      "Da nessun Dirigente scolastico, in quanto per gli iscritti ai percorsi di secondo livello non è prevista la sottoscrizione del Patto formativo individuale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.207",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.207), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Dal Dirigente scolastico del CPIA e dal Dirigente scolastico dell’istituzione scolastica presso la quale sono incardinati i percorsi di secondo livello a cui gli adulti sono iscritti»."
+  },
+  {
+    "id": 211,
+    "area": 1,
+    "question": "[MIUR 1.215] Quale delle seguenti affermazioni è corretta, ai sensi dell’art. 2, comma 3, del D.P.R. n. 263 del 29 ottobre 2012?",
+    "options": [
+      "I Centri provinciali per l’istruzione degli adulti hanno la medesima autonomia attribuita alle istituzioni scolastiche di cui al D.P.R. 8 marzo 1999, n. 275",
+      "I Centri provinciali per l’istruzione degli adulti hanno una specifica autonomia sostanzialmente diversa da quella attribuita alle istituzioni scolastiche di cui al D.P.R. 8 marzo 1999, n. 275",
+      "I Centri provinciali per l’istruzione degli adulti hanno la medesima autonomia attribuita alle istituzioni scolastiche di cui al D.P.R. 8 marzo 1999, n. 275, con gli specifici adattamenti ivi indicati",
+      "I Centri provinciali per l’istruzione degli adulti non hanno alcuna autonomia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.215",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.215), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «I Centri provinciali per l’istruzione degli adulti hanno la medesima autonomia attribuita alle istituzioni scolastiche di cui al D.P.R. 8 marzo 1999, n. 275»."
+  },
+  {
+    "id": 212,
+    "area": 1,
+    "question": "[MIUR 1.222] Come sono articolati i nuovi percorsi di istruzione professionale, ai sensi dell’art. 4, comma 1, del D.lgs. n. 61 del 13 aprile 2017?",
+    "options": [
+      "In un biennio e in un successivo triennio",
+      "In un primo biennio, un secondo biennio e un quinto anno",
+      "In dieci periodi didattici quadrimestrali",
+      "In un primo triennio, volto al conseguimento della qualifica professionale, e in un successivo biennio"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.222",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.222), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «In un biennio e in un successivo triennio»."
+  },
+  {
+    "id": 213,
+    "area": 1,
+    "question": "[MIUR 1.228] A chi è rivolta, a norma dell’art. 1, c. 12, della L. n. 107 del 13 luglio 2015, la programmazione delle attività formative contenuta nel piano triennale dell’offerta formativa?",
+    "options": [
+      "Al personale docente e amministrativo, tecnico e ausiliario",
+      "Al solo personale docente in servizio a tempo indeterminato",
+      "Al personale docente e amministrativo, tecnico e ausiliario a tempo determinato",
+      "Al personale docente, amministrativo, tecnico e ausiliario e ai genitori"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.228",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.228), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Al personale docente e amministrativo, tecnico e ausiliario»."
+  },
+  {
+    "id": 214,
+    "area": 1,
+    "question": "[MIUR 1.235] Nel documento tecnico, allegato al D.M. n. 139 del 22 agosto 2007, i saperi e le competenze per l'assolvimento dell'obbligo di istruzione sono riferiti ai seguenti assi culturali:",
+    "options": [
+      "dei linguaggi, matematico, scientifico-tecnologico, storico-sociale",
+      "dei linguaggi, fisico-matematico, tecnologico, storico-sociale",
+      "linguistico, digitale, scientifico-matematico, storico-culturale",
+      "storico-linguistico, digitale, matematico, scientifico-tecnologico"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.235",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.235), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «dei linguaggi, matematico, scientifico-tecnologico, storico-sociale»."
+  },
+  {
+    "id": 215,
+    "area": 1,
+    "question": "[MIUR 1.243] Ai sensi dell’art. 1, c. 1, della L. n. 169 del 30 ottobre 2008, in quali aree sono comprese le attività finalizzate all’acquisizione delle conoscenze e delle competenze relative a «Cittadinanza e Costituzione»?",
+    "options": [
+      "Storico-geografica e storico-sociale",
+      "Storico-letteraria e storico-sociale",
+      "Storico-geografica e storico-filosofica",
+      "Storico-filosofica e storico-letteraria"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.243",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.243), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Storico-geografica e storico-sociale»."
+  },
+  {
+    "id": 216,
+    "area": 1,
+    "question": "[MIUR 1.251] Ai sensi dell’art. 1, comma 22, della legge n. 107 del 13 luglio 2015, le istituzioni scolastiche e gli enti locali possono promuovere, nei periodi di sospensione dell’attività didattica, attività educative, ricreative, culturali, artistiche e sportive, anche in collaborazione con:",
+    "options": [
+      "le famiglie interessate e le realtà associative del territorio e del terzo settore",
+      "il consiglio di istituto e la consulta provinciale degli studenti",
+      "le famiglie interessate e la consulta provinciale degli studenti",
+      "le reti di istituti, statali o paritari, esistenti nel territorio"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.251",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.251), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «le famiglie interessate e le realtà associative del territorio e del terzo settore»."
+  },
+  {
+    "id": 217,
+    "area": 1,
+    "question": "[MIUR 1.258] A norma dell’art. 4, comma 2, lettera e), del D.P.R. n. 275 dell’8 marzo 1999, tra le forme di flessibilità che le istituzioni scolastiche possono adottare vi è:",
+    "options": [
+      "l’aggregazione delle discipline in aree e ambiti disciplinari",
+      "la definizione dell'orario obbligatorio annuale complessivo dei curricoli",
+      "la definizione degli obiettivi specifici di apprendimento",
+      "la definizione degli indirizzi generali circa la valutazione degli alunni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.258",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.258), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «l’aggregazione delle discipline in aree e ambiti disciplinari»."
+  },
+  {
+    "id": 218,
+    "area": 1,
+    "question": "[MIUR 1.271] Come è realizzato il percorso FIT, ai sensi del D.lgs. 13 aprile 2017, n. 59, art. 2, comma 3?",
+    "options": [
+      "Attraverso una collaborazione strutturata e paritetica fra scuola, università e istituzioni dell'alta formazione artistica, musicale e coreutica con una chiara distinzione dei rispettivi ruoli e competenze",
+      "Attraverso una collaborazione strutturata tra Governo, Istituzioni scolastiche e Uffici Scolastici Regionali con una chiara distinzione dei rispettivi ruoli e competenze",
+      "Attraverso una collaborazione strutturata ma non paritetica fra scuola e istituzioni dell'alta formazione artistica, musicale e coreutica con una chiara distinzione dei rispettivi ruoli e competenze",
+      "Attraverso una collaborazione continua ed equivalente fra scuola, università e Uffici Scolastici Regionali con le necessarie distinzioni dei rispettivi ruoli e competenze"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.271",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.271), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Attraverso una collaborazione strutturata e paritetica fra scuola, università e istituzioni dell'alta formazione artistica, musicale e coreutica con una chiara distinzione dei rispettivi ruoli e competenze»."
+  },
+  {
+    "id": 219,
+    "area": 1,
+    "question": "[MIUR 1.278] Ai sensi del D.lgs. 13 aprile 2017, n. 59, art. 7, comma 4, i vincitori del concorso per accedere al percorso FIT che, alla data del 30 giugno, risultando presenti in posizione utile in più graduatorie, non effettuano alcuna opzione:",
+    "options": [
+      "sono cancellati da tutte le graduatorie già pubblicate alla data del 30 giugno",
+      "sono assegnati dall’Ufficio Scolastico Regionale competente alla graduatoria più breve tra quelle già pubblicate alla data del 30 giugno",
+      "restano inseriti in tutte le graduatorie già pubblicate alla data del 30 giugno per i tre anni successivi",
+      "restano inseriti nelle graduatorie alla data del 30 giugno per i due anni successivi"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.278",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.278), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «sono cancellati da tutte le graduatorie già pubblicate alla data del 30 giugno»."
+  },
+  {
+    "id": 220,
+    "area": 1,
+    "question": "[MIUR 1.284] Ai sensi del D.lgs. 13 aprile 2017, n. 59, art. 13, comma 3, in caso di valutazione finale positiva, il titolare del contratto FIT è assegnato:",
+    "options": [
+      "all’ambito territoriale presso il quale ha prestato servizio nel corso del terzo anno del contratto",
+      "all’istituzione scolastica presso la quale ha prestato continuativamente servizio durante l’intero percorso FIT",
+      "all’ambito territoriale presso il quale ha prestato continuativamente servizio durante l’intero percorso FIT",
+      "all’istituzione scolastica presso la quale ha prestato servizio nel corso del secondo anno del contratto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.284",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.284), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «all’ambito territoriale presso il quale ha prestato servizio nel corso del terzo anno del contratto»."
+  },
+  {
+    "id": 221,
+    "area": 1,
+    "question": "[MIUR 1.310] Ai sensi del D.lgs. 13 aprile 2017, n. 60, art. 8, comma 1, la formazione dei docenti impegnati nei temi della creatività costituisce:",
+    "options": [
+      "una delle priorità strategiche del Piano nazionale di formazione",
+      "una delle possibili scelte strategiche del dirigente scolastico",
+      "una delle priorità organizzative delle scuole secondarie di secondo grado ad indirizzo artistico",
+      "una delle priorità di richiesta di finanziamento IRAP sulle retribuzioni ed il trattamento accessorio corrisposto al personale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.310",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.310), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «una delle priorità strategiche del Piano nazionale di formazione»."
+  },
+  {
+    "id": 222,
+    "area": 1,
+    "question": "[MIUR 1.316] Ai sensi dell'art. 4, comma 3, del D.lgs. n. 64/2017, il piano triennale dell'offerta formativa delle scuole italiane all'estero è trasmesso a:",
+    "options": [
+      "Ministero dell'istruzione, dell'università e della ricerca e Ministero degli affari esteri e della cooperazione internazionale",
+      "Ministero degli affari esteri e della cooperazione internazionale, Ministero dell'istruzione, dell'università e della ricerca e Ministero dell'economia e delle finanze",
+      "Ministero degli affari esteri e della cooperazione internazionale e Ministero dell'economia e delle finanze",
+      "Ministero dell'istruzione, dell'università e della ricerca e Ministero dell'economia e delle finanze"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.316",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.316), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Ministero dell'istruzione, dell'università e della ricerca e Ministero degli affari esteri e della cooperazione internazionale»."
+  },
+  {
+    "id": 223,
+    "area": 1,
+    "question": "[MIUR 1.322] Ai sensi dell'art. 31, comma 2, del D.lgs. n. 64/2017, con quale provvedimento sono stabiliti i criteri e le procedure di selezione e di assunzione del personale italiano o straniero cui affidare gli insegnamenti?",
+    "options": [
+      "Decreto del Ministero degli affari esteri e della cooperazione internazionale, sentito il Ministero dell'istruzione, dell'università e della ricerca",
+      "Decreto del Ministero dell'istruzione, dell'università e della ricerca, sentito il Ministero degli affari esteri e della cooperazione internazionale",
+      "Decreto del Ministero dell'istruzione, dell'università e della ricerca, di concerto con il Ministero dell'economia e delle finanze",
+      "Decreto del Ministero degli affari esteri e della cooperazione internazionale, di concerto con il Ministero dell'economia e delle finanze"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.322",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.322), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Decreto del Ministero degli affari esteri e della cooperazione internazionale, sentito il Ministero dell'istruzione, dell'università e della ricerca»."
+  },
+  {
+    "id": 224,
+    "area": 1,
+    "question": "[MIUR 1.328] Ai sensi dell'art. 9, comma 1, del D.lgs. n. 63/2017, il fondo per l'erogazione di borse di studio a favore degli studenti iscritti alle istituzioni scolastiche secondarie di secondo grado è finalizzato all'acquisto di quali beni?",
+    "options": [
+      "Libri di testo, mobilità e trasporto, accesso a beni e servizi di natura culturale",
+      "Sussidi digitali, trasporto, accesso a beni e servizi di natura culturale",
+      "Sussidi didattici, libri di testo, accesso gratuito ai musei statali",
+      "Sussidi didattici, digitali e libri di testo"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.328",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.328), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Libri di testo, mobilità e trasporto, accesso a beni e servizi di natura culturale»."
+  },
+  {
+    "id": 225,
+    "area": 1,
+    "question": "[MIUR 1.334] Ai sensi dell'art. 1, comma 76, della Legge n. 107/2015, per quale regione il numero dei posti comuni e di potenziamento dell'offerta formativa è determinato a livello regionale?",
+    "options": [
+      "Friuli-Venezia Giulia",
+      "Sicilia",
+      "Sardegna",
+      "Piemonte"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.334",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.334), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Friuli-Venezia Giulia»."
+  },
+  {
+    "id": 226,
+    "area": 1,
+    "question": "[MIUR 1.341] Ai sensi dell'art. 1, comma 124, della Legge n. 107/2015, con quale periodicità viene adottato con decreto del Ministro dell'istruzione, dell'università e della ricerca il Piano nazionale di formazione?",
+    "options": [
+      "Ogni tre anni",
+      "Ogni anno",
+      "Ogni cinque anni",
+      "Ogni due anni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.341",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.341), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Ogni tre anni»."
+  },
+  {
+    "id": 227,
+    "area": 1,
+    "question": "[MIUR 1.347] Ai sensi dell'art. 139 del D.lgs. n. 112/1998, chi promuove iniziative per l'educazione degli adulti?",
+    "options": [
+      "I Comuni, anche in collaborazione con le Comunità montane e le Province",
+      "La Conferenza Stato-Regioni",
+      "Le Regioni",
+      "Lo Stato"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.347",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.347), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «I Comuni, anche in collaborazione con le Comunità montane e le Province»."
+  },
+  {
+    "id": 228,
+    "area": 1,
+    "question": "[MIUR 1.353] Ai sensi dell'art. 13, comma 1, del D.lgs. n. 64/2017, qual è il limite complessivo di unità di personale di cui si avvale il MIUR per la gestione, il coordinamento e la vigilanza del sistema della formazione italiana nel mondo?",
+    "options": [
+      "35",
+      "28",
+      "70",
+      "45"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.353",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.353), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «35»."
+  },
+  {
+    "id": 229,
+    "area": 1,
+    "question": "[MIUR 1.359] Ai sensi dell'art. 18, comma 4, del D.lgs. n. 64/2017, il personale amministrativo inviato all'estero può essere destinato a:",
+    "options": [
+      "scuole statali, rappresentanze diplomatiche o uffici consolari",
+      "scuole statali e università",
+      "università",
+      "uffici consolari"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.359",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.359), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «scuole statali, rappresentanze diplomatiche o uffici consolari»."
+  },
+  {
+    "id": 230,
+    "area": 1,
+    "question": "[MIUR 1.365] Ai sensi dell’art. 16, c. 1, del D.P.R. 8 marzo 1999, n. 275, gli organi collegiali della scuola garantiscono l'efficacia dell'autonomia delle istituzioni scolastiche:",
+    "options": [
+      "nel quadro delle norme che ne definiscono competenze e composizione",
+      "mediante la definizione degli indirizzi per le attività della scuola e delle scelte di gestione e di amministrazione",
+      "da attuare nel sistema integrato di istruzione, formazione, lavoro, sentita la Conferenza unificata",
+      "attraverso la riorganizzazione dei servizi amministrativi e contabili"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.365",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.365), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «nel quadro delle norme che ne definiscono competenze e composizione»."
+  },
+  {
+    "id": 231,
+    "area": 1,
+    "question": "[MIUR 1.371] Ai sensi dell'art. 8, c. 7, del D.lgs. 16 aprile 1994, n. 297, fatta eccezione per il dirigente scolastico e il DSGA che ne fanno parte di diritto, i componenti della giunta esecutiva sono:",
+    "options": [
+      "eletti dal consiglio di circolo o di istituto fra i suoi componenti",
+      "eletti dal collegio dei docenti",
+      "designati dal dirigente scolastico",
+      "designati dal DSGA"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.371",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.371), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «eletti dal consiglio di circolo o di istituto fra i suoi componenti»."
+  },
+  {
+    "id": 232,
+    "area": 1,
+    "question": "[MIUR 1.377] Ai sensi dell’art. 1, c. 12, della L. 13 luglio 2015, n. 107, le istituzioni scolastiche predispongono il piano triennale dell’offerta formativa:",
+    "options": [
+      "entro il mese di ottobre dell’anno scolastico precedente al triennio di riferimento",
+      "prima dell’inizio delle lezioni dell’anno scolastico precedente il triennio di riferimento",
+      "al termine dell’anno scolastico precedente il triennio di riferimento",
+      "prima dell’inizio delle lezioni del triennio di riferimento"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.377",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.377), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «entro il mese di ottobre dell’anno scolastico precedente al triennio di riferimento»."
+  },
+  {
+    "id": 233,
+    "area": 1,
+    "question": "[MIUR 1.383] Ai sensi dell’ art. 7, c. 2, lett. a), del D.lgs. 16 aprile 1994, n. 297, il collegio dei docenti ha potere deliberante in materia di:",
+    "options": [
+      "funzionamento didattico del circolo o dell’istituto",
+      "funzionamento amministrativo del circolo o dell’istituto",
+      "funzionamento amministrativo e didattico del circolo o dell’istituto",
+      "funzionamento amministrativo del circolo o dell’istituto, sentito il DSGA"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.383",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.383), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «funzionamento didattico del circolo o dell’istituto»."
+  },
+  {
+    "id": 234,
+    "area": 1,
+    "question": "[MIUR 1.389] Ai sensi dell’art. 13, c. 6, del D.lgs. 16 aprile 1994, n. 297, lo svolgimento dell’assemblea di istituto è consentito:",
+    "options": [
+      "nel limite delle ore di lezione di una giornata",
+      "per la durata di due ore",
+      "per la durata di tre ore",
+      "per la durata di quattro ore"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.389",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.389), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «nel limite delle ore di lezione di una giornata»."
+  },
+  {
+    "id": 235,
+    "area": 1,
+    "question": "[MIUR 1.395] Ai sensi dell’art. 15, c. 5, del D.lgs. 16 aprile 1994, n. 297, la convocazione dell’assemblea di istituto dei genitori è autorizzata:",
+    "options": [
+      "dal dirigente scolastico, sentita la giunta esecutiva",
+      "dal dirigente scolastico, sentito il consiglio di istituto",
+      "dal consiglio di istituto",
+      "dalla giunta esecutiva"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.395",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.395), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «dal dirigente scolastico, sentita la giunta esecutiva»."
+  },
+  {
+    "id": 236,
+    "area": 1,
+    "question": "[MIUR 1.401] Ai sensi dell’art. 6, c. 1, del D.P.R. 10 ottobre 1996, n. 567, la durata in carica dei rappresentanti degli studenti nella consulta provinciale è di:",
+    "options": [
+      "due anni",
+      "un anno",
+      "tre anni",
+      "un semestre"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.401",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.401), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «due anni»."
+  },
+  {
+    "id": 237,
+    "area": 1,
+    "question": "[MIUR 1.407] Secondo il D.lgs. n. 59/2004, art. 8, c. 3, il miglioramento dei processi di apprendimento e della relativa valutazione, nonché la continuità didattica, sono assicurati anche:",
+    "options": [
+      "attraverso la permanenza dei docenti nella sede di titolarità almeno per il tempo corrispondente al periodo didattico",
+      "dal Portfolio delle competenze, strumento unitario che raccoglie ordinatamente e stabilmente le documentazioni più significative del percorso scolastico dell'alunno, registrando esiti e modalità di svolgimento del suo processo formativo",
+      "dallo svolgimento di sei laboratori nel corso dei cinque anni della scuola primaria, ed in particolare grazie al La.r.s.a. (Laboratorio di Recupero e Sviluppo degli Apprendimenti)",
+      "dalla diversificazione dei percorsi di apprendimento, resa possibile dai percorsi di insegnamento per gruppi di livello di classi parallele"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.407",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.407), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «attraverso la permanenza dei docenti nella sede di titolarità almeno per il tempo corrispondente al periodo didattico»."
+  },
+  {
+    "id": 238,
+    "area": 1,
+    "question": "[MIUR 1.414] Qual è, mediamente, il monte ore settimanale delle classi funzionanti a tempo prolungato nella scuola secondaria di I grado, ai sensi dell'art. 5, c. 1, del D.P.R. n. 89/2009?",
+    "options": [
+      "36 ore, elevabili fino a 40, comprensive delle ore destinate agli insegnamenti e alle attività e al tempo dedicato alla mensa",
+      "35 ore, elevabili fino a 40, comprensive delle ore destinate agli insegnamenti e alle attività e al tempo dedicato alla mensa",
+      "30 ore, elevabili fino a 36, comprensive delle ore destinate agli insegnamenti e alle attività e al tempo dedicato alla mensa",
+      "32 ore, elevabili fino a 35, alle quali devono aggiungersi quelle da dedicare al tempo mensa nei giorni in cui sono previsti i rientri pomeridiani"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.414",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.414), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «36 ore, elevabili fino a 40, comprensive delle ore destinate agli insegnamenti e alle attività e al tempo dedicato alla mensa»."
+  },
+  {
+    "id": 239,
+    "area": 1,
+    "question": "[MIUR 1.420] Quale norma ha previsto, nella scuola primaria, l’alfabetizzazione in lingua inglese come disciplina obbligatoria del curricolo?",
+    "options": [
+      "D.lgs. n. 59/2004, art. 5, c. 1",
+      "L. n. 53/2003, art. 2, c. 1, lett. e)",
+      "D.lgs. n. 226/2005, art. 3, c. 1",
+      "D.P.R. n. 89/2009, art. 4, c. 5"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.420",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.420), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «D.lgs. n. 59/2004, art. 5, c. 1»."
+  },
+  {
+    "id": 240,
+    "area": 1,
+    "question": "[MIUR 1.428] Ai sensi dell’art. 5, c. 10, del D.P.R. n. 89/2009, a quali condizioni è introdotto l’insegnamento dell’inglese potenziato nella scuola secondaria di I grado, a decorrere dall’anno scolastico 2009/2010?",
+    "options": [
+      "A richiesta delle famiglie e compatibilmente con le disponibilità di organico e l’assenza di esubero dei docenti della seconda lingua comunitaria",
+      "Con delibera del collegio dei docenti, compatibilmente con le disponibilità di organico e l’assenza di esubero dei docenti della seconda lingua comunitaria",
+      "Su proposta del collegio dei docenti e successiva approvazione del consiglio di istituto, compatibilmente con le disponibilità di organico",
+      "A richiesta delle famiglie, con delibera del collegio dei docenti e compatibilmente con le disponibilità di organico a livello provinciale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 1.428",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 1.428), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «A richiesta delle famiglie e compatibilmente con le disponibilità di organico e l’assenza di esubero dei docenti della seconda lingua comunitaria»."
   },
   {
     "id": 4,
@@ -1632,6 +2473,846 @@
     "correct": 0,
     "reference": "Valutazione autentica e didattica per competenze (Wiggins; Castoldi)",
     "explanation": "La rubrica valutativa rende trasparenti i criteri e i livelli di qualità di una prestazione complessa, supportando sia la valutazione del docente sia la metacognizione dello studente."
+  },
+  {
+    "id": 241,
+    "area": 4,
+    "question": "[MIUR 4.1] Quale definizione del termine viene fornita da D. Buckingham nel volume “Media\"Media\" Education. Alfabetizzazione, apprendimento e cultura contemporanea” (2006)?",
+    "options": [
+      "Sostanza o canale attraverso il quale prodotti o informazioni possono essere trasferiti o trasmessi",
+      "Strumenti neutrali che offrono una finestra trasparente sul mondo",
+      "Strumenti utilizzati per la comunicazione faccia a faccia",
+      "Strumenti che non si interpongono nella comunicazione fra persone ed eventi"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.1",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.1), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Sostanza o canale attraverso il quale prodotti o informazioni possono essere trasferiti o trasmessi»."
+  },
+  {
+    "id": 242,
+    "area": 4,
+    "question": "[MIUR 4.7] Quale indicazione di massima circa il numero di alunni stranieri per classe è contenuta nella C.M. n. 2 dell'8 gennaio 2010 \"Indicazioni e raccomandazioni per l'integrazione di alunni con cittadinanza non italiana\"?",
+    "options": [
+      "Che gli alunni stranieri in ciascuna classe non devono superare il 30%, fatta eccezione per la presenza di alunni stranieri già in possesso di adeguate capacità linguistiche",
+      "Che gli alunni stranieri in ciascuna classe non devono superare il 50% degli alunni della medesima, ma con eccezioni che dipendono dalle situazioni",
+      "Che gli alunni stranieri in ciascuna classe non devono superare il 30% degli alunni della medesima senza eccezioni di sorta",
+      "Che gli alunni stranieri in ciascuna classe non devono superare il 30% degli alunni, ma solo in caso vi siano studenti disabili"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.7",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.7), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Che gli alunni stranieri in ciascuna classe non devono superare il 30%, fatta eccezione per la presenza di alunni stranieri già in possesso di adeguate capacità linguistiche»."
+  },
+  {
+    "id": 243,
+    "area": 4,
+    "question": "[MIUR 4.13] Nell'ambito di un percorso formativo di e-learning, secondo la cornice dell'istruzione programmata, sono mutuabili i seguenti concetti di base:",
+    "options": [
+      "Frame, Blocchi, Unità, Passo.",
+      "Condizioni, Criteri, Analogie.",
+      "Comportamenti indicativi, Performance, Unità.",
+      "Impatto, Ricordo, Utilizzo."
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.13",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.13), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Frame, Blocchi, Unità, Passo.»."
+  },
+  {
+    "id": 244,
+    "area": 4,
+    "question": "[MIUR 4.21] Con il termine \"mente assorbente\" Maria Montessori, sottolineando la specificità dei processi mentali infantili rispetto a quegli dell’adulto, ha definito :",
+    "options": [
+      "la capacità del bambino nell'età che va da 0 a 3 anni ad assimilare inconsciamente i dati del suo ambiente",
+      "la predisposizione nell’età dell’adolescenza a riflettere sul gioco con maggiore calma e profondità",
+      "la tendenza del bambino che ha un'età che va dai 4 ai 5 anni a rifiutare le informazioni che provengono da un ambiente di apprendimento inadeguato",
+      "la tendenza del bambino a impadronirsi delle operazioni mentali usando materiale concreto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.21",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.21), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «la capacità del bambino nell'età che va da 0 a 3 anni ad assimilare inconsciamente i dati del suo ambiente»."
+  },
+  {
+    "id": 245,
+    "area": 4,
+    "question": "[MIUR 4.27] Il termine “scaffolding”, utilizzato per la prima volta da J. Bruner, D.Wood e G. Ross nel 1976, quale significato ha assunto in ambito didattico?",
+    "options": [
+      "Tutorship",
+      "Competenza",
+      "Abilità",
+      "Verifica"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.27",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.27), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Tutorship»."
+  },
+  {
+    "id": 246,
+    "area": 4,
+    "question": "[MIUR 4.33] Secondo quanto disposto dall'articolo 3, comma 5, lettera a), del decreto legislativo 13 aprile 2017, n. 66, gli interventi necessari per garantire l'assistenza per l'autonomia e per la comunicazione personale, sono assicurati:",
+    "options": [
+      "dagli Enti locali",
+      "da Regioni, Province, Città metropolitane e Comuni, nel rispetto delle rispettive competenze",
+      "dal Ministero dell'Istruzione, dell'Università e della Ricerca",
+      "dall'Istituto nazionale per la valutazione del sistema educativo di istruzione e di formazione (INVALSI)"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.33",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.33), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «dagli Enti locali»."
+  },
+  {
+    "id": 247,
+    "area": 4,
+    "question": "[MIUR 4.44] Secondo l'azione #7 del Piano Nazionale Scuola Digitale, per quali ordini scolastici è prevista la realizzazione degli \"atelier creativi\"?",
+    "options": [
+      "Istituti comprensivi e scuole del primo ciclo.",
+      "Istituti Statali per l'Istruzione Superiore (ISIS).",
+      "Licei ad indirizzo Scienze Applicate.",
+      "Per tutti gli ordini scolastici."
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.44",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.44), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Istituti comprensivi e scuole del primo ciclo.»."
+  },
+  {
+    "id": 248,
+    "area": 4,
+    "question": "[MIUR 4.50] Cos’è l’Osservatorio Tecnologico definito nel PNSD (Piano Nazionale Scuola Digitale)?",
+    "options": [
+      "Un servizio di supporto telematico per raccogliere i dati del processo di digitalizzazione delle scuole",
+      "Un centro di ricerca per la fornitura di servizi telematici alle aziende",
+      "Un gruppo di supporto ai docenti per la formazione tramite ICT",
+      "Un centro per il censimento dei personal computer presenti negli istituti scolastici"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.50",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.50), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Un servizio di supporto telematico per raccogliere i dati del processo di digitalizzazione delle scuole»."
+  },
+  {
+    "id": 249,
+    "area": 4,
+    "question": "[MIUR 4.56] Nel PNSD (Piano Nazionale Scuola Digitale), azione #25 “Formazione in servizio per l’innovazione didattica e organizzativa”, da chi può essere svolta la formazione nel sistema delle reti formative territoriali?",
+    "options": [
+      "sia dai docenti della scuola, sia dagli enti di formazione accreditati",
+      "sia dalle aziende private, sia dai liberi professionisti",
+      "solo dai docenti interni alla scuola",
+      "solo da docenti universitari"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.56",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.56), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «sia dai docenti della scuola, sia dagli enti di formazione accreditati»."
+  },
+  {
+    "id": 250,
+    "area": 4,
+    "question": "[MIUR 4.63] Facendo riferimento alle osservazioni contenute nel volume “Pedagogie dell’e-learning” (Maragliano, 2004), quale della seguente affermazioni associate ai Personal Learning Environment (PLE) è ?falsa",
+    "options": [
+      "Si configura come un ambiente di apprendimento on line utilizzabile da un massimo di tre gruppi",
+      "Si configura come un ambiente di apprendimento online personalizzabile dall’utente",
+      "Si configura come un ambiente di apprendimento utile per lo sviluppo personale e professionale",
+      "Si configura come un ambiente di apprendimento che consente di costruire un percorso di apprendimento fatto su misura per ciascun utente"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.63",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.63), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Si configura come un ambiente di apprendimento on line utilizzabile da un massimo di tre gruppi»."
+  },
+  {
+    "id": 251,
+    "area": 4,
+    "question": "[MIUR 4.69] Facendo riferimento alle osservazioni di D. Buckingham nel volume “Media Education. Alfabetizzazione, apprendimento e cultura contemporanea” (2006), la media education può essere definita in termini di:",
+    "options": [
+      "comprensione concettuale di concetti e aspetti chiave",
+      "nucleo di conoscenze",
+      "competenze",
+      "canoni di testi prescritti"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.69",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.69), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «comprensione concettuale di concetti e aspetti chiave»."
+  },
+  {
+    "id": 252,
+    "area": 4,
+    "question": "[MIUR 4.75] Nel volume “L'agire didattico. Manuale per l'insegnante” (Rivoltella e Rossi, 2012), nel processo di si verificano due passaggi. trasposizione didattica Quale tra le seguenti è la sequenza corretta?",
+    "options": [
+      "Oggetto del sapere → oggetto da insegnare → oggetto di insegnamento",
+      "Oggetto da insegnare → oggetto di insegnamento → oggetto del sapere",
+      "Oggetto di insegnamento → oggetto da insegnare → oggetto del sapere",
+      "Oggetto del sapere → oggetto di insegnamento → oggetto da insegnare"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.75",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.75), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Oggetto del sapere → oggetto da insegnare → oggetto di insegnamento»."
+  },
+  {
+    "id": 253,
+    "area": 4,
+    "question": "[MIUR 4.81] Gli approcci didattici nella Media Education implicano frequentemente una qualche forma di produzione dei media (Media Education. Alfabetizzazione, apprendimento e cultura contemporanea, Buckingham, 2006). Cosa si può dire delle attività di produzione in tal senso?",
+    "options": [
+      "Come per ogni altra forma di scrittura, l’abilità nella produzione dei media deve essere acquisita in modo strutturato e graduale",
+      "La produzione dei media incontra difficilmente l’entusiasmo degli studenti",
+      "Per svolgere attività di produzione in classe, è necessario l’acquisto di apparecchiature hi-tech",
+      "La produzione dei media non influisce sulla gestione della classe da parte degli insegnanti in riferimento all’organizzazione degli spazi, degli strumenti e dei gruppi di lavoro"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.81",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.81), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Come per ogni altra forma di scrittura, l’abilità nella produzione dei media deve essere acquisita in modo strutturato e graduale»."
+  },
+  {
+    "id": 254,
+    "area": 4,
+    "question": "[MIUR 4.87] Nella scuola di oggi, costruire un’alleanza educativa con i genitori vuol dire:",
+    "options": [
+      "costruire relazioni costanti nel rispetto dei diversi ruoli",
+      "fare incontri periodici in momenti educativi critici",
+      "collaborare nella gestione dell’azione didattica",
+      "condividere le scelte disciplinari"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.87",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.87), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «costruire relazioni costanti nel rispetto dei diversi ruoli»."
+  },
+  {
+    "id": 255,
+    "area": 4,
+    "question": "[MIUR 4.93] Quali sono le caratteristiche didattiche di un \"software tutoriale\"?",
+    "options": [
+      "Trasmette le conoscenze e verifica l'apprendimento dell'alunno mediante un sistema di domande e risposte; fornisce un insegnamento di tipo direttivo e personalizzato con una struttura rigida",
+      "Consente all'alunno un percorso interattivo nel quale l'apprendimento avviene in maniera flessibile",
+      "Permette una verifica costante da parte del docente che abbia specifiche competenze informatiche certificate",
+      "Trasmette all'alunno l'idea che l'apprendimento si basi su una serie di domande a risposta multipla"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.93",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.93), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Trasmette le conoscenze e verifica l'apprendimento dell'alunno mediante un sistema di domande e risposte; fornisce un insegnamento di tipo direttivo e personalizzato con una struttura rigida»."
+  },
+  {
+    "id": 256,
+    "area": 4,
+    "question": "[MIUR 4.99] Che cosa significa in ambito educativo l'espressione \"apprendimento corsaro\"?",
+    "options": [
+      "La libertà e la capacità di apprendere ovunque, sempre e in qualsiasi situazione",
+      "La capacità dell'alunno di apprendere anche quando si comporta male",
+      "La capacità di apprendere anche lavorando",
+      "La capacità di apprendere senza andare mai a scuola"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.99",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.99), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «La libertà e la capacità di apprendere ovunque, sempre e in qualsiasi situazione»."
+  },
+  {
+    "id": 257,
+    "area": 4,
+    "question": "[MIUR 4.106] Nell'ambito dell'educazione interculturale come ci si deve comportare di fronte a eventuali conflitti su temi globali?",
+    "options": [
+      "Il conflitto non deve essere evitato, ma affrontato in modo equilibrato",
+      "Il conflitto deve essere sempre evitato",
+      "Il conflitto deve essere evitato tranne che non si abbia a che fare con persone di altra confessione religiosa",
+      "Il conflitto non deve essere evitato, ma rinviato alle direttive ministeriali in materia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.106",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.106), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Il conflitto non deve essere evitato, ma affrontato in modo equilibrato»."
+  },
+  {
+    "id": 258,
+    "area": 4,
+    "question": "[MIUR 4.113] Che cosa prevedeva l'Azione LIM promossa per la prima volta nel 2008 dal MIUR?",
+    "options": [
+      "La diffusione capillare della Lavagna Interattiva Multimediale (LIM) nella didattica nelle Scuole",
+      "La diffusione capillare del \"Linguistic Interaction Model\" volto al miglioramento della conoscenza delle lingue straniere",
+      "Una diffusa azione di approfondimento dei Limiti dell'Inclusione Modulare, così da favorire il dialogo interculturale",
+      "La diffusione delle conoscenze circa le principali modalità di utilizzo delle lavagne a scuola"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.113",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.113), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «La diffusione capillare della Lavagna Interattiva Multimediale (LIM) nella didattica nelle Scuole»."
+  },
+  {
+    "id": 259,
+    "area": 4,
+    "question": "[MIUR 4.120] L’articolo 1, comma 153, della legge 107/2015 cosa prevede?",
+    "options": [
+      "La costruzione di scuole innovative dal punto di vista architettonico, tecnologico, dell’efficienza energetica e della sicurezza strutturale e antisismica, caratterizzate dalla presenza di nuovi ambienti di apprendimento",
+      "La costruzione di scuole innovative dal punto di vista architettonico, vocate all'apertura inter-culturale attraverso specifici spazi di inclusione e aule attrezzate (laboratori linguistici, informatici ecc.)",
+      "La costruzione di scuole innovative in aree ad alto pericolo sismico che possano rappresentare Poli di sperimentazione tecnologica e informatica, tramite un uso della Rete a scopo ricreativo",
+      "La costruzione di scuole innovative che garantiscano la possibilità a tutti gli alunni di aree disagiate di studiare in edifici puliti e ordinati, anche se non necessariamente antisismici"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.120",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.120), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «La costruzione di scuole innovative dal punto di vista architettonico, tecnologico, dell’efficienza energetica e della sicurezza strutturale e antisismica, caratterizzate dalla presenza di nuovi ambienti di apprendimento»."
+  },
+  {
+    "id": 260,
+    "area": 4,
+    "question": "[MIUR 4.128] La Ricerca Azione fu sviluppata negli Stati Uniti negli anni quaranta del Novecento per opera di Kurt Lewin (1890– 1947) con il termine “Action Research”. Se utilizzata all'interno di un contesto scolastico che cosa consente di migliorare ?",
+    "options": [
+      "Consente di coniugare indagine scientifica e cambiamento sociale in un determinato contesto scolastico",
+      "Consente di analizzare le pratiche attuate nel contesto scolastico",
+      "Consente di valutare gli esiti delle innovazioni introdotte nel contesto scolastico",
+      "Consente di studiare i cambiamenti sociali avvenuti nel contesto scolastico"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.128",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.128), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Consente di coniugare indagine scientifica e cambiamento sociale in un determinato contesto scolastico»."
+  },
+  {
+    "id": 261,
+    "area": 4,
+    "question": "[MIUR 4.134] Nelle Indicazioni Nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione ( 2012) per ambiente di apprendimento nella scuola dell’infanzia si intende:",
+    "options": [
+      "un contesto in cui ci sia un’equilibrata integrazione di momenti di cura, relazione e apprendimento",
+      "uno spazio in cui ci sono molti materiali per apprendere",
+      "un contesto in cui sono organizzati spazi, orari e attività didattiche",
+      "uno spazio in cui l’insegnante lavora con gli alunni in modo ludico"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.134",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.134), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «un contesto in cui ci sia un’equilibrata integrazione di momenti di cura, relazione e apprendimento»."
+  },
+  {
+    "id": 262,
+    "area": 4,
+    "question": "[MIUR 4.141] Quali dei seguenti elementi non sono presenti in un ambiente digitale integrato di formazione:",
+    "options": [
+      "l'apprendimento esperenziale",
+      "l'apprendimento collaborativo",
+      "l'auto-apprendimneto",
+      "l'apprendimento in modalità sincronica"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.141",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.141), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «l'apprendimento esperenziale»."
+  },
+  {
+    "id": 263,
+    "area": 4,
+    "question": "[MIUR 4.147] Quali di queste strategie di apprendimento è collocata al gradino più basso di una ipotetica scala della direttività di un software didattico:",
+    "options": [
+      "giochi",
+      "simulazioni",
+      "valutazione formativa",
+      "esercitazioni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.147",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.147), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «giochi»."
+  },
+  {
+    "id": 264,
+    "area": 4,
+    "question": "[MIUR 4.153] Come si esprime (principalmente) la dimensione relazionale nel gruppo virtuale in un processo di apprendimento?",
+    "options": [
+      "Discussione di forum e brainstorming di rete",
+      "Scambio di emoticons tra docenti e discenti",
+      "Lettura on line di un testo",
+      "Attraverso programmi individuali di lavoro digitalizzato"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.153",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.153), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Discussione di forum e brainstorming di rete»."
+  },
+  {
+    "id": 265,
+    "area": 4,
+    "question": "[MIUR 4.159] Il digital divide –è un dato noto in letteratura– costituisce uno dei principali problemi nel successo nell'uso delle nuove tecnologie. Quale –tra le seguenti risposte– nel breve termine NON ha effetto nella riduzione del differenziale di competenze dovuto al digital divide tra gli alunni?",
+    "options": [
+      "Fornire un sussidio in denaro alla famiglia del discente",
+      "Socializzare il discente all'uso delle nuove tecnologie e relativi programmi in modo costante e continuato",
+      "Socializzare il discente alle procedure di ricerca e raffinamento delle informazioni digitali, secondo approccio gerarchico",
+      "Socializzare il discente all'uso di approcci partecipativi nella produzione critica della conoscenza attraverso i nuovi media"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.159",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.159), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Fornire un sussidio in denaro alla famiglia del discente»."
+  },
+  {
+    "id": 266,
+    "area": 4,
+    "question": "[MIUR 4.165] Il documento di macroprogettazione di un percorso formativo è usualmente corredato da alcuni importanti allegati. Quale, tra i seguenti, NON è compreso in essi:",
+    "options": [
+      "piano economico del corso",
+      "mappa concettuale generale ed eventuali mappe di dettaglio",
+      "albero degli obiettivi didattici",
+      "linee guida di macroprogettazione"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.165",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.165), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «piano economico del corso»."
+  },
+  {
+    "id": 267,
+    "area": 4,
+    "question": "[MIUR 4.171] Come si posiziona l’Italia tra i Paesi europei riguardo alle competenze dei giovani ed alla dispersione scolastica ( Studio Eurydice 2009-2014)?",
+    "options": [
+      "Risulta tra i Paesi con le più forti disparità tra tassi di abbandono maschili e femminili, con una percentuale del 20,2% per i maschi e del 13,7% per le femmine",
+      "Risulta inferiore alla media europea che prevede una dispersione del 13,6% dei maschi e del 10,2% delle femmine",
+      "Risulta tra i Paesi con meno dispersione scolastica",
+      "Risulta tra i Paesi con le più forti disparità tra tassi di abbandono femminile"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.171",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.171), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Risulta tra i Paesi con le più forti disparità tra tassi di abbandono maschili e femminili, con una percentuale del 20,2% per i maschi e del 13,7% per le femmine»."
+  },
+  {
+    "id": 268,
+    "area": 4,
+    "question": "[MIUR 4.177] Nelle Indicazioni Nazionali per il curricolo della scuola dell’infanzia e del primo ciclo d’istruzione ( 2012) si afferma che l’apprendimento collaborativo va",
+    "options": [
+      "incoraggiato",
+      "proibito",
+      "segnalato",
+      "scoraggiato"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.177",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.177), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «incoraggiato»."
+  },
+  {
+    "id": 269,
+    "area": 4,
+    "question": "[MIUR 4.184] La sperimentazione di cui al DM 935 del 11 dicembre 2015 consente la fruizione di percorsi di formazione a distanza per gli studenti-atleti di alto livello:",
+    "options": [
+      "fino a un massimo del 25% del monte orario annuale personalizzato",
+      "in base alla richiesta delle Federazioni sportive senza limite del monte ore",
+      "per quegli studenti- atleti di alto livello che conseguono vittorie significative",
+      "per quegli studenti-atleti che presentano insufficienze nella valutazione"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.184",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.184), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «fino a un massimo del 25% del monte orario annuale personalizzato»."
+  },
+  {
+    "id": 270,
+    "area": 4,
+    "question": "[MIUR 4.191] Le Linee Guida dell’Agenzia per l’Italia Digitale del maggio 2014 individuano, tra altre, ” le competenze di e-leadership” declinate in 4 macro competenze, una delle quali, “soft skill”, riguarda anche:",
+    "options": [
+      "il comunicare efficacemente; promuovere il cambiamento e far emergere il talento",
+      "il conoscere i più innovativi software didattici",
+      "l’ obbligo per i docenti all’uso di “open source”",
+      "l’ individuazione di un docente a cui delegare la gestione del sito dell’Istituto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.191",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.191), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «il comunicare efficacemente; promuovere il cambiamento e far emergere il talento»."
+  },
+  {
+    "id": 271,
+    "area": 4,
+    "question": "[MIUR 4.197] Il provvedimento di “collocamento provvisorio”, non ancora “preadottivo”, di un minore fuori dalla famiglia di origine prevede che:",
+    "options": [
+      "alla famiglia di origine venga mantenuta segreta l’identità degli affidatari",
+      "la famiglia di origine mantenga rapporti con il minore fino a eventuale provvedimento di adozione",
+      "la famiglia di origine gestisca i rapporti con l’Istituzione scolastica",
+      "la famiglia di origine partecipi con la famiglia affidataria alle riunioni scolastiche"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.197",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.197), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «alla famiglia di origine venga mantenuta segreta l’identità degli affidatari»."
+  },
+  {
+    "id": 272,
+    "area": 4,
+    "question": "[MIUR 4.208] La nascita dei CTS ( centri territoriali di supporto), con l’accordo UU.SS.RR. e MIUR nel progetto “ Nuove tecnologie e disabilità”, prevede il supporto alle scuole in relazione agli ausili che sono consegnati in comodato d’uso agli studenti, ma anche essere acquistati dagli Istituti scolastici che:",
+    "options": [
+      "possono chiedere al CTS di provare funzionalità ed efficacia di un ausilio, per un particolare studente, prima dell’acquisto definitivo",
+      "devono ricevere dalla famiglia dello studente un contributo per le spese dell’acquisto",
+      "devono privilegiare gli studenti che sostengono l’esame finale del primo ciclo di istruzione",
+      "possono affittarli agli studenti che li utilizzano per le esercitazioni a casa"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.208",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.208), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «possono chiedere al CTS di provare funzionalità ed efficacia di un ausilio, per un particolare studente, prima dell’acquisto definitivo»."
+  },
+  {
+    "id": 273,
+    "area": 4,
+    "question": "[MIUR 4.214] La L. n.92/2012, nota come “Riforma Fornero” all.’art. 4 “ Ulteriori disposizioni in materia di mercato del lavoro” disciplina e definisce, secondo le indicazioni dell’Unione Europea:",
+    "options": [
+      "i principi basilari dell’apprendimento permanente",
+      "la minima età anagrafica per accedere alla mobilità lavorativa",
+      "la massima anzianità contributiva per accedere al trattamento pensionistico",
+      "la massima età anagrafica per accedere all’Università"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.214",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.214), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «i principi basilari dell’apprendimento permanente»."
+  },
+  {
+    "id": 274,
+    "area": 4,
+    "question": "[MIUR 4.221] Nell’ambito della definizione del Piano Triennale dell’Offerta Formativa, ogni istituzione scolastica predispone un Piano per l’inclusione. Cosa definisce questo Piano?",
+    "options": [
+      "Le modalità per l’utilizzo delle risorse, il superamento delle barriere, l’individuazione dei facilitatori del contesto di riferimento, la progettazione e programmazione degli interventi di miglioramento della qualità dell’inclusione scolastica",
+      "Le modalità per l’utilizzo delle risorse economiche, il superamento delle barriere architettoniche e l’individuazione dei facilitatori del contesto di riferimento",
+      "Le modalità di progettazione e programmazione degli interventi di miglioramento della qualità dell’inclusione dell’istituzione scolastica",
+      "Le modalità per il superamento delle barriere architettoniche, l’individuazione dei facilitatori del contesto di riferimento, la progettazione e programmazione degli interventi di miglioramento della qualità dell’inclusione scolastica"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.221",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.221), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Le modalità per l’utilizzo delle risorse, il superamento delle barriere, l’individuazione dei facilitatori del contesto di riferimento, la progettazione e programmazione degli interventi di miglioramento della qualità dell’inclusione scolastica»."
+  },
+  {
+    "id": 275,
+    "area": 4,
+    "question": "[MIUR 4.228] Secondo l’Ocse con il complesso costrutto di “ambiente di apprendimento” si intende:",
+    "options": [
+      "un insieme di fattori che intervengono in un processo di formazione",
+      "lo spazio fisico dell’aula",
+      "l'insieme degli strumenti e dei dispositivi formativi",
+      "gli insegnanti e gli alunni insieme"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.228",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.228), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «un insieme di fattori che intervengono in un processo di formazione»."
+  },
+  {
+    "id": 276,
+    "area": 4,
+    "question": "[MIUR 4.234] Secondo Jonassen e Land (2012) l'apprendimento è:",
+    "options": [
+      "una pratica intenzionale, premeditata, attiva, cosciente, costruttiva, che comprende attività reciproche di azione e riflessione",
+      "un processo trasmissivo",
+      "un percorso vincolato e determinato dalla pianificazione didattica",
+      "un sistema strutturato e predeterminato in sede di progettazione con poche possibilità di cambiamento"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.234",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.234), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «una pratica intenzionale, premeditata, attiva, cosciente, costruttiva, che comprende attività reciproche di azione e riflessione»."
+  },
+  {
+    "id": 277,
+    "area": 4,
+    "question": "[MIUR 4.243] Nel White Paper on Intercultural Dialogue (Council of Europe, 2008) si afferma la necessità di uno spostamento dal multiculturalismo all’interculturalismo; quest’ultimo viene individuato:",
+    "options": [
+      "come nuovo modello adatto alla “governance” democratica di una diversità culturale in continua espansione in Europa",
+      "come nuovo contenuto da inserire nei programmi scolastici dagli anni ’90 in poi",
+      "come “tampone” per la formazione degli alunni itineranti",
+      "come un’imposizione dei paesi e dei gruppi sociali più potenti nei confronti delle culture minoritarie"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.243",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.243), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «come nuovo modello adatto alla “governance” democratica di una diversità culturale in continua espansione in Europa»."
+  },
+  {
+    "id": 278,
+    "area": 4,
+    "question": "[MIUR 4.251] Le Linee guida del 2011 attuative della Legge n. 170 del 2010 sui DSA forniscono indicazioni sulla struttura essenziale del PDP che dovrà contenere almeno le seguenti voci:",
+    "options": [
+      "dati anagrafici dell’alunno; tipologia di disturbo; attività didattiche individualizzate; attività didattiche personalizzate; strumenti compensativi utilizzati; misure dispensative adottate; forme di verifica e valutazione personalizzate",
+      "dati anagrafici dell’alunno; tipologia di disturbo; dati prognostici; attività didattiche individualizzate; attività didattiche personalizzate; strumenti compensativi utilizzati",
+      "dati anagrafici dell’alunno; tipologia di disturbo; conseguenze funzionali; attività didattiche individualizzate; attività didattiche personalizzate; strumenti compensativi utilizzati; misure dispensative adottate",
+      "dati anagrafici dell’alunno; tipologia di disturbo; anamnesi familiare; attività didattiche individualizzate; attività didattiche personalizzate; strumenti compensativi utilizzati; misure dispensative adottate"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.251",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.251), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «dati anagrafici dell’alunno; tipologia di disturbo; attività didattiche individualizzate; attività didattiche personalizzate; strumenti compensativi utilizzati; misure dispensative adottate; forme di verifica e valutazione personalizzate»."
+  },
+  {
+    "id": 279,
+    "area": 4,
+    "question": "[MIUR 4.258] Quello dei Neet, è stato un problema emergente sulla scena europea a partire dalla fine degli anni '90. Con questo acronimo si definisce:",
+    "options": [
+      "un fenomeno sfuggente e multiforme: alquanto problematico se inteso come status, diversamente collocabile se letto come habitus",
+      "un emblema delle problematiche connesse alla disoccupazione",
+      "una condizione correlata alla dispersione scolastica",
+      "una situazione scaturita dalla lenta transizione dalla scuola al lavoro"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.258",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.258), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «un fenomeno sfuggente e multiforme: alquanto problematico se inteso come status, diversamente collocabile se letto come habitus»."
+  },
+  {
+    "id": 280,
+    "area": 4,
+    "question": "[MIUR 4.266] La L. 170/2010 sancisce che gli studenti con diagnosi di Disturbo Specifico di Apprendimento hanno diritto di fruire di appositi provvedimenti. Quali?",
+    "options": [
+      "Misure dispensative e strumenti compensativi di flessibilità didattica",
+      "Didattica individualizzata e flessibile",
+      "Didattica personalizzata e flessibile",
+      "Strumenti compensativi, compresi mezzi di apprendimento alternativi e tecnologie informatiche"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.266",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.266), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Misure dispensative e strumenti compensativi di flessibilità didattica»."
+  },
+  {
+    "id": 281,
+    "area": 4,
+    "question": "[MIUR 4.276] Nella valutazione in decimi dell’alunno con disabilità, quale deve essere il punto di riferimento per i docenti del Consiglio di classe?",
+    "options": [
+      "Il Piano Educativo Individualizzato",
+      "La performance dell’alunno",
+      "La programmazione per obiettivi minimi",
+      "Lo stile di apprendimento dell’alunno"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.276",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.276), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Il Piano Educativo Individualizzato»."
+  },
+  {
+    "id": 282,
+    "area": 4,
+    "question": "[MIUR 4.282] Le metodologie didattiche adatte per i bambini con DSA sono:",
+    "options": [
+      "valide per ogni bambino, e non viceversa",
+      "non adatte per ogni bambino",
+      "valide per ogni bambino e viceversa",
+      "adatte solo per la classe in cui è inserito il bambino con DSA"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.282",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.282), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «valide per ogni bambino, e non viceversa»."
+  },
+  {
+    "id": 283,
+    "area": 4,
+    "question": "[MIUR 4.291] L’approccio educativo dell’attivismo pedagogico, caratterizzato dai seguenti fondamenti: l’alunno al centro del processo di apprendimento, l’insegnante come guida, il legame insegnamento-vita, l’intelligenza operativa, a quale dei seguenti autori può essere riconducibile?",
+    "options": [
+      "J. Dewey",
+      "N. Chomsky",
+      "J. Piaget",
+      "B. Skinner"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.291",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.291), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «J. Dewey»."
+  },
+  {
+    "id": 284,
+    "area": 4,
+    "question": "[MIUR 4.300] In base all’art. 3 comma 3 della Carta dei Diritti e dei Doveri delle studentesse e degli studenti in alternanza, i percorsi di alternanza sono inseriti nel Piano Triennale dell'Offerta Formativa predisposto dall'istituzione scolastica e nel Patto Educativo di corresponsabilità e sono co-progettati con:",
+    "options": [
+      "il soggetto ospitante",
+      "le imprese del territorio",
+      "il tutor aziendale",
+      "il referente per l'alternanza"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.300",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.300), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «il soggetto ospitante»."
+  },
+  {
+    "id": 285,
+    "area": 4,
+    "question": "[MIUR 4.308] Progettare le attività in modo che lo studente sia al centro dei processi di apprendimento a quali bisogni risponde?",
+    "options": [
+      "Ai bisogni di partecipazione del soggetto che per imparare deve fare, perché è una persona con motivazioni, interessi, curiosità, specificità individuali",
+      "Ai bisogni di acquisizione dei contenuti disciplinari in modo individuale",
+      "Ai bisogni di acquisizione dei contenuti con diverse velocità di apprendimento",
+      "All'acquisizione degli obiettivi disciplinari attraverso la ripetizione e il rafforzamento dei contenuti"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.308",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.308), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Ai bisogni di partecipazione del soggetto che per imparare deve fare, perché è una persona con motivazioni, interessi, curiosità, specificità individuali»."
+  },
+  {
+    "id": 286,
+    "area": 4,
+    "question": "[MIUR 4.314] Per il costruttivismo di E. Von Glaserfeld ( 1995) nella ricerca scientifica",
+    "options": [
+      "occorre abbandonare l’idea di un linguaggio oggettivo",
+      "occorre utilizzare strumenti oggettivi",
+      "occorre indagare in modo prevalente i dati della realtà",
+      "la conoscenza è rappresentazione isomorfa del reale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.314",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.314), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «occorre abbandonare l’idea di un linguaggio oggettivo»."
+  },
+  {
+    "id": 287,
+    "area": 4,
+    "question": "[MIUR 4.320] Secondo quanto disposto dall'articolo 6, comma 1, del decreto legislativo 13 aprile 2017, n. 66, il progetto individuale di cui all'articolo 14, comma 2, della legge 8 novembre 2000, n. 328, è redatto",
+    "options": [
+      "su richiesta e con la collaborazione dei genitori o di chi ne esercita la responsabilità",
+      "su richiesta dei genitori o di chi ne esercita la responsabilità e con la collaborazione dell'istituzione scolastica",
+      "su richiesta dell'istituzione scolastica",
+      "su richiesta dei genitori o di chi ne esercita la responsabilità e con il supporto dell'Azienda sanitaria locale competente per territorio"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.320",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.320), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «su richiesta e con la collaborazione dei genitori o di chi ne esercita la responsabilità»."
+  },
+  {
+    "id": 288,
+    "area": 4,
+    "question": "[MIUR 4.330] Secondo quanto disposto dall'art. 19 del D. Lgs. 13 aprile 2017, n. 66, il Gruppo di lavoro per l'inclusione (GLI), di cui all'art. 15 della L. 5 febbraio 1992, n. 104, come modificato dall'art. 9 dello stesso D. Lgs. 13 aprile 2017, n. 66, è istituito a decorrere dal",
+    "options": [
+      "1° settembre 2017",
+      "1° settembre 2018",
+      "1° gennaio 2018",
+      "1° gennaio 2019"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.330",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.330), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «1° settembre 2017»."
+  },
+  {
+    "id": 289,
+    "area": 4,
+    "question": "[MIUR 4.338] Quanti sono gli obiettivi strategici individuati nelle Conclusioni del Consiglio dell'Unione Europea del 12 maggio 2009 su un quadro strategico per la cooperazione europea nel settore dell'istruzione e della formazione (\"ET2020\")?",
+    "options": [
+      "Quattro",
+      "Tre",
+      "Sei",
+      "Cinque"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.338",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.338), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Quattro»."
+  },
+  {
+    "id": 290,
+    "area": 4,
+    "question": "[MIUR 4.351] Il Piano Annuale per l'Inclusività (PAI, previsto dalla Direttiva Ministeriale 27 dicembre 2012 e dalla C.M. n. 8 del 6 marzo 2013), che ogni Istituzione scolastica è tenuta ad adottare, da chi viene deliberato entro il mese di giugno ?",
+    "options": [
+      "Dal Collegio dei docenti",
+      "Dal Consiglio d'istituto",
+      "Dal Consiglio di classe",
+      "Dal Gruppo di lavoro per l'inclusione scolastica (GLI)"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.351",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.351), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Dal Collegio dei docenti»."
+  },
+  {
+    "id": 291,
+    "area": 4,
+    "question": "[MIUR 4.358] La ricerca scientifica ha evidenziato, per la scuola primaria, le strategie di potenziamento dell’intelligenza numerica. Quali processi queste devono riguardare?",
+    "options": [
+      "Conteggio, lessicali, semantici, sintattici, calcolo a mente, calcolo scritto",
+      "Conteggio, calcolo a mente, calcolo scritto",
+      "Lessicali, semantici, sintattici",
+      "Conteggio, discriminativi, percettivi, attentivi, calcolo a mente, calcolo scritto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.358",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.358), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Conteggio, lessicali, semantici, sintattici, calcolo a mente, calcolo scritto»."
+  },
+  {
+    "id": 292,
+    "area": 4,
+    "question": "[MIUR 4.367] Cosa s'intende per apprendimento significativo?",
+    "options": [
+      "L'apprendimento significativo è un processo che richiede la partecipazione concreta dell'allievo mediante l'osservazione, la sperimentazione la manipolazione, l'interpretazione dei risultati dei suoi interventi",
+      "Si tratta di un processo di decostruzione dell'apprendimento, in antitesi al principio del learning by doing",
+      "E' quel processo di apprendimento che non può essere considerato intenzionale perché l'allievo non è impegnato nel raggiungimento di uno scopo",
+      "E' quel processo di apprendimento che vede il ruolo dell'insegnante riproporre il tradizionale apprendimento meccanico"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.367",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.367), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «L'apprendimento significativo è un processo che richiede la partecipazione concreta dell'allievo mediante l'osservazione, la sperimentazione la manipolazione, l'interpretazione dei risultati dei suoi interventi»."
+  },
+  {
+    "id": 293,
+    "area": 4,
+    "question": "[MIUR 4.374] Il reciprocal teaching in che modo può favorire l'apprendimento?",
+    "options": [
+      "Il reciprocal teching consente di apprendere dagli altri membri del gruppo di lavoro tramite la richiesta di spiegazioni",
+      "Il reciprocal teching aiuta lo studente a relazionarsi con gli altri, ma non costituisce una possibilità di apprendimento",
+      "Il reciprocal teching può rivelarsi, talvolta, una pratica didattica confusa per la diversità di idee che possono generarsi su un dato problema",
+      "Il reciprocal teching può favorire l'apprendimento se è l'insegnante a decidere quali sono le idee da accettare e quali no"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.374",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.374), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Il reciprocal teching consente di apprendere dagli altri membri del gruppo di lavoro tramite la richiesta di spiegazioni»."
+  },
+  {
+    "id": 294,
+    "area": 4,
+    "question": "[MIUR 4.383] Quale D. M., nel suo allegato, si propone come obiettivo di promuovere l'uso e la produzione in Italia delle Risorse Educative Aperte (sigla in inglese OER)?",
+    "options": [
+      "D.M. 781/2013",
+      "D.M. 742/2017",
+      "D.M. 62/2017",
+      "D.M. 8/11"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.383",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.383), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «D.M. 781/2013»."
+  },
+  {
+    "id": 295,
+    "area": 4,
+    "question": "[MIUR 4.391] In quale D. M. si afferma che: \"le piattaforme di fruizione costituiscono l'ambiente software all'interno del quale i libri di testo digitali e i contenuti digitali integrativi vengono aggregati e utilizzati\"?",
+    "options": [
+      "Nel D. M. 781/2013",
+      "Nel D. M. 254/2012",
+      "Nel D. M. 43/2012.",
+      "Nella nota 2581 del 9 aprile 2014"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.391",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.391), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Nel D. M. 781/2013»."
+  },
+  {
+    "id": 296,
+    "area": 4,
+    "question": "[MIUR 4.398] Cosa s'intende per infografica?",
+    "options": [
+      "La modalità di trasmettere le informazioni attraverso il testo, i diagrammi o le immagini",
+      "La modalità di trasmettere le informazioni attraverso animazioni realizzate con specifici software",
+      "La modalità di trasmettere le informazioni attraverso informazioni di tipo scientifico-matematico",
+      "La modalità di trasmettere le informazioni attraverso il testo scritto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.398",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.398), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «La modalità di trasmettere le informazioni attraverso il testo, i diagrammi o le immagini»."
+  },
+  {
+    "id": 297,
+    "area": 4,
+    "question": "[MIUR 4.405] Che cosa significa l’acronimo LIM?",
+    "options": [
+      "Lavagna Interattiva Multimediale",
+      "Lavagna Inclusiva Multimediale",
+      "Lavagna Integrativa Multimediale",
+      "Lavagna Interattiva Monomediale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.405",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.405), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Lavagna Interattiva Multimediale»."
+  },
+  {
+    "id": 298,
+    "area": 4,
+    "question": "[MIUR 4.428] Secondo J. A. Marina, come riportato in “Oltre l’aula”, a cura di I. Fiorin, Milano 2016, le due dimensioni che rendono raccomandabile il Service Learning nelle scuole e nelle università sono:",
+    "options": [
+      "la dimensione psicologica e la dimensione etica",
+      "la dimensione filosofica e la dimensione pro-sociale",
+      "la dimensione privata e la dimensione pubblica",
+      "la dimensione pragmatica e la dimensione didattica"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.428",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.428), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «la dimensione psicologica e la dimensione etica»."
+  },
+  {
+    "id": 299,
+    "area": 4,
+    "question": "[MIUR 4.435] Come riportato in AA.VV., “Avanguardie educative. Linee guida per l’implementazione dell’idea Debate (Argomentare e dibattere)”, Indire, Firenze 2016, il Debate si svolge come:",
+    "options": [
+      "una discussione formale, non libera, dettata da regole e tempi precisi, per preparare la quale sono necessari esercizi di documentazione ed elaborazione critica",
+      "una gara di persuasione rivolta al pubblico che assiste alla competizione, vinta dal debater che ottiene più consensi",
+      "una staffetta oratoria tra più partecipanti, che si impegnano a turno nella relazione per mantenere l’attenzione costante del pubblico",
+      "una simulazione di un dibattito parlamentare con un presidente, uno o più vicepresidenti, dei commessi, degli interventi su tematiche proposte dai genitori"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.435",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.435), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «una discussione formale, non libera, dettata da regole e tempi precisi, per preparare la quale sono necessari esercizi di documentazione ed elaborazione critica»."
+  },
+  {
+    "id": 300,
+    "area": 4,
+    "question": "[MIUR 4.442] Nelle Linee guida per l'Accoglienza e l'integrazione degli alunni stranieri (CM del 19 febbraio 2014 n.4233) quali sono le soluzioni didattiche ed organizzative che si suggerisce di predisporre?",
+    "options": [
+      "Percorsi personalizzati rivolti ad Alunni con cittadinanza non italiana; Alunni con ambienti familiari non italofoni; Minori non accompagnati; Alunni figli di coppie miste; Alunni arrivati per adozione internazionale; Alunni Rom, Sinti e camminanti",
+      "Percorsi personalizzati rivolti ad Alunni con cittadinanza non italiana",
+      "Percorsi individualizzati rivolti ad Alunni con cittadinanza non italiana; Alunni con ambienti familiari non italofoni; Minori non accompagnati; Alunni figli di coppie miste; Alunni arrivati per adozione internazionale; Alunni Rom, Sinti e camminanti",
+      "Percorsi individualizzati rivolti ad Alunni con cittadinanza non italiana"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 4.442",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 4.442), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Percorsi personalizzati rivolti ad Alunni con cittadinanza non italiana; Alunni con ambienti familiari non italofoni; Minori non accompagnati; Alunni figli di coppie miste; Alunni arrivati per adozione internazionale; Alunni Rom, Sinti e camminanti»."
   },
   {
     "id": 9,
@@ -3032,6 +4713,846 @@
     "correct": 0,
     "reference": "Lingua Inglese B2 — Negative Inversion (Not only + auxiliary + subject + verb)",
     "explanation": "Quando una frase inizia con un'espressione negativa o restrittiva come 'Not only', in inglese formale è obbligatoria l'inversione tra ausiliare e soggetto: 'Not only does it strengthen...'."
+  },
+  {
+    "id": 301,
+    "area": 9,
+    "question": "[MIUR 9.1] Nei paesi dell'Unione europea vi sono indicazioni a livello centrale relativamente alla valutazione esterna delle scuole dell’istruzione generale obbligatoria",
+    "options": [
+      "nella maggior parte dei sistemi educativi",
+      "nella minor parte dei sistemi educativi",
+      "in circa metà dei sistemi educativi",
+      "in nessuno dei sistemi educativi"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.1",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.1), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «nella maggior parte dei sistemi educativi»."
+  },
+  {
+    "id": 302,
+    "area": 9,
+    "question": "[MIUR 9.10] Nel 2014 secondo i dati Eurydice 2017, qual era a livello di Unione europea la percentuale di studenti iscritti all’istruzione primaria che studiavano almeno una lingua straniera?",
+    "options": [
+      "Era del 83,8%",
+      "Era del 52,3%",
+      "Era del 60,3%",
+      "Era del 98,1%"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.10",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.10), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Era del 83,8%»."
+  },
+  {
+    "id": 303,
+    "area": 9,
+    "question": "[MIUR 9.18] Che cosa sono in Spagna, nel quadro dei finanziamenti nazionali per la mobilità trasnazionale, i soggiorni professionali per insegnanti denominati \"Estancias profesionales\" ?",
+    "options": [
+      "periodi di osservazione di due settimane da trascorrere nelle scuole all’estero",
+      "6 mesi da trascorrere all’estero per conseguire un’abilitazione professionale",
+      "stage all’estero dedicati ai docenti di lingue straniere per migliorare le competenze linguistiche",
+      "scambi tra insegnanti spagnoli e di altri Paesi europei per un periodo di due settimane"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.18",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.18), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «periodi di osservazione di due settimane da trascorrere nelle scuole all’estero»."
+  },
+  {
+    "id": 304,
+    "area": 9,
+    "question": "[MIUR 9.26] In Spagna e in Portogallo (Eurydice 2015), nell'istruzione generale obbligatoria, la valutazione interna delle scuole",
+    "options": [
+      "è obbligatoria",
+      "è facoltativa a giudizio dell'insegnante",
+      "è facoltativa a giudizio del dirigente",
+      "non viene mai praticata"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.26",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.26), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «è obbligatoria»."
+  },
+  {
+    "id": 305,
+    "area": 9,
+    "question": "[MIUR 9.33] L’indagine nazionale “informazione e vita quotidiana” (Information et Vie Quotidienne – IVQ) realizzata in Francia dall’Istituto nazionale di statistica e studi economici (INSE, Eurydice 2016) è stata condotta",
+    "options": [
+      "su un campione generale di uomini e donne",
+      "su un campione di soli uomini",
+      "su un campione di sole donne",
+      "su un campione di uomini e donne di una particolare categoria lavorativa"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.33",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.33), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «su un campione generale di uomini e donne»."
+  },
+  {
+    "id": 306,
+    "area": 9,
+    "question": "[MIUR 9.40] In Inghilterra gli Ispettori di Sua Maestà (HMI) sono assunti",
+    "options": [
+      "dall’Ofsted",
+      "dal Ministero dell’Istruzione",
+      "dalla Regina",
+      "dalla Camera dei Lord"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.40",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.40), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «dall’Ofsted»."
+  },
+  {
+    "id": 307,
+    "area": 9,
+    "question": "[MIUR 9.48] In quali dei seguenti paesi dell’Unione europea non è obbligatorio lo studio una lingua straniera fino alla fine del livello secondario superiore?",
+    "options": [
+      "Portogallo e Regno Unito (Inghilterra, Galles e Irlanda del Nord)",
+      "Spagna e Francia",
+      "Francia e Lussemburgo",
+      "Germania e Lussemburgo"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.48",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.48), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Portogallo e Regno Unito (Inghilterra, Galles e Irlanda del Nord)»."
+  },
+  {
+    "id": 308,
+    "area": 9,
+    "question": "[MIUR 9.56] Quali qualifiche sono richieste ai docenti in Francia per lavorare nelle scuole che offrono CLIL nell’istruzione primaria e/o secondaria generale ?",
+    "options": [
+      "Superamento di un' esame orale che dimostri la capacità di utilizzare la lingua straniera target nel contesto della materia insegnata",
+      "Certificato di frequenza di un corso di almeno 200 ore sulla metodologia CLIL",
+      "Corso di specializzazione universitario di 60 CFU sulla lingua straniera target e sulla metodologia CLIL",
+      "Certificato che dimostri una conoscenza minima di livello C2 del QCER"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.56",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.56), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Superamento di un' esame orale che dimostri la capacità di utilizzare la lingua straniera target nel contesto della materia insegnata»."
+  },
+  {
+    "id": 309,
+    "area": 9,
+    "question": "[MIUR 9.63] In quali dei seguenti sistemi educativi dell’Unione europea nell’istruzione generale obbligatoria la valutazione esterna delle scuole avviene sulla base di quadri di riferimento stabiliti e standardizzati?",
+    "options": [
+      "Regno Unito e Paesi Bassi",
+      "Francia e Svezia",
+      "Finlandia e Austria",
+      "Austria e Francia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.63",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.63), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Regno Unito e Paesi Bassi»."
+  },
+  {
+    "id": 310,
+    "area": 9,
+    "question": "[MIUR 9.70] In quale dei seguenti paesi dell’Unione europea, secondo i dati Euridice Eurostat UOE 2015, c'è una maggiore differenza fra il numero di uomini e donne che svolgono la professione docente nell’istruzione secondaria inferiore (ISCED 2)?",
+    "options": [
+      "Bulgaria",
+      "Spagna",
+      "Lussemburgo",
+      "Paesi Bassi"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.70",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.70), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Bulgaria»."
+  },
+  {
+    "id": 311,
+    "area": 9,
+    "question": "[MIUR 9.77] Quante ore di insegnamento di una lingua straniera sono previste in genere nella scuola primaria (ISCED 1) dei sistemi educativi dei paesi dell’Unione europea?",
+    "options": [
+      "Da una a due ore a settimana",
+      "Da una a due ore al giorno",
+      "Da cinque a sei ore al mese",
+      "Da tre a quattro ore a settimana"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.77",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.77), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Da una a due ore a settimana»."
+  },
+  {
+    "id": 312,
+    "area": 9,
+    "question": "[MIUR 9.88] In quanti paesi dell’Unione europea gli immigrati neo-arrivati possono frequentare classi preparatorie?",
+    "options": [
+      "In quasi la metà",
+      "In tre",
+      "In due",
+      "In tutti"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.88",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.88), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «In quasi la metà»."
+  },
+  {
+    "id": 313,
+    "area": 9,
+    "question": "[MIUR 9.95] Nella Repubblica ceca, in Lettonia, Ungheria e Slovacchia, a che età gli studenti possono iscriversi a istituti separati/diversi che offrono istruzione secondaria inferiore e superiore?",
+    "options": [
+      "Tra i 10 e i 13",
+      "Tra i 13 e i 16",
+      "Tra i 12 e i 15",
+      "Tra i 14 e i 16"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.95",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.95), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Tra i 10 e i 13»."
+  },
+  {
+    "id": 314,
+    "area": 9,
+    "question": "[MIUR 9.106] In Polonia, quando cominciano gli alunni a studiare una seconda lingua straniera come materia obbligatoria?",
+    "options": [
+      "a 12 anni",
+      "a 11 anni",
+      "a 10 anni",
+      "a 9 anni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.106",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.106), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «a 12 anni»."
+  },
+  {
+    "id": 315,
+    "area": 9,
+    "question": "[MIUR 9.117] A quale età gli alunni della Bulgaria iniziano a studiare una lingua straniera in via obbligatoria?",
+    "options": [
+      "All'età di 8 anni",
+      "All'età di 17 anni",
+      "All'età di 13 anni",
+      "All'età di 5 anni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.117",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.117), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «All'età di 8 anni»."
+  },
+  {
+    "id": 316,
+    "area": 9,
+    "question": "[MIUR 9.124] In quale paese dell’Unione europea, secondo i dati Eurydice/Eurostat UOE 2015, la percentuale di docenti di scuola secondaria inferiore (ISCED 2) impegnati nelle scuole private è superiore al 25%?",
+    "options": [
+      "Spagna",
+      "Francia",
+      "Austria",
+      "Ungheria"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.124",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.124), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Spagna»."
+  },
+  {
+    "id": 317,
+    "area": 9,
+    "question": "[MIUR 9.131] In quale, fra questi paesi dell’Unione europea, l’età pensionabile ufficiale per i docenti di scuola secondaria inferiore (ISCED 2) è più bassa (Eurydice, 2015, su dati 2013/14)?",
+    "options": [
+      "Francia",
+      "Spagna",
+      "Olanda",
+      "Portogallo"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.131",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.131), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Francia»."
+  },
+  {
+    "id": 318,
+    "area": 9,
+    "question": "[MIUR 9.139] In quale di questi paesi dell’Unione europea il piano di sviluppo professionale continuo dell’ istituto scolastico è opzionale e non obbligatorio?",
+    "options": [
+      "Francia",
+      "Portogallo",
+      "Finlandia",
+      "Regno Unito"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.139",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.139), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Francia»."
+  },
+  {
+    "id": 319,
+    "area": 9,
+    "question": "[MIUR 9.147] In quale di questi paesi dell’Unione europea (Eurydice 2015) la valutazione dei docenti dell’istruzione secondaria inferiore (ISCED 2) è affidata a valutatori esterni (ispettori) che intervengono sistematicamente?",
+    "options": [
+      "Francia",
+      "grecia",
+      "Olanda",
+      "Danimarca"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.147",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.147), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Francia»."
+  },
+  {
+    "id": 320,
+    "area": 9,
+    "question": "[MIUR 9.154] In quali di questi paesi dell’ Unione europea non ci sono programmi di attività extracurricolari per l’educazione alla cittadinanza?",
+    "options": [
+      "Finlandia e Svezia",
+      "Inghilterra e Francia",
+      "Austria e Spagna",
+      "Portogallo e Germania"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.154",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.154), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Finlandia e Svezia»."
+  },
+  {
+    "id": 321,
+    "area": 9,
+    "question": "[MIUR 9.161] In quale di questi paesi dell’Unione europea il numero si giorni di scuola in un anno scolastico è più alto?",
+    "options": [
+      "Olanda",
+      "Romania",
+      "Grecia",
+      "Portogallo"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.161",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.161), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Olanda»."
+  },
+  {
+    "id": 322,
+    "area": 9,
+    "question": "[MIUR 9.168] In quale paese dell'Unione europea il completamento della formazione iniziale è l'unico requisito per diventare insegnante pienamente qualificato nei livelli di istruzione primaria e secondaria generale?",
+    "options": [
+      "Finlandia",
+      "Regno Unito",
+      "Germania",
+      "Svezia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.168",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.168), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Finlandia»."
+  },
+  {
+    "id": 323,
+    "area": 9,
+    "question": "[MIUR 9.175] In quanti paesi dell’Unione europea è previsto che un docente di istruzione primaria e secondaria generale possa divenire “mentor” di un docente neo qualificato che lavora nella sua scuola?",
+    "options": [
+      "Nella quasi totalità dei paesi",
+      "In una minoranza di paesi",
+      "Solo nei paesi che hanno una struttura di carriera “piatta” degli insegnanti (avanzamento di carriera per anzianità)",
+      "Solo nei paesi che hanno una struttura di carriera multilivello degli insegnanti (con progressione stipendiale riferita a promozione/merito)"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.175",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.175), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Nella quasi totalità dei paesi»."
+  },
+  {
+    "id": 324,
+    "area": 9,
+    "question": "[MIUR 9.182] In quale dei seguenti paesi dell'Unione europea è prevista dall’autorità centrale, come misura di sostegno ai docenti dell’istruzione primaria e secondaria generale, la figura di professionisti esperti per l’insegnamento ad alunni DSA?",
+    "options": [
+      "Regno Unito",
+      "Francia",
+      "Svezia",
+      "Spagna"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.182",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.182), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Regno Unito»."
+  },
+  {
+    "id": 325,
+    "area": 9,
+    "question": "[MIUR 9.190] Nei paesi dell'Unione europea, per l’istruzione primaria e secondaria generale, il professionista più frequentemente coinvolto nei processi di valutazione dei docenti neoassunti ed in servizio è:",
+    "options": [
+      "Il dirigente scolastico",
+      "un valutatore esterno",
+      "l’ispettore",
+      "il rappresentante dell’ente/autorità educativa locale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.190",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.190), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Il dirigente scolastico»."
+  },
+  {
+    "id": 326,
+    "area": 9,
+    "question": "[MIUR 9.198] In quale dei seguenti paesi dell'Unione europea l’istruzione/formazione obbligatoria dura 13 anni?",
+    "options": [
+      "Nei Paesi Bassi",
+      "In Austria",
+      "In Finlandia",
+      "In Svezia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.198",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.198), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Nei Paesi Bassi»."
+  },
+  {
+    "id": 327,
+    "area": 9,
+    "question": "[MIUR 9.205] In quanti paesi dell'Unione europea l’istruzione obbligatoria inizia a livello pre-primario (ISCED 0)?",
+    "options": [
+      "In meno della metà (11 paesi)",
+      "Nella metà (14 paesi)",
+      "In nessun paese",
+      "Nella grande maggioranza (22 paesi)"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.205",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.205), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «In meno della metà (11 paesi)»."
+  },
+  {
+    "id": 328,
+    "area": 9,
+    "question": "[MIUR 9.213] Il programma “Diffusione dell’istruzione degli adulti” che includeva serie TV, pubblicazione di diversi numeri di una rivista e trasmissioni radiofoniche, è stato realizzato tra il 2008 e il 2012 in",
+    "options": [
+      "Estonia",
+      "Repubblica ceca",
+      "Austria",
+      "Ungheria"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.213",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.213), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Estonia»."
+  },
+  {
+    "id": 329,
+    "area": 9,
+    "question": "[MIUR 9.222] Alcuni paesi di lingua inglese dell’Unione Europea offrono istruzione popolare degli adulti all’interno del settore chiamato “community learning”. Cosa si intende con questa espressione?",
+    "options": [
+      "Apprendimento finanziato dalle comunità locali",
+      "Apprendimento svolto in comunità",
+      "Apprendimento finanziato dai fondi europei",
+      "Apprendimento fondato sulla condivisione di progetti"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.222",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.222), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Apprendimento finanziato dalle comunità locali»."
+  },
+  {
+    "id": 330,
+    "area": 9,
+    "question": "[MIUR 9.231] Da chi sono finanziati in Germania i programmi di formazione a distanza organizzati come portali di apprendimento on-line aperti e gratuiti, come ad esempio il portale \"ich-willlernen.de\"?",
+    "options": [
+      "Ministero Federale dell'Istruzione e della Ricerca",
+      "Ministero del Lavoro e delle politiche sociali",
+      "Ministero delle politiche giovanili",
+      "Ministero del welfare e dell’organizzazione sociale"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.231",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.231), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Ministero Federale dell'Istruzione e della Ricerca»."
+  },
+  {
+    "id": 331,
+    "area": 9,
+    "question": "[MIUR 9.238] In quale paese dell’Unione Europea è attivo il Centro Nazionale per l’Istruzione a Distanza (CNED), che agisce sotto la vigilanza del Ministero dell’Educazione nazionale e si occupa diistruzione e formazione lungo l’intero arco della vita?",
+    "options": [
+      "Francia",
+      "Grecia",
+      "Slovenia",
+      "Austria"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.238",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.238), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Francia»."
+  },
+  {
+    "id": 332,
+    "area": 9,
+    "question": "[MIUR 9.246] Secondo i dati Eurydice 2015 la Finlandia è il paese dell’Unione europea dove è più alta la percentuale di adulti che hanno acquisito una qualifica di scuola superiore (ISCED 3) dopo i 25 anni. A quanto ammonta tale percentuale?",
+    "options": [
+      "Circa il 12%",
+      "Circa l’8%",
+      "Circa il 20%",
+      "Circa il 45%"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.246",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.246), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Circa il 12%»."
+  },
+  {
+    "id": 333,
+    "area": 9,
+    "question": "[MIUR 9.254] In Finlandia, secondo i dati Eurydice 2015,, la percentuale di adulti con qualifiche al di sotto della scuola secondaria inferiore (ISCED 2) è",
+    "options": [
+      "inferiore alla media UE",
+      "uguale alla media UE",
+      "leggermente superiore alla media UE",
+      "molto superiore alla media UE"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.254",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.254), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «inferiore alla media UE»."
+  },
+  {
+    "id": 334,
+    "area": 9,
+    "question": "[MIUR 9.261] Qual è il numero massimo di ore lavorative settimanali totale previsto per gli insegnanti nell’istruzione secondaria inferiore generale (ISCED 2) in Germania?",
+    "options": [
+      "40",
+      "35",
+      "30",
+      "25"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.261",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.261), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «40»."
+  },
+  {
+    "id": 335,
+    "area": 9,
+    "question": "[MIUR 9.268] Quale fra le seguenti è una delle attività preminenti nei programmi di avvio alla professione per nuovi insegnanti dell’istruzione secondaria inferiore (ISCED 2) nei paesi dell’Unione europea (Eurydice 2016)?",
+    "options": [
+      "Mentoring/tutoraggio",
+      "Comunità virtuali",
+      "Diario di bordo",
+      "Esercitazioni di role playing"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.268",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.268), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Mentoring/tutoraggio»."
+  },
+  {
+    "id": 336,
+    "area": 9,
+    "question": "[MIUR 9.277] Quale dei seguenti paesi dell’Unione europea utilizza il Quadro Comune Europeo di Riferimento per indicare il livello di apprendimento raggiunto dagli studenti nelle lingue straniere sulla certificazione rilasciata per l’istruzione secondaria superiore?",
+    "options": [
+      "Francia",
+      "Germania",
+      "Irlanda",
+      "Paesi Bassi"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.277",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.277), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Francia»."
+  },
+  {
+    "id": 337,
+    "area": 9,
+    "question": "[MIUR 9.286] Quale lingua è studiata in via obbligatoria a partire dai 5 anni a Malta?",
+    "options": [
+      "Inglese",
+      "Tedesco",
+      "Italiano",
+      "Francese"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.286",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.286), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Inglese»."
+  },
+  {
+    "id": 338,
+    "area": 9,
+    "question": "[MIUR 9.293] Da chi è stato sviluppato il Quadro Comune Europeo di Riferimento per le lingue (QCER) ?",
+    "options": [
+      "Dal Consiglio d’Europa",
+      "Dalla Commissione europea",
+      "Dal Consiglio europeo",
+      "Da un consorzio di università europee"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.293",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.293), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Dal Consiglio d’Europa»."
+  },
+  {
+    "id": 339,
+    "area": 9,
+    "question": "[MIUR 9.301] Nel Regno Unito, secondo i dati Eurydice (2015) la percentuale di adulti scarsamente qualificati nella popolazione adulta è",
+    "options": [
+      "al di sotto della media UE",
+      "uguale alla media UE",
+      "molto superiore alla media UE",
+      "appena superiore alla media UE"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.301",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.301), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «al di sotto della media UE»."
+  },
+  {
+    "id": 340,
+    "area": 9,
+    "question": "[MIUR 9.308] Secondo i dati Eurydice (2015) qual è nei paesi dell’Unione europea la percentuale di adulti (25-64 anni) che ha abbandonato il sistema educativo dopo aver completato soltanto l’istruzione primaria?",
+    "options": [
+      "6,5%",
+      "10,5%",
+      "20%",
+      "34,4%"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.308",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.308), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «6,5%»."
+  },
+  {
+    "id": 341,
+    "area": 9,
+    "question": "[MIUR 9.317] Che tipo di iniziativa è rappresenta dalla sigla PIAAC, relativa alla formazione degli adulti nei paesi dell’Unione europea?",
+    "options": [
+      "Programma per la valutazione internazionale delle competenze degli adulti",
+      "Indagine internazionale sull’alfabetizzazione degli adulti",
+      "Indagine sull’alfabetizzazione e le abilità per la vita degli adulti",
+      "Indagine europea sull’apprendimento in età adulta"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.317",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.317), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Programma per la valutazione internazionale delle competenze degli adulti»."
+  },
+  {
+    "id": 342,
+    "area": 9,
+    "question": "[MIUR 9.326] Nella maggior parte dei sistemi educativi europei l’istruzione/formazione obbligatoria comincia con l’istruzione primaria (ISCED 1), di solito all’età di 6 anni. In quale Paese UE l’obbligo scolastico inizia prima (3 anni)?",
+    "options": [
+      "Ungheria",
+      "Portogallo",
+      "Germania",
+      "Francia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.326",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.326), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Ungheria»."
+  },
+  {
+    "id": 343,
+    "area": 9,
+    "question": "[MIUR 9.333] In quale di questi paesi dell'Unione Europea è più alta la percentuale di adulti tra i 25 e i 64 anni sprovvista di diploma di scuola secondaria inferiore (ISCED 2)?",
+    "options": [
+      "Portogallo",
+      "Francia",
+      "Spagna",
+      "Ungheria"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.333",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.333), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Portogallo»."
+  },
+  {
+    "id": 344,
+    "area": 9,
+    "question": "[MIUR 9.341] In Spagna, la competenza nella gestione del sistema educativo è",
+    "options": [
+      "del Ministero dell'istruzione e degli organi competenti delle singole Comunità Autonome",
+      "del Ministero dell'istruzione e degli enti locali (livello comunale)",
+      "esclusivamente del Ministero dell'istruzione",
+      "esclusivamente delle singole Comunità Autonome"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.341",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.341), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «del Ministero dell'istruzione e degli organi competenti delle singole Comunità Autonome»."
+  },
+  {
+    "id": 345,
+    "area": 9,
+    "question": "[MIUR 9.348] In Francia e in Grecia l’aumento salariale previsto per il personale docente dall’anno scolastico 2014/15 all’anno scolastico 2015/16 (Eurydice 2016) è stato",
+    "options": [
+      "poco significativo in tutte le scuole",
+      "rilevante in tutte le scuole",
+      "inesistente perché i salari sono congelati",
+      "deciso a livello locale dalle scuole e ci sono state situazioni diverse da scuola a scuola"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.348",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.348), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «poco significativo in tutte le scuole»."
+  },
+  {
+    "id": 346,
+    "area": 9,
+    "question": "[MIUR 9.356] Quale livello di padronanza della lingua è più comunemente richiesto nei paesi dell’ Unione europea per insegnare una materia non linguistica utilizzando come veicolo una lingua straniera (approccio CLIL)?",
+    "options": [
+      "B2 (Livello di progresso) o C1 (Livello di efficacia)",
+      "B1 Livello Soglia",
+      "A2 Livello di sopravvivenza",
+      "C2 Livello di padronanza"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.356",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.356), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «B2 (Livello di progresso) o C1 (Livello di efficacia)»."
+  },
+  {
+    "id": 347,
+    "area": 9,
+    "question": "[MIUR 9.364] In quale di questi paesi dell’Unione europea il numero di anni di istruzione obbligatoria è più elevato?",
+    "options": [
+      "Olanda",
+      "Francia",
+      "Spagna",
+      "Italia"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.364",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.364), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Olanda»."
+  },
+  {
+    "id": 348,
+    "area": 9,
+    "question": "[MIUR 9.371] Da chi sono valutate le scuole in Germania, nei lander in cui è prevista la valutazione esterna?",
+    "options": [
+      "Da team di valutatori scelti con diversi criteri a seconda dei Lander",
+      "Da team di valutatori scelti a livello nazionale sulla base di criteri concordati",
+      "Da ispettori nazionali",
+      "Da ispettori assunti da ogni Land"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.371",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.371), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Da team di valutatori scelti con diversi criteri a seconda dei Lander»."
+  },
+  {
+    "id": 349,
+    "area": 9,
+    "question": "[MIUR 9.378] Nei paesi dell’Unione europea -secondo i dati Eurydice 2016- ci sono profonde differenze nella realizzazione della valutazione dei sistemi educativi. Tuttavia, nei sistemi educativi dove si attua la valutazione esterna delle scuole, l’analisi comparata mostra in tutti i casi una struttura molto omogenea a tre fasi:",
+    "options": [
+      "analisi, visita e rapporto",
+      "visita, discussione e rapporto",
+      "visita, rapporto e discussione",
+      "analisi, discussione e rapporto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.378",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.378), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «analisi, visita e rapporto»."
+  },
+  {
+    "id": 350,
+    "area": 9,
+    "question": "[MIUR 9.386] Nei paesi dell’Unione europea qual è il modo più comune di fornire supporto alle scuole per i processi di valutazione interna, secondo i dati Eurydice 2016?",
+    "options": [
+      "Predisposizione di linee guida e manuali",
+      "Creazione e condivisione di un set di indicatori",
+      "Contributo economico",
+      "Offerta di occasioni di sviluppo professionale e consulenza con esperti esterni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.386",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.386), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Predisposizione di linee guida e manuali»."
+  },
+  {
+    "id": 351,
+    "area": 9,
+    "question": "[MIUR 9.393] A quanti anni gli allievi spagnoli possono optare per il regime speciale delle scuole di musica e danza?",
+    "options": [
+      "8 anni",
+      "6 anni",
+      "10 anni",
+      "14 anni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.393",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.393), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «8 anni»."
+  },
+  {
+    "id": 352,
+    "area": 9,
+    "question": "[MIUR 9.402] Ultimamente in Danimarca, nei Paesi Bassi e in Svezia è stato introdotto il seguente approccio per la valutazione esterna delle scuole:",
+    "options": [
+      "approccio basato sul rischio",
+      "approccio basato sul piano di miglioramento",
+      "approccio basato sul management di scuola",
+      "approccio basato sul rapporto di autovalutazione"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.402",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.402), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «approccio basato sul rischio»."
+  },
+  {
+    "id": 353,
+    "area": 9,
+    "question": "[MIUR 9.409] Nei sistemi educativi dell'Unione europea, qual è la misura di supporto più comune fornita alle scuole per la valutazione interna?",
+    "options": [
+      "Linee guida/manuali",
+      "Sostegno economico",
+      "Consulenti esperti di valutazione",
+      "Forum"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.409",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.409), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Linee guida/manuali»."
+  },
+  {
+    "id": 354,
+    "area": 9,
+    "question": "[MIUR 9.416] In Francia, i Dirigenti scolastici sono valutati?",
+    "options": [
+      "Si ogni 3 anni o quando partecipano alla mobilità annuale nazionale",
+      "Si, ma solo quando partecipano alla mobilità annuale nazionale",
+      "Sì, ogni 4 anni",
+      "Sì, ma solo a richiesta per un eventuale avanzamento nella retribuzione"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.416",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.416), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Si ogni 3 anni o quando partecipano alla mobilità annuale nazionale»."
+  },
+  {
+    "id": 355,
+    "area": 9,
+    "question": "[MIUR 9.423] In che cosa consiste il programma inglese “Qualificazione Nazionale per la Dirigenza” (National Professional Qualification for Headship)?",
+    "options": [
+      "E' un corso di qualificazione per accedere alla dirigenza scolastica e approfondire le competenze di leadership",
+      "E' un master aperto a chi è interessato alle tematiche della leadership educativa",
+      "E' un corso di formazione rivolto ai docenti che vogliono approfondire le tematiche della conduzione della scuola",
+      "E' uno strumento di valutazione dei capi d'istituto"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.423",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.423), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «E' un corso di qualificazione per accedere alla dirigenza scolastica e approfondire le competenze di leadership»."
+  },
+  {
+    "id": 356,
+    "area": 9,
+    "question": "[MIUR 9.430] Quanto dura l'istruzione obbligatoria in Inghilterra?",
+    "options": [
+      "11 anni (dai 5 ai 16 anni di età)",
+      "9 anni (dai 5 ai 14 anni di età)",
+      "10 anni (dai 6 ai 16 anni di età)",
+      "12 anni (dai 6 ai 18 anni di età)"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.430",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.430), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «11 anni (dai 5 ai 16 anni di età)»."
+  },
+  {
+    "id": 357,
+    "area": 9,
+    "question": "[MIUR 9.437] Che cosa si intende per “specialist schools” nel sistema scolastico inglese?",
+    "options": [
+      "Scuole secondarie superiori (ISCED 3) specializzate in una particolare area del curriculum",
+      "Scuole secondarie superiori (ISCED 3) che selezionano gli alunni in ingresso in base alle capacità",
+      "Scuole comprensive, con diversi ordini, per alunni con bisogni educativi speciali",
+      "Scuole secondarie inferiori (ISCED 2) in cui gli alunni sono raggruppati in base a capacità per una particolare materia (pratica del setting)"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.437",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.437), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Scuole secondarie superiori (ISCED 3) specializzate in una particolare area del curriculum»."
+  },
+  {
+    "id": 358,
+    "area": 9,
+    "question": "[MIUR 9.445] Quanti anni dura l'istruzione obbligatoria in Francia?",
+    "options": [
+      "10 anni (dai 6 ai 16 anni di età)",
+      "12 anni (dai 6 ai 18 anni di età)",
+      "9 anni (dai 6 ai 15 anni di età)",
+      "11 anni (dai 7 ai 18 anni di età)"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.445",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.445), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «10 anni (dai 6 ai 16 anni di età)»."
+  },
+  {
+    "id": 359,
+    "area": 9,
+    "question": "[MIUR 9.452] In quale paese dell’Unione Europea l'ultimo anno dell'istruzione preprimaria (ISCED 0) è obbligatorio?",
+    "options": [
+      "Ungheria",
+      "Estonia",
+      "Lituania",
+      "Germania"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.452",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.452), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «Ungheria»."
+  },
+  {
+    "id": 360,
+    "area": 9,
+    "question": "[MIUR 9.459] Qual è il più alto numero di anni di istruzione obbligatoria in un paese dell’Unione Europea?",
+    "options": [
+      "13 anni",
+      "10 anni",
+      "14 anni",
+      "12 anni"
+    ],
+    "correct": 0,
+    "reference": "Banca Dati Ufficiale MIUR — Rif. 9.459",
+    "explanation": "Quesito ufficiale della prova preselettiva (Rif. 9.459), selezionato tra i quesiti tuttora vigenti. La risposta corretta è: «13 anni»."
   }
 ];
 
@@ -3576,7 +6097,7 @@
       a.href = url;
       a.download = scope === 'wrong'
         ? 'ripasso_errori_dirigente_scolastico_notebooklm.md'
-        : 'dispensa_180_quesiti_dirigente_scolastico_notebooklm.md';
+        : 'dispensa_360_quesiti_dirigente_scolastico_notebooklm.md';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
